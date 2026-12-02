@@ -1,0 +1,41 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Terraform / OpenTofu (lock files ARE committed)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Pulumi: never commit state exports or local backends
+.pulumi/
+*.stack-export.json
+stack-export*.json
+
+# Secrets and local env
+.env
+.env.*
+*.pem
+
+# Raw, unredacted evidence lands here before redaction
+docs/evidence/**/raw/
+
+# k6 / verify outputs
+verify/out/
