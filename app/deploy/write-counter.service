@@ -1,0 +1,22 @@
+[Unit]
+Description=write-counter service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=write-counter
+Group=write-counter
+# DB_SECRET_ID, AWS_REGION (from user data) and INSTANCE_ID, AZ (from install.sh).
+EnvironmentFile=/etc/write-counter.env
+Environment=PYTHONPATH=/opt/write-counter/vendor
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3.12 -m uvicorn write_counter.main:app --host 127.0.0.1 --port 8000 --proxy-headers --timeout-graceful-shutdown 20
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>write-counter</title></head>
+<body style="font-family: system-ui, sans-serif; margin: 3rem;">
+  <h1>write-counter</h1>
+  <p>Served by <code>__INSTANCE_ID__</code> in <code>__AZ__</code>.</p>
+  <p>API: <code>POST /api/write</code>, <code>GET /api/runs/{run_id}/count</code>, <code>GET /api/checksum</code>,
+     <code>GET /healthz</code>.</p>
+</body>
+</html>

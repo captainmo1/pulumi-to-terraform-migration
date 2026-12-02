@@ -38,7 +38,8 @@ Every tool, package, image and action is pinned. Versions were looked up from th
 | psycopg-pool | 3.3.3 | app |
 | boto3 | 1.44.18 | app |
 | pytest | 9.2.0 | app (dev) |
-| httpx | 0.29.0 | app (dev, FastAPI TestClient) |
+| uv_build | 0.13.12 | app (build backend) |
+| httpx2 | 2.17.0 | app (dev, Starlette TestClient; plain httpx is deprecated there) |
 
 Transitive dependencies are pinned by each component's `uv.lock`.
 
@@ -50,6 +51,11 @@ Transitive dependencies are pinned by each component's `uv.lock`.
 | nginx | 1.30.8-alpine | Current stable branch |
 | python | 3.12.16-slim | Matches the instance runtime major.minor |
 | ghcr.io/astral-sh/uv | 0.13.12 | Same uv as local |
+
+## Runtime on the instances
+
+Amazon Linux 2023 packages `nginx` and `python3.12`, installed by `app/deploy/install.sh` from the AL2023 repos (locked
+to the AMI's release version). Their availability and versions are confirmed at the first boot in step 5.
 
 ## To be filled in by later steps
 

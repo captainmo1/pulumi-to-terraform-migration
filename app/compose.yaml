@@ -1,0 +1,52 @@
+# Local stack: nginx -> app -> postgres, same nginx config and page renderer as the EC2 instances.
+#   docker compose up --build -d   then   curl localhost:8080/healthz
+name: write-counter
+
+services:
+  postgres:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: local-dev-only  # gitleaks:allow (local throwaway database)
+      POSTGRES_DB: writecounter
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d writecounter"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://app:local-dev-only@postgres:5432/writecounter  # gitleaks:allow
+      INSTANCE_ID: local-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/livez')"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  nginx:
+    image: nginx:1.30.8-alpine
+    environment:
+      APP_UPSTREAM: app:8000
+      INSTANCE_ID: local-docker
+      AZ: local
+      INDEX_TEMPLATE: /etc/write-counter/index.html.template
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # The image renders templates/*.template into conf.d/ with envsubst; naming it default.conf replaces
+      # the image's own default server.
+      - ./nginx/write-counter.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./nginx/index.html.template:/etc/write-counter/index.html.template:ro
+      - ./deploy/render-index.sh:/docker-entrypoint.d/40-render-index.sh:ro
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      app:
+        condition: service_healthy

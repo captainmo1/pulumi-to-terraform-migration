@@ -1,0 +1,30 @@
+[project]
+name = "write-counter"
+version = "0.1.0"
+description = "Tiny write-counter service that makes lost writes detectable during the migration"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.55.0",
+    "psycopg[binary]==3.3.9",
+    "psycopg-pool==3.3.3",
+    "boto3==1.44.18",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "httpx2==2.17.0",
+]
+
+[build-system]
+requires = ["uv_build==0.13.12"]
+build-backend = "uv_build"
+
+[tool.uv]
+required-version = "==0.13.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]  # do not depend on the editable-install .pth (macOS may hide it and Python skips hidden .pth files)
+markers = ["integration: needs a real Postgres (TEST_DATABASE_URL)"]

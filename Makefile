@@ -5,8 +5,14 @@ SHELL := /bin/bash
 
 PRE_COMMIT_VERSION := 4.7.0
 RUFF_VERSION       := 0.17.6
+UV_VERSION         := 0.13.12
 PRE_COMMIT := uvx pre-commit@$(PRE_COMMIT_VERSION)
 RUFF       := uvx ruff@$(RUFF_VERSION)
+UV         := uvx uv@$(UV_VERSION)
+
+APP_DIST    := dist/write-counter.tar.gz
+COMPOSE     := docker compose -f app/compose.yaml
+LOCAL_DB    := postgresql://app:local-dev-only@127.0.0.1:5432/writecounter
 
 .PHONY: help
 help: ## List targets
@@ -27,8 +33,51 @@ fmt: ## Format Python and Terraform
 	terraform fmt -recursive
 
 .PHONY: test
-test: ## Run all local tests
-	@echo "no tests yet"
+test: app-test ## Run all local tests (no Docker, no AWS)
+
+## ---- app -------------------------------------------------------------------
+
+.PHONY: app-test
+app-test: ## Unit tests for the app (in-memory store)
+	cd app && $(UV) run --frozen pytest -q
+
+.PHONY: app-test-integration
+app-test-integration: ## Store tests against the compose Postgres
+	$(COMPOSE) up -d --wait postgres
+	cd app && TEST_DATABASE_URL=$(LOCAL_DB) $(UV) run --frozen pytest -q -m integration
+
+.PHONY: app-up
+app-up: ## Start nginx + app + postgres locally on http://localhost:8080
+	$(COMPOSE) up -d --build --wait
+
+.PHONY: app-down
+app-down: ## Stop the local stack and delete its data
+	$(COMPOSE) down -v
+
+.PHONY: app-smoke
+app-smoke: ## End-to-end smoke test through nginx (needs app-up)
+	./app/smoke.sh http://localhost:8080
+
+.PHONY: app-dist
+app-dist: ## Build the deployable tarball (aarch64 / CPython 3.12 wheels vendored in)
+	rm -rf build/app dist && mkdir -p build/app/write-counter dist
+	cd app && $(UV) export --frozen --no-dev --no-emit-project --format requirements.txt -o ../build/app/requirements.txt -q
+	cd app && $(UV) build --wheel --out-dir ../build/app/wheel -q
+	$(UV) pip install -q --target build/app/write-counter/vendor --python-version 3.12 \
+		--python-platform aarch64-manylinux_2_28 --only-binary :all: -r build/app/requirements.txt
+	$(UV) pip install -q --target build/app/write-counter/vendor --python-version 3.12 \
+		--python-platform aarch64-manylinux_2_28 --no-deps build/app/wheel/*.whl
+	cp -R app/nginx app/deploy build/app/write-counter/
+	git rev-parse --short HEAD > build/app/write-counter/VERSION
+	COPYFILE_DISABLE=1 tar -czf $(APP_DIST) -C build/app write-counter
+	@echo "built $(APP_DIST) ($$(cat build/app/write-counter/VERSION))"
+
+.PHONY: publish-app
+publish-app: app-dist ## [AWS] Upload the tarball: make publish-app ARTIFACT_BUCKET=<bucket>
+	@test -n "$(ARTIFACT_BUCKET)" || { echo "set ARTIFACT_BUCKET (pulumi -C pulumi/data stack output artifact_bucket)"; exit 1; }
+	@test -z "$$(git status --porcelain)" || { echo "commit first: the tarball is stamped with the git SHA"; exit 1; }
+	aws s3 cp $(APP_DIST) s3://$(ARTIFACT_BUCKET)/app/releases/write-counter-$$(cat build/app/write-counter/VERSION).tar.gz
+	aws s3 cp $(APP_DIST) s3://$(ARTIFACT_BUCKET)/app/write-counter.tar.gz
 
 .PHONY: check
 check: lint test ## Everything that must pass before a commit
