@@ -1,0 +1,204 @@
+# Plan on PRs, apply on main behind the "prod" environment approval (ADR-0004).
+#
+#   pull request   -> plan each changed layer with the read-only role; one PR comment per layer,
+#                     updated in place; on migrate/* branches the migration gate must pass
+#   push to main   -> plan each changed layer again with the read-only role (run summary), then
+#                     apply exactly those saved plans with the apply role once a reviewer approves
+#                     the "prod" environment
+#
+# The bootstrap layer is planned here but never applied by CI: it defines CI's own roles, so it is
+# applied locally (ADR-0004).
+name: terraform
+
+on:
+  pull_request:
+    paths:
+      - "terraform/**"
+      - ".github/workflows/terraform.yml"
+      - ".tflint.hcl"
+      - "scripts/check_migration_plan.py"
+  push:
+    branches: [main]
+    paths:
+      - "terraform/**"
+      - ".github/workflows/terraform.yml"
+
+permissions:
+  contents: read
+
+env:
+  TERRAFORM_VERSION: "1.17.3"
+  AWS_REGION: eu-north-1
+
+jobs:
+  changes:
+    name: changed layers
+    runs-on: ubuntu-24.04
+    outputs:
+      layers: ${{ steps.detect.outputs.layers }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: detect
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          changed=$(git diff --name-only "$BASE" "$GITHUB_SHA")
+          all=false
+          if grep -qxE '\.github/workflows/terraform\.yml|\.tflint\.hcl' <<<"$changed"; then all=true; fi
+          layers=()
+          # Dependency order: applies run in this order.
+          for l in bootstrap network data compute; do
+            [ -d "terraform/$l" ] || continue
+            if $all || grep -q "^terraform/$l/" <<<"$changed"; then layers+=("$l"); fi
+          done
+          json=$(printf '%s\n' "${layers[@]}" | jq -Rnc '[inputs | select(length > 0)]')
+          echo "layers=$json" >> "$GITHUB_OUTPUT"
+          echo "changed layers: $json"
+
+  plan:
+    name: plan ${{ matrix.layer }}
+    needs: changes
+    if: needs.changes.outputs.layers != '[]'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # OIDC
+      pull-requests: write # plan comment
+    strategy:
+      fail-fast: false
+      matrix:
+        layer: ${{ fromJSON(needs.changes.outputs.layers) }}
+    defaults:
+      run:
+        working-directory: terraform/${{ matrix.layer }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ secrets.AWS_PLAN_ROLE_ARN }}
+          role-session-name: gh-plan-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+          # Public repo, public logs: mask the account ID everywhere it would be printed.
+          mask-aws-account-id: true
+      - name: plan
+        id: plan
+        run: |
+          terraform init -input=false -lockfile=readonly
+          terraform plan -input=false -no-color -lock-timeout=5m -out=tfplan | tee plan.log
+          terraform show -no-color tfplan > plan.txt
+          terraform show -json tfplan > plan.json
+          # PR comments are public and not covered by log masking: redact the account ID there.
+          acct=$(aws sts get-caller-identity --query Account --output text)
+          sed -i "s/$acct/<ACCOUNT_ID>/g" plan.txt plan.log
+          grep -E '^(Plan:|No changes\.)' plan.log | tail -1 > summary.txt || echo "see the plan" > summary.txt
+      - name: migration gate
+        id: gate
+        if: startsWith(github.head_ref, 'migrate/')
+        run: python3 "$GITHUB_WORKSPACE/scripts/check_migration_plan.py" plan.json --markdown gate.md
+      - name: save plan for apply
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tfplan-${{ matrix.layer }}
+          path: terraform/${{ matrix.layer }}/tfplan
+          retention-days: 1
+      - name: run summary
+        if: always() && steps.plan.outcome != 'skipped'
+        run: |
+          { echo "### ${{ matrix.layer }}: $(cat summary.txt 2>/dev/null)"
+            [ -f gate.md ] && cat gate.md
+            echo '<details><summary>plan</summary>'; echo; echo '```'; head -c 60000 plan.txt 2>/dev/null || cat plan.log; echo '```'; echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: PR comment
+        if: always() && github.event_name == 'pull_request' && steps.plan.outcome != 'skipped'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          LAYER: ${{ matrix.layer }}
+          PLAN_OUTCOME: ${{ steps.plan.outcome }}
+          GATE_OUTCOME: ${{ steps.gate.outcome }}
+        with:
+          script: |
+            const fs = require('fs');
+            const dir = `terraform/${process.env.LAYER}`;
+            const read = (f) => { try { return fs.readFileSync(`${dir}/${f}`, 'utf8'); } catch { return ''; } };
+            const marker = `<!-- terraform-plan:${process.env.LAYER} -->`;
+            const plan = read('plan.txt') || read('plan.log');
+            const limit = 60000;
+            const body = [
+              marker,
+              `### Terraform plan: \`${process.env.LAYER}\` (${process.env.PLAN_OUTCOME})`,
+              read('summary.txt').trim(),
+              read('gate.md'),
+              '<details><summary>Show plan</summary>', '', '```', plan.length > limit ? plan.slice(0, limit) + '\n... truncated, see the run summary' : plan, '```', '</details>',
+              '',
+              `<sub>commit ${context.sha.slice(0, 7)}, run [${context.runId}](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}) attempt ${process.env.GITHUB_RUN_ATTEMPT}</sub>`,
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((c) => c.body && c.body.startsWith(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+              core.info(`updated plan comment ${existing.id}`);
+            } else {
+              const { data } = await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              core.info(`created plan comment ${data.id}`);
+            }
+
+  apply:
+    name: apply
+    needs: [changes, plan]
+    if: github.event_name == 'push' && needs.changes.outputs.layers != '[]'
+    runs-on: ubuntu-24.04
+    environment: prod # reviewer approval; branch policy: main only
+    concurrency:
+      group: terraform-apply
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: tfplan-*
+          path: plans
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ secrets.AWS_APPLY_ROLE_ARN }}
+          role-session-name: gh-apply-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+          # Public repo, public logs: mask the account ID everywhere it would be printed.
+          mask-aws-account-id: true
+      - name: apply the reviewed plans, in dependency order
+        env:
+          LAYERS: ${{ needs.changes.outputs.layers }}
+        run: |
+          for layer in $(jq -r '.[]' <<<"$LAYERS"); do
+            if [ "$layer" = bootstrap ]; then
+              echo "::notice::bootstrap defines CI's own roles and is applied locally (ADR-0004); skipping"
+              continue
+            fi
+            echo "::group::apply $layer"
+            (cd "terraform/$layer" \
+              && terraform init -input=false -lockfile=readonly \
+              && terraform apply -input=false -no-color -lock-timeout=5m "$GITHUB_WORKSPACE/plans/tfplan-$layer/tfplan") \
+              | tee "apply-$layer.log"
+            echo "::endgroup::"
+            { echo "### apply $layer"; grep -E '^Apply complete!' "apply-$layer.log" || true; } >> "$GITHUB_STEP_SUMMARY"
+          done

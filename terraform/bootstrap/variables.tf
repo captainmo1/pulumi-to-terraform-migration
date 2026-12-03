@@ -4,10 +4,20 @@ variable "region" {
   default     = "eu-north-1"
 }
 
-variable "github_repository" {
-  description = "owner/name of the repository whose workflows may assume the CI roles."
+variable "github_oidc_subject_prefix" {
+  description = <<-EOT
+    Start of the `sub` claim in this repository's GitHub OIDC tokens. The repository uses GitHub's
+    immutable subject format, repo:<owner>@<owner-id>/<repo>@<repo-id>, so a renamed or re-created
+    owner/repository can never match. Read it with:
+    gh api repos/<owner>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix
+  EOT
   type        = string
-  default     = "captainmo1/pulumi-to-terraform-migration"
+  default     = "repo:captainmo1@96528303/pulumi-to-terraform-migration@1481345529"
+
+  validation {
+    condition     = can(regex("^repo:[^@/]+@[0-9]+/[^@/]+@[0-9]+$", var.github_oidc_subject_prefix))
+    error_message = "Expected the immutable form repo:<owner>@<owner-id>/<repo>@<repo-id>."
+  }
 }
 
 variable "state_bucket_name" {

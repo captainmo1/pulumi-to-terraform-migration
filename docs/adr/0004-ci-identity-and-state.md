@@ -22,8 +22,13 @@ state. How much may each CI identity do, and where does state live?
 
 | Role | Trusted `sub` | Permissions |
 |---|---|---|
-| `github-terraform-plan` | `repo:<repo>:pull_request`, `repo:<repo>:ref:refs/heads/main` | `ReadOnlyAccess`, plus read access to the state objects, write/delete only on the `.tflock` lock files, and the state KMS key |
-| `github-terraform-apply` | `repo:<repo>:environment:prod` only | `AdministratorAccess` |
+| `github-terraform-plan` | `<prefix>:pull_request`, `<prefix>:ref:refs/heads/main` | `ReadOnlyAccess`, plus read access to the state objects, write/delete only on the `.tflock` lock files, and the state KMS key |
+| `github-terraform-apply` | `<prefix>:environment:prod` only | `AdministratorAccess` |
+
+`<prefix>` is the repository's immutable OIDC subject, `repo:<owner>@<owner-id>/<repo>@<repo-id>` (GitHub's
+`sub_claim_prefix` for this repository). It contains numeric IDs, so a renamed account or a re-created repository
+with the same name can't match. That matters here: the owning account was renamed once already. (The first PR run
+failed because the trust policy expected the name-only form; see `docs/evidence/09-ci/`.)
 
 - The apply role can only be assumed by a job running in the `prod` GitHub environment. That environment allows only
   `main` and requires a reviewer's approval (configured in step 9). So "restricted to main" is enforced by GitHub's

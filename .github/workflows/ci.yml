@@ -1,0 +1,117 @@
+# Static checks on every PR and on main. No AWS access.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned versions: docs/versions.md
+  TERRAFORM_VERSION: "1.17.3"
+  TOFU_VERSION: "1.13.11"
+  TFLINT_VERSION: "v0.66.0"
+  UV_VERSION: "0.13.12"
+  RUFF_VERSION: "0.17.6"
+  GITLEAKS_IMAGE: "ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+
+jobs:
+  layers:
+    name: find terraform layers
+    runs-on: ubuntu-24.04
+    outputs:
+      layers: ${{ steps.find.outputs.layers }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: find
+        run: |
+          layers=$(find terraform -mindepth 1 -maxdepth 1 -type d ! -name modules -exec basename {} \; | sort | jq -Rnc '[inputs]')
+          echo "layers=$layers" >> "$GITHUB_OUTPUT"
+          echo "layers: $layers"
+
+  terraform:
+    name: terraform ${{ matrix.layer }}
+    needs: layers
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        layer: ${{ fromJSON(needs.layers.outputs.layers) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: ${{ env.TOFU_VERSION }}
+          tofu_wrapper: false
+      - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
+        with:
+          tflint_version: ${{ env.TFLINT_VERSION }}
+          github_token: ${{ github.token }}
+      - name: fmt
+        run: terraform fmt -check -recursive -diff "terraform/${{ matrix.layer }}"
+      - name: validate (terraform)
+        working-directory: terraform/${{ matrix.layer }}
+        run: |
+          terraform init -backend=false -input=false -lockfile=readonly
+          terraform validate
+      - name: validate (opentofu)
+        # In a copy without the lock file: OpenTofu resolves providers from its own registry, so
+        # it would add its own hashes to Terraform's lock file.
+        run: |
+          work=$(mktemp -d)
+          cp -R "terraform/${{ matrix.layer }}/." "$work"
+          rm -rf "$work/.terraform" "$work/.terraform.lock.hcl"
+          cd "$work"
+          tofu init -backend=false -input=false
+          tofu validate
+      - name: tflint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          tflint --init --config "$GITHUB_WORKSPACE/.tflint.hcl"
+          tflint --chdir "terraform/${{ matrix.layer }}" --config "$GITHUB_WORKSPACE/.tflint.hcl"
+
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: ruff
+        run: |
+          uvx "ruff@${RUFF_VERSION}" check .
+          uvx "ruff@${RUFF_VERSION}" format --check .
+      - name: app tests
+        working-directory: app
+        run: uv run --frozen pytest -q
+      - name: scripts tests
+        working-directory: scripts
+        run: uv run --frozen pytest -q
+
+  gitleaks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # scan the whole history, not just the last commit
+      - name: scan history
+        run: docker run --rm -v "$PWD:/repo" "$GITLEAKS_IMAGE" git /repo --config /repo/.gitleaks.toml --redact --verbose

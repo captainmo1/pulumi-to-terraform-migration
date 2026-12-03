@@ -6,7 +6,7 @@
 
 locals {
   oidc_host = "token.actions.githubusercontent.com"
-  repo_sub  = "repo:${var.github_repository}"
+  repo_sub  = var.github_oidc_subject_prefix
 }
 
 resource "aws_iam_openid_connect_provider" "github" {
