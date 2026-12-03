@@ -1,0 +1,13 @@
+==> creating KMS key alias/pulumi-secrets
+==> creating bucket pulumi-state-<ACCOUNT_ID>-eu-north-1
+{
+    "Location": "http://pulumi-state-<ACCOUNT_ID>-eu-north-1.s3.amazonaws.com/",
+    "BucketArn": "arn:aws:s3:::pulumi-state-<ACCOUNT_ID>-eu-north-1"
+}
+==> creating budget pulumi-to-terraform-migration ($50/month)
+
+Done. Point Pulumi at the backend (keep it out of git: add this line under [env] in mise.local.toml):
+
+  PULUMI_BACKEND_URL = "s3://pulumi-state-<ACCOUNT_ID>-eu-north-1?region=eu-north-1&awssdk=v2&profile=p2tf"
+  # secrets provider for new stacks:
+  awskms://alias/pulumi-secrets?region=eu-north-1

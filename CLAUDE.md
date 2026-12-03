@@ -50,7 +50,8 @@ creation timestamps). Small, sharp, well documented, believable as a few days of
 - Python: 3.12, uv, one `pyproject.toml` + `uv.lock` per component, exact pins (`==`). Lint/format with ruff (root
   `ruff.toml`). Tests with pytest.
 - ADRs: MADR format, `docs/adr/NNNN-kebab-title.md`, numbered sequentially, never rewritten once accepted (supersede).
-- Evidence: `docs/evidence/<step>/`, redacted, with a short README saying what was run and when.
+- Evidence: `docs/evidence/<step>/`, redacted with `scripts/redact.py`, with a short README saying what was run and
+  when. Raw output goes to `docs/evidence/<step>/raw/` (gitignored).
 - CLIs are pinned in `mise.toml`. Claude's shell doesn't activate mise: run tools as `mise exec -- <cmd>` (including
   `mise exec -- make ...`). `grep` may be shadowed by a broken shell function; use `command grep`.
 - `make help` lists the entry points. Run `make check` (pre-commit on all files + tests) before committing.

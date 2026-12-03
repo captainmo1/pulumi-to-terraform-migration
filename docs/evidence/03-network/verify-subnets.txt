@@ -1,0 +1,4 @@
+subnet-0819b0b19eb5400a1	eu-north-1a	10.0.0.0/24	True
+subnet-09d05b1559e7c7ef8	eu-north-1a	10.0.1.0/24	False
+subnet-09e933e16070d2833	eu-north-1b	10.0.128.0/24	True
+subnet-0de0aeea5d004df6b	eu-north-1b	10.0.129.0/24	False

@@ -1,0 +1,9 @@
+versioning: Enabled
+encryption: aws:kms	True
+public access block: True	True	True	True
+ownership: BucketOwnerEnforced
+policy sid: ['DenyInsecureTransport']
+tags: Project=write-counter Environment=prod Repository=pulumi-to-terraform-migration
+budget: 50.0	MONTHLY
+budget notifications: ACTUAL:100.0 ACTUAL:50.0 ACTUAL:80.0 FORECASTED:100.0
+kms rotation: True

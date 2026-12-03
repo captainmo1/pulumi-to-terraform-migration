@@ -1,0 +1,5 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::network::pulumi:pulumi:Stack::network-prod]
+Resources:
+    22 unchanged

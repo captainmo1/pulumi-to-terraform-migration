@@ -1,0 +1,16 @@
+# Default gitleaks rules, plus one narrow allowlist.
+[extend]
+useDefault = true
+
+# Pulumi stack files hold the stack's data key and `secure:` config values *encrypted with our KMS key*
+# (secrets provider awskms://alias/pulumi-secrets). Committing them is how Pulumi is meant to be used;
+# they can only be decrypted with access to that key. Only lines of exactly those two shapes are allowed;
+# any other secret in a Pulumi.*.yaml file is still reported. (A path-scoped allowlist was tried first and
+# silenced *every* finding in those files, so it is deliberately not path-based.)
+[[allowlists]]
+description = "KMS-encrypted Pulumi stack config"
+regexTarget = "line"
+regexes = [
+    '''^\s*encryptedkey: [A-Za-z0-9+/=]+\s*$''',
+    '''^\s*secure: v1:[A-Za-z0-9+/=:]+\s*$''',
+]

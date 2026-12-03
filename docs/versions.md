@@ -52,6 +52,14 @@ a fork of or linked from encode/httpx (its README, docs site and PyPI page do no
 original project doesn't endorse doesn't meet our bar for adding a dependency, so we stay on `httpx` and filter that one
 warning in `app/pyproject.toml`. Revisit if encode/httpx points to it.
 
+## Pulumi packages (legacy stacks)
+
+| Package | Pinned | Notes |
+|---|---|---|
+| pulumi | 3.279.0 | same as the CLI |
+| pulumi-awsx | 3.15.0 | its children use its own default AWS provider, **7.53.0** |
+| pulumi-aws | 7.55.0 in network (unused there directly); **7.53.0 from step 4** | aligned with awsx so the whole legacy setup runs on one provider version |
+
 ## Container images (local development only)
 
 | Image | Tag | Why this tag |
@@ -85,7 +93,7 @@ to the AMI's release version). Their availability and versions are confirmed at 
 ## To be filled in by later steps
 
 - Terraform AWS provider: the upstream terraform-provider-aws version that our pulumi-aws release is built on (step 8).
-- Pulumi packages: pulumi, pulumi-aws, pulumi-awsx, pulumi-terraform (steps 3–5, 12).
+- pulumi-terraform (step 12).
 - GitHub Actions: pinned to commit SHAs with the tag in a comment (step 9).
 
 ## Local machine

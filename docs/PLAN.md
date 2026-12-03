@@ -15,7 +15,7 @@ another stack's group).
       Makefile, ADR-0001 (MADR), CLAUDE.md, docs/PLAN.md, README skeleton, docs/versions.md, CLI inventory.
 - [x] **2. feat(app): write-counter service.** FastAPI + Postgres, nginx config, systemd unit, tests, local docker
       compose, tarball packaging (`make app-dist`) and `make publish-app`.
-- [ ] **3. feat(pulumi): network stack [live].** `scripts/bootstrap-pulumi-backend.sh` (idempotent: S3 state bucket with
+- [x] **3. feat(pulumi): network stack [live].** `scripts/bootstrap-pulumi-backend.sh` (idempotent: S3 state bucket with
       versioning/encryption/public access block, KMS key, AWS Budget). awsx `ec2.Vpc`, 2 AZs, single NAT, auto-naming,
       stack-wide tag transform. Export outputs.
 - [ ] **4. feat(pulumi): data stack [live].** RDS PostgreSQL (master password via `pulumi config --secret`), subnet group,

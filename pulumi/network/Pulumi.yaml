@@ -1,0 +1,6 @@
+name: network
+description: Legacy network layer - awsx VPC across 2 AZs with a single NAT gateway
+runtime:
+  name: python
+  options:
+    toolchain: uv
