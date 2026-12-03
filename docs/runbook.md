@@ -3,6 +3,16 @@
 The procedure behind [ADR-0003](adr/0003-migration-plan.md). Filled in as the harness (step 10) and the pilot
 (step 11) turn it into tested commands; until then, sections marked TODO are deliberately empty.
 
+## One-time CI setup (GitHub settings, not in code)
+
+1. Repository **secrets** `AWS_PLAN_ROLE_ARN` and `AWS_APPLY_ROLE_ARN`: the `plan_role_arn` and `apply_role_arn`
+   outputs of `terraform/bootstrap`. Secrets, not variables: the repo and its Actions logs are public, and GitHub
+   masks secrets in logs but prints variables.
+2. Environment `prod`: a required reviewer, and deployment branches limited to `main`. The apply role trusts only jobs
+   in this environment (ADR-0004).
+3. Branch protection on `main`: pull requests required, with the `ci` checks and the `terraform` plan as required
+   status checks.
+
 ## Before any wave
 
 - [ ] `aws login --profile p2tf` is fresh (k6 doesn't need it, but every `aws`/`pulumi` command does).
@@ -19,8 +29,8 @@ Branch `migrate/<wave>`, one PR, two commits (adopt, release).
 | 1 | Snapshot before | <!-- TODO(step 10): verify/snapshot.sh --> | file saved |
 | 2 | Start load | <!-- TODO(step 10): k6 run ... --> | k6 running, 0 errors |
 | 3 | Generate imports | `make gen-imports STACK=<project> WAVE=<wave> OUT=terraform/<layer>` (read-only export; the raw export stays in gitignored `build/`) | exit 0: no unmapped resources, no errors; HCL uses the physical names from `build/imports/*-report.md` |
-| 4 | Adopt PR | commit 1: HCL + import blocks | CI plan comment: imports + no-ops only (migration gate green) |
-| 5 | Apply | merge → approve `prod` environment | apply log: N imported, 0 added/changed/destroyed |
+| 4 | Adopt PR | commit 1: HCL + import blocks; branch `migrate/<wave>` | CI plan comment: imports + no-ops only; the `migration gate` step (`scripts/check_migration_plan.py`) passes |
+| 5 | Apply | merge → review the main-branch plan in the run summary → approve the `prod` environment | apply log: N imported, 0 added/changed/destroyed |
 | 6 | Verify adoption | `terraform plan` on the layer | no changes |
 | 7 | Release, part 1 | `protect=False`, `retain_on_delete=True` → `pulumi up` | preview: no AWS changes |
 | 8 | Release, part 2 | remove the code → `pulumi up` | preview: only `[retain]` deletes |

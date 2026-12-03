@@ -1,0 +1,95 @@
+# Nightly drift check: plan every layer read-only; open or update one GitHub issue when anything
+# differs from the code, close it again once everything is clean.
+name: drift
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # 03:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TERRAFORM_VERSION: "1.17.3"
+  AWS_REGION: eu-north-1
+
+jobs:
+  drift:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # OIDC; scheduled runs use main, which the plan role trusts
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ secrets.AWS_PLAN_ROLE_ARN }}
+          role-session-name: gh-drift-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+          # Public repo, public logs: mask the account ID everywhere it would be printed.
+          mask-aws-account-id: true
+      - name: plan every layer
+        id: plan
+        run: |
+          status=clean
+          acct=$(aws sts get-caller-identity --query Account --output text)
+          : > report.md
+          for dir in $(find terraform -mindepth 1 -maxdepth 1 -type d ! -name modules | sort); do
+            layer=$(basename "$dir")
+            set +e
+            (cd "$dir" && terraform init -input=false -lockfile=readonly >/dev/null \
+              && terraform plan -input=false -no-color -lock-timeout=5m -detailed-exitcode > "$GITHUB_WORKSPACE/plan-$layer.log" 2>&1)
+            code=$?
+            set -e
+            case $code in
+              0) echo "- \`$layer\`: no changes" >> report.md ;;
+              2) status=drift
+                 { echo "- \`$layer\`: **drift**: $(grep -E '^Plan:' "plan-$layer.log" | tail -1)"
+                   echo '  <details><summary>plan</summary>'; echo; echo '  ```'
+                   head -c 20000 "plan-$layer.log" | sed 's/^/  /'; echo '  ```'; echo '  </details>'
+                 } >> report.md ;;
+              *) status=drift
+                 echo "- \`$layer\`: **plan failed** (exit $code), see the run log" >> report.md
+                 cat "plan-$layer.log" ;;
+            esac
+          done
+          # The issue body is public and not covered by log masking.
+          sed -i "s/$acct/<ACCOUNT_ID>/g" report.md
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: open, update or close the drift issue
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          STATUS: ${{ steps.plan.outputs.status }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const label = 'drift';
+            const title = 'Terraform drift detected';
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            try { await github.rest.issues.getLabel({ owner, repo, name: label }); }
+            catch { await github.rest.issues.createLabel({ owner, repo, name: label, color: 'd73a4a' }); }
+            const open = (await github.rest.issues.listForRepo({ owner, repo, labels: label, state: 'open' })).data;
+            const report = fs.readFileSync('report.md', 'utf8');
+            if (process.env.STATUS === 'drift') {
+              const body = `The nightly plan found differences between the code and AWS.\n\n${report}\n\nLast checked: [run ${context.runId}](${run})`;
+              if (open.length) {
+                await github.rest.issues.update({ owner, repo, issue_number: open[0].number, body });
+              } else {
+                await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+              }
+            } else {
+              for (const issue of open) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: `No drift in [run ${context.runId}](${run}). Closing.` });
+                await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+              }
+            }

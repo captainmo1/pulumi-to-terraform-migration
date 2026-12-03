@@ -37,7 +37,7 @@ another stack's group).
       layer, GitHub OIDC provider, read-only plan role (PRs), apply role (main + `prod` environment). Local state, then
       migrated into the bucket. AWS provider pinned to the upstream version our pulumi-aws is built on. `default_tags`
       match the Pulumi transform exactly. Commit `.terraform.lock.hcl`.
-- [ ] **9. ci: terraform workflow.** fmt/validate/tflint + tofu validate per layer, pytest + ruff, gitleaks; PR plan per
+- [x] **9. ci: terraform workflow.** fmt/validate/tflint + tofu validate per layer, pytest + ruff, gitleaks; PR plan per
       changed layer via OIDC as an in-place PR comment; apply on merge behind `prod` approval; migration gate on
       `migrate/*` (plan JSON: only no-op/import); nightly drift plan opening/updating an issue.
 - [ ] **10. feat(verify): measurement harness [live].** k6 (constant-arrival-rate writes with run_id + seq, reads of `/`

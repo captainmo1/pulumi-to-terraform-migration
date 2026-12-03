@@ -69,6 +69,23 @@ Each layer commits `.terraform.lock.hcl` with hashes for `darwin_arm64` (local) 
 | pulumi-awsx | 3.15.0 | its children use its own default AWS provider, **7.53.0** |
 | pulumi-aws | 7.53.0 (data, compute); network keeps 7.55.0 in its lockfile but creates nothing with it | aligned with awsx: every legacy resource runs on AWS provider 7.53.0 |
 
+## GitHub Actions (pinned to commit SHAs, tag in a comment)
+
+| Action | Tag | Commit |
+|---|---|---|
+| actions/checkout | v7.0.1 | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
+| aws-actions/configure-aws-credentials | v6.3.2 | `dc15517bef6b1d2dbba9c6871a971c61ecfbc08e` |
+| hashicorp/setup-terraform | v4.0.1 | `dfe3c3f87815947d99a8997f908cb6525fc44e9e` |
+| opentofu/setup-opentofu | v2.0.2 | `a1320f892987e89d278cc92dc5adc984fb93aca4` |
+| terraform-linters/setup-tflint | v6.3.2 | `6ffdbaa3be476b3431f7275c26966ef32ff60337` |
+| astral-sh/setup-uv | v10.4.2 | `36300bab3f61b84e19f32b6bd26b7897f3c7e951` |
+| actions/github-script | v9.0.0 | `3a2844b7e9c422d3c10d287c895573f7108da1b3` |
+| actions/upload-artifact | v7.0.2 | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
+| actions/download-artifact | v8.0.2 | `9000827ccba6bdab643e8b6fd33ac0654aef8333` |
+
+The gitleaks image in CI is pinned by digest: `ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f`.
+Workflows were checked with actionlint 1.7.12 (local, Docker) before the first push. Looked up 2026-12-03.
+
 ## Container images (local development only)
 
 | Image | Tag | Why this tag |
@@ -103,7 +120,6 @@ installs and passes `nginx -t`.
 ## To be filled in by later steps
 
 - pulumi-terraform (step 12).
-- GitHub Actions: pinned to commit SHAs with the tag in a comment (step 9).
 
 ## Local machine
 
