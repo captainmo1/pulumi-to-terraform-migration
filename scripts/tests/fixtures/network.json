@@ -1,0 +1,270 @@
+{
+  "version": 3,
+  "deployment": {
+    "manifest": {
+      "time": "2026-12-03T00:00:00Z",
+      "magic": "fixture",
+      "version": "v3.279.0"
+    },
+    "secrets_providers": {
+      "type": "cloud",
+      "state": {
+        "url": "awskms://alias/pulumi-secrets?region=eu-north-1"
+      }
+    },
+    "resources": [
+      {
+        "urn": "urn:pulumi:prod::network::pulumi:pulumi:Stack::network-prod",
+        "custom": false,
+        "type": "pulumi:pulumi:Stack",
+        "inputs": {},
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::network::pulumi:providers:awsx::default_3_15_0",
+        "custom": true,
+        "id": "fcde15a8-5536-43d1-9f2f-16c6262f5780",
+        "type": "pulumi:providers:awsx",
+        "inputs": {},
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc::main",
+        "custom": false,
+        "type": "awsx:ec2:Vpc",
+        "parent": "urn:pulumi:prod::network::pulumi:pulumi:Stack::network-prod",
+        "inputs": {
+          "cidrBlock": "10.0.0.0/16"
+        },
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0",
+        "custom": true,
+        "id": "18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "type": "pulumi:providers:aws",
+        "inputs": {},
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc::main",
+        "custom": true,
+        "id": "vpc-059ec81c1ea352544",
+        "type": "aws:ec2/vpc:Vpc",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc::main",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "cidrBlock": "10.0.0.0/16"
+        },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:vpc/vpc-059ec81c1ea352544",
+          "cidrBlock": "10.0.0.0/16",
+          "id": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet::main-private-1",
+        "custom": true,
+        "id": "subnet-09d05b1559e7c7ef8",
+        "type": "aws:ec2/subnet:Subnet",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc::main",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "availabilityZone": "eu-north-1a",
+          "cidrBlock": "10.0.1.0/24",
+          "vpcId": "vpc-059ec81c1ea352544"
+        },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:subnet/subnet-09d05b1559e7c7ef8",
+          "availabilityZone": "eu-north-1a",
+          "cidrBlock": "10.0.1.0/24",
+          "id": "subnet-09d05b1559e7c7ef8",
+          "vpcId": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/internetGateway:InternetGateway::main",
+        "custom": true,
+        "id": "igw-0a6f2345926a019ff",
+        "type": "aws:ec2/internetGateway:InternetGateway",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc::main",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "vpcId": "vpc-059ec81c1ea352544"
+        },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:internet-gateway/igw-0a6f2345926a019ff",
+          "id": "igw-0a6f2345926a019ff",
+          "vpcId": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable::main-private-1",
+        "custom": true,
+        "id": "rtb-0816e01c1e8d92be8",
+        "type": "aws:ec2/routeTable:RouteTable",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet::main-private-1",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "vpcId": "vpc-059ec81c1ea352544"
+        },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:route-table/rtb-0816e01c1e8d92be8",
+          "id": "rtb-0816e01c1e8d92be8",
+          "vpcId": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet::main-public-1",
+        "custom": true,
+        "id": "subnet-0819b0b19eb5400a1",
+        "type": "aws:ec2/subnet:Subnet",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc::main",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "availabilityZone": "eu-north-1a",
+          "cidrBlock": "10.0.0.0/24",
+          "vpcId": "vpc-059ec81c1ea352544"
+        },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:subnet/subnet-0819b0b19eb5400a1",
+          "availabilityZone": "eu-north-1a",
+          "cidrBlock": "10.0.0.0/24",
+          "id": "subnet-0819b0b19eb5400a1",
+          "vpcId": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/routeTableAssociation:RouteTableAssociation::main-private-1",
+        "custom": true,
+        "id": "rtbassoc-0b31d44fb0aa58315",
+        "type": "aws:ec2/routeTableAssociation:RouteTableAssociation",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable::main-private-1",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "routeTableId": "rtb-0816e01c1e8d92be8",
+          "subnetId": "subnet-09d05b1559e7c7ef8"
+        },
+        "outputs": {
+          "gatewayId": "",
+          "id": "rtbassoc-0b31d44fb0aa58315",
+          "routeTableId": "rtb-0816e01c1e8d92be8",
+          "subnetId": "subnet-09d05b1559e7c7ef8"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable::main-public-1",
+        "custom": true,
+        "id": "rtb-07f8c195de1613a6f",
+        "type": "aws:ec2/routeTable:RouteTable",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet::main-public-1",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "vpcId": "vpc-059ec81c1ea352544"
+        },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:route-table/rtb-07f8c195de1613a6f",
+          "id": "rtb-07f8c195de1613a6f",
+          "vpcId": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/eip:Eip::main-1",
+        "custom": true,
+        "id": "eipalloc-04b8b310938847b98",
+        "type": "aws:ec2/eip:Eip",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet::main-public-1",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {},
+        "outputs": {
+          "address": null,
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:elastic-ip/eipalloc-04b8b310938847b98",
+          "id": "eipalloc-04b8b310938847b98"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/routeTableAssociation:RouteTableAssociation::main-public-1",
+        "custom": true,
+        "id": "rtbassoc-0d516a47800d474e0",
+        "type": "aws:ec2/routeTableAssociation:RouteTableAssociation",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable::main-public-1",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "routeTableId": "rtb-07f8c195de1613a6f",
+          "subnetId": "subnet-0819b0b19eb5400a1"
+        },
+        "outputs": {
+          "gatewayId": "",
+          "id": "rtbassoc-0d516a47800d474e0",
+          "routeTableId": "rtb-07f8c195de1613a6f",
+          "subnetId": "subnet-0819b0b19eb5400a1"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/route:Route::main-public-1",
+        "custom": true,
+        "id": "r-rtb-07f8c195de1613a6f1080289494",
+        "type": "aws:ec2/route:Route",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable::main-public-1",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "destinationCidrBlock": "0.0.0.0/0",
+          "gatewayId": "igw-0a6f2345926a019ff",
+          "routeTableId": "rtb-07f8c195de1613a6f"
+        },
+        "outputs": {
+          "destinationCidrBlock": "0.0.0.0/0",
+          "gatewayId": "igw-0a6f2345926a019ff",
+          "id": "r-rtb-07f8c195de1613a6f1080289494",
+          "natGatewayId": "",
+          "routeTableId": "rtb-07f8c195de1613a6f"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/natGateway:NatGateway::main-1",
+        "custom": true,
+        "id": "nat-05bfa37913f3a3238",
+        "type": "aws:ec2/natGateway:NatGateway",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet::main-public-1",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "subnetId": "subnet-0819b0b19eb5400a1"
+        },
+        "outputs": {
+          "id": "nat-05bfa37913f3a3238",
+          "routeTableId": null,
+          "subnetId": "subnet-0819b0b19eb5400a1",
+          "vpcId": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/route:Route::main-private-1",
+        "custom": true,
+        "id": "r-rtb-0816e01c1e8d92be81080289494",
+        "type": "aws:ec2/route:Route",
+        "parent": "urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable::main-private-1",
+        "provider": "urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94",
+        "inputs": {
+          "destinationCidrBlock": "0.0.0.0/0",
+          "natGatewayId": "nat-05bfa37913f3a3238",
+          "routeTableId": "rtb-0816e01c1e8d92be8"
+        },
+        "outputs": {
+          "destinationCidrBlock": "0.0.0.0/0",
+          "gatewayId": "",
+          "id": "r-rtb-0816e01c1e8d92be81080289494",
+          "natGatewayId": "nat-05bfa37913f3a3238",
+          "routeTableId": "rtb-0816e01c1e8d92be8"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::network::pulumi:providers:pulumi::default",
+        "custom": true,
+        "id": "ca0c5aad-bf80-48a6-819f-ed248c4b4222",
+        "type": "pulumi:providers:pulumi",
+        "inputs": {},
+        "outputs": {}
+      }
+    ]
+  }
+}

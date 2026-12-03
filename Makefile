@@ -36,7 +36,22 @@ fmt: ## Format Python and Terraform
 	terraform fmt -recursive
 
 .PHONY: test
-test: app-test ## Run all local tests (no Docker, no AWS)
+test: app-test scripts-test ## Run all local tests (no Docker, no AWS)
+
+.PHONY: scripts-test
+scripts-test: ## Tests for scripts/ (gen_imports.py, on sanitized fixtures)
+	cd scripts && $(UV) run --frozen pytest -q
+
+.PHONY: gen-imports
+gen-imports: ## Import blocks + report: make gen-imports STACK=data [WAVE=pilot] OUT=terraform/data
+	@test -n "$(STACK)" -a -n "$(OUT)" || { echo "usage: make gen-imports STACK=<project> [WAVE=<wave>] OUT=<layer dir>"; exit 1; }
+	@mkdir -p build/imports
+	pulumi -C pulumi/$(STACK) stack export --stack prod --file $(CURDIR)/build/imports/$(STACK).stack-export.json
+	$(UV) run --project scripts python scripts/gen_imports.py \
+		--export build/imports/$(STACK).stack-export.json --mapping scripts/import-mapping.yaml \
+		--stack $(STACK) $(if $(WAVE),--wave $(WAVE)) \
+		--account-expr data.aws_caller_identity.current.account_id \
+		--imports-out $(OUT)/imports.tf --report-out build/imports/$(STACK)$(if $(WAVE),-$(WAVE))-report.md
 
 ## ---- app -------------------------------------------------------------------
 

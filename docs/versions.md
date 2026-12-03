@@ -42,6 +42,7 @@ Every tool, package, image and action is pinned. Versions were looked up from th
 | boto3 | 1.44.18 | app |
 | pytest | 9.2.0 | app (dev) |
 | uv_build | 0.13.12 | app (build backend) |
+| pyyaml | 6.0.4 | scripts |
 | httpx | 0.29.0 | app (dev, Starlette TestClient). Not `httpx2`: see below |
 
 Transitive dependencies are pinned by each component's `uv.lock`.

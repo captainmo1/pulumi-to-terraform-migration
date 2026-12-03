@@ -45,7 +45,7 @@ flowchart LR
 - [ADR-0003: migration plan and safety rails](docs/adr/0003-migration-plan.md)
 - [Runbook](docs/runbook.md)
 - Best wave PR <!-- TODO: link (steps 11–14) -->
-- `scripts/gen_imports.py` <!-- TODO: link (step 7) -->
+- [`scripts/gen_imports.py`](scripts/gen_imports.py): Pulumi stack export → Terraform import blocks + report ([mapping](scripts/import-mapping.yaml))
 - Retro <!-- TODO: link (step 17) -->
 
 ## How it works

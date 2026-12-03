@@ -1,0 +1,231 @@
+{
+  "version": 3,
+  "deployment": {
+    "manifest": {
+      "time": "2026-12-03T00:00:00Z",
+      "magic": "fixture",
+      "version": "v3.279.0"
+    },
+    "secrets_providers": {
+      "type": "cloud",
+      "state": {
+        "url": "awskms://alias/pulumi-secrets?region=eu-north-1"
+      }
+    },
+    "resources": [
+      {
+        "urn": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "custom": false,
+        "type": "pulumi:pulumi:Stack",
+        "inputs": {},
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::data::pulumi:providers:pulumi::default",
+        "custom": true,
+        "id": "d003b213-53e8-4380-a612-0e7c81112efe",
+        "type": "pulumi:providers:pulumi",
+        "inputs": {},
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::data::pulumi:pulumi:StackReference::organization/network/prod",
+        "custom": true,
+        "id": "organization/network/prod",
+        "type": "pulumi:pulumi:StackReference",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:pulumi::default::d003b213-53e8-4380-a612-0e7c81112efe",
+        "inputs": {
+          "name": "organization/network/prod"
+        },
+        "outputs": {
+          "name": "organization/network/prod"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0",
+        "custom": true,
+        "id": "ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "type": "pulumi:providers:aws",
+        "inputs": {},
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::data::aws:secretsmanager/secret:Secret::db-connection",
+        "custom": true,
+        "id": "arn:aws:secretsmanager:eu-north-1:123456789012:secret:db-connection-5b0962e-VVw6HP",
+        "type": "aws:secretsmanager/secret:Secret",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "inputs": {
+          "name": "db-connection-5b0962e"
+        },
+        "outputs": {
+          "arn": "arn:aws:secretsmanager:eu-north-1:123456789012:secret:db-connection-5b0962e-VVw6HP",
+          "id": "arn:aws:secretsmanager:eu-north-1:123456789012:secret:db-connection-5b0962e-VVw6HP",
+          "name": "db-connection-5b0962e"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::data::aws:rds/parameterGroup:ParameterGroup::db",
+        "custom": true,
+        "id": "db-173e4b7",
+        "type": "aws:rds/parameterGroup:ParameterGroup",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "inputs": {
+          "name": "db-173e4b7"
+        },
+        "outputs": {
+          "arn": "arn:aws:rds:eu-north-1:123456789012:pg:db-173e4b7",
+          "id": "db-173e4b7",
+          "name": "db-173e4b7"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::data::aws:rds/subnetGroup:SubnetGroup::db",
+        "custom": true,
+        "id": "db-e0efc32",
+        "type": "aws:rds/subnetGroup:SubnetGroup",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "inputs": {
+          "name": "db-e0efc32"
+        },
+        "outputs": {
+          "arn": "arn:aws:rds:eu-north-1:123456789012:subgrp:db-e0efc32",
+          "id": "db-e0efc32",
+          "name": "db-e0efc32",
+          "vpcId": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::data::aws:ec2/securityGroup:SecurityGroup::db",
+        "custom": true,
+        "id": "sg-026a9138e23f35167",
+        "type": "aws:ec2/securityGroup:SecurityGroup",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "inputs": {
+          "name": "db-32a0b66",
+          "vpcId": "vpc-059ec81c1ea352544"
+        },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:security-group/sg-026a9138e23f35167",
+          "id": "sg-026a9138e23f35167",
+          "name": "db-32a0b66",
+          "vpcId": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::data::aws:s3/bucket:Bucket::artifacts",
+        "custom": true,
+        "id": "artifacts-c44cadd",
+        "type": "aws:s3/bucket:Bucket",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "inputs": {
+          "bucket": "artifacts-c44cadd"
+        },
+        "outputs": {
+          "arn": "arn:aws:s3:::artifacts-c44cadd",
+          "bucket": "artifacts-c44cadd",
+          "id": "artifacts-c44cadd"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::data::aws:s3/bucketPublicAccessBlock:BucketPublicAccessBlock::artifacts",
+        "custom": true,
+        "id": "artifacts-c44cadd",
+        "type": "aws:s3/bucketPublicAccessBlock:BucketPublicAccessBlock",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "inputs": {
+          "bucket": "artifacts-c44cadd"
+        },
+        "outputs": {
+          "bucket": "artifacts-c44cadd",
+          "id": "artifacts-c44cadd"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::data::aws:s3/bucketServerSideEncryptionConfiguration:BucketServerSideEncryptionConfiguration::artifacts",
+        "custom": true,
+        "id": "artifacts-c44cadd",
+        "type": "aws:s3/bucketServerSideEncryptionConfiguration:BucketServerSideEncryptionConfiguration",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "inputs": {
+          "bucket": "artifacts-c44cadd"
+        },
+        "outputs": {
+          "bucket": "artifacts-c44cadd",
+          "id": "artifacts-c44cadd"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::data::aws:s3/bucketVersioning:BucketVersioning::artifacts",
+        "custom": true,
+        "id": "artifacts-c44cadd",
+        "type": "aws:s3/bucketVersioning:BucketVersioning",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "inputs": {
+          "bucket": "artifacts-c44cadd"
+        },
+        "outputs": {
+          "bucket": "artifacts-c44cadd",
+          "id": "artifacts-c44cadd"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::data::aws:rds/instance:Instance::db",
+        "custom": true,
+        "id": "db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M",
+        "type": "aws:rds/instance:Instance",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "inputs": {
+          "identifier": "dbafe69c3",
+          "password": {
+            "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
+            "ciphertext": "v1:REDACTED-FOR-FIXTURE"
+          }
+        },
+        "outputs": {
+          "address": "dbafe69c3.c3ak224y066t.eu-north-1.rds.amazonaws.com",
+          "arn": "arn:aws:rds:eu-north-1:123456789012:db:dbafe69c3",
+          "availabilityZone": "eu-north-1b",
+          "id": "db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M",
+          "identifier": "dbafe69c3",
+          "password": {
+            "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
+            "ciphertext": "v1:REDACTED-FOR-FIXTURE"
+          }
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::data::aws:secretsmanager/secretVersion:SecretVersion::db-connection",
+        "custom": true,
+        "id": "arn:aws:secretsmanager:eu-north-1:123456789012:secret:db-connection-5b0962e-VVw6HP|terraform-0Ch09fzzpGx06whWaq4Y85GcwN",
+        "type": "aws:secretsmanager/secretVersion:SecretVersion",
+        "parent": "urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod",
+        "provider": "urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0",
+        "inputs": {
+          "secretString": {
+            "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
+            "ciphertext": "v1:REDACTED-FOR-FIXTURE"
+          }
+        },
+        "outputs": {
+          "arn": "arn:aws:secretsmanager:eu-north-1:123456789012:secret:db-connection-5b0962e-VVw6HP",
+          "id": "arn:aws:secretsmanager:eu-north-1:123456789012:secret:db-connection-5b0962e-VVw6HP|terraform-0Ch09fzzpGx06whWaq4Y85GcwN",
+          "secretString": {
+            "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
+            "ciphertext": "v1:REDACTED-FOR-FIXTURE"
+          }
+        }
+      }
+    ]
+  }
+}

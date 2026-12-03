@@ -1,0 +1,188 @@
+# Pulumi -> Terraform mapping for scripts/gen_imports.py (ADR-0003).
+#
+# Each rule matches a Pulumi type and a logical name (glob, or regex with "re:" and named groups),
+# and says where the resource goes in Terraform and how Terraform imports it. Templates can use
+# {id}, {name}, {outputs.x}, {inputs.x} and the regex's named groups. Pulumi's stored ID is often
+# NOT what Terraform imports by (RDS, routes, route table associations): those rules say so.
+version: 1
+
+# Objects that exist only in Pulumi, never in AWS. Components (custom=false) are skipped as well.
+skip_types:
+  - "pulumi:pulumi:Stack"
+  - "pulumi:pulumi:StackReference"
+  - "pulumi:providers:*"
+
+resources:
+  # ---- pilot: artifact bucket (terraform/data) ----------------------------------------------
+  - pulumi_type: aws:s3/bucket:Bucket
+    name: artifacts
+    terraform_type: aws_s3_bucket
+    address: aws_s3_bucket.artifacts
+    report: [outputs.bucket]
+    wave: pilot
+  - pulumi_type: aws:s3/bucketPublicAccessBlock:BucketPublicAccessBlock
+    name: artifacts
+    terraform_type: aws_s3_bucket_public_access_block
+    address: aws_s3_bucket_public_access_block.artifacts
+    wave: pilot
+  - pulumi_type: aws:s3/bucketVersioning:BucketVersioning
+    name: artifacts
+    terraform_type: aws_s3_bucket_versioning
+    address: aws_s3_bucket_versioning.artifacts
+    wave: pilot
+  - pulumi_type: aws:s3/bucketServerSideEncryptionConfiguration:BucketServerSideEncryptionConfiguration
+    name: artifacts
+    terraform_type: aws_s3_bucket_server_side_encryption_configuration
+    address: aws_s3_bucket_server_side_encryption_configuration.artifacts
+    wave: pilot
+
+  # ---- network (terraform/network): the awsx VPC's children --------------------------------
+  - pulumi_type: aws:ec2/vpc:Vpc
+    name: main
+    terraform_type: aws_vpc
+    address: aws_vpc.main
+    wave: network
+  - pulumi_type: aws:ec2/subnet:Subnet
+    name: 're:main-(?P<tier>public|private)-(?P<n>\d)'
+    terraform_type: aws_subnet
+    address: 'aws_subnet.{tier}["{n}"]'
+    report: [outputs.availabilityZone, outputs.cidrBlock]
+    wave: network
+  - pulumi_type: aws:ec2/routeTable:RouteTable
+    name: 're:main-(?P<tier>public|private)-(?P<n>\d)'
+    terraform_type: aws_route_table
+    address: 'aws_route_table.{tier}["{n}"]'
+    wave: network
+  - pulumi_type: aws:ec2/routeTableAssociation:RouteTableAssociation
+    name: 're:main-(?P<tier>public|private)-(?P<n>\d)'
+    terraform_type: aws_route_table_association
+    address: 'aws_route_table_association.{tier}["{n}"]'
+    # Pulumi stores the association ID (rtbassoc-...); Terraform imports by subnet/route-table.
+    import_id: "{outputs.subnetId}/{outputs.routeTableId}"
+    wave: network
+  - pulumi_type: aws:ec2/route:Route
+    name: 're:main-(?P<tier>public|private)-(?P<n>\d)'
+    terraform_type: aws_route
+    address: 'aws_route.{tier}_default["{n}"]'
+    # Pulumi stores r-rtb-...<hash>; Terraform imports by route-table_destination.
+    import_id: "{outputs.routeTableId}_{outputs.destinationCidrBlock}"
+    wave: network
+  - pulumi_type: aws:ec2/internetGateway:InternetGateway
+    name: main
+    terraform_type: aws_internet_gateway
+    address: aws_internet_gateway.main
+    wave: network
+  - pulumi_type: aws:ec2/eip:Eip
+    name: main-1
+    terraform_type: aws_eip
+    address: aws_eip.nat
+    wave: network
+  - pulumi_type: aws:ec2/natGateway:NatGateway
+    name: main-1
+    terraform_type: aws_nat_gateway
+    address: aws_nat_gateway.main
+    wave: network
+
+  # ---- data (terraform/data) ------------------------------------------------------------------
+  - pulumi_type: aws:ec2/securityGroup:SecurityGroup
+    name: db
+    terraform_type: aws_security_group
+    address: aws_security_group.db
+    report: [outputs.name]
+    wave: data
+  - pulumi_type: aws:rds/subnetGroup:SubnetGroup
+    name: db
+    terraform_type: aws_db_subnet_group
+    address: aws_db_subnet_group.main
+    report: [outputs.name]
+    wave: data
+  - pulumi_type: aws:rds/parameterGroup:ParameterGroup
+    name: db
+    terraform_type: aws_db_parameter_group
+    address: aws_db_parameter_group.main
+    report: [outputs.name]
+    wave: data
+  - pulumi_type: aws:rds/instance:Instance
+    name: db
+    terraform_type: aws_db_instance
+    address: aws_db_instance.main
+    # Pulumi's ID is the DbiResourceId (db-XXXX); Terraform imports by the instance identifier.
+    import_id: "{outputs.identifier}"
+    report: [outputs.identifier]
+    wave: data
+  - pulumi_type: aws:secretsmanager/secret:Secret
+    name: db-connection
+    terraform_type: aws_secretsmanager_secret
+    address: aws_secretsmanager_secret.db_connection
+    report: [outputs.name]
+    wave: data
+  - pulumi_type: aws:secretsmanager/secretVersion:SecretVersion
+    name: db-connection
+    wave: data
+    skip: >-
+      not imported: importing would copy the secret value into Terraform state. Released from
+      Pulumi, left unmanaged until step 16 manages it as a write-only argument (ADR-0003)
+
+  # ---- compute (terraform/compute) ------------------------------------------------------------
+  - pulumi_type: aws:ec2/securityGroup:SecurityGroup
+    name: 're:(?P<sg>alb|app)'
+    terraform_type: aws_security_group
+    address: "aws_security_group.{sg}"
+    report: [outputs.name]
+    wave: compute
+  - pulumi_type: aws:vpc/securityGroupIngressRule:SecurityGroupIngressRule
+    name: app-to-db
+    terraform_type: aws_vpc_security_group_ingress_rule
+    address: aws_vpc_security_group_ingress_rule.app_to_db
+    wave: compute
+  - pulumi_type: aws:lb/loadBalancer:LoadBalancer
+    name: web
+    terraform_type: aws_lb
+    address: aws_lb.web
+    report: [outputs.name]
+    wave: compute
+  - pulumi_type: aws:lb/targetGroup:TargetGroup
+    name: web
+    terraform_type: aws_lb_target_group
+    address: aws_lb_target_group.web
+    report: [outputs.name]
+    wave: compute
+  - pulumi_type: aws:lb/listener:Listener
+    name: http
+    terraform_type: aws_lb_listener
+    address: aws_lb_listener.http
+    wave: compute
+  - pulumi_type: aws:iam/role:Role
+    name: app
+    terraform_type: aws_iam_role
+    address: aws_iam_role.app
+    report: [outputs.name]
+    wave: compute
+  - pulumi_type: aws:iam/rolePolicy:RolePolicy
+    name: app
+    terraform_type: aws_iam_role_policy
+    address: aws_iam_role_policy.app
+    report: [outputs.name]
+    wave: compute
+  - pulumi_type: aws:iam/rolePolicyAttachment:RolePolicyAttachment
+    name: app-ssm
+    terraform_type: aws_iam_role_policy_attachment
+    address: aws_iam_role_policy_attachment.ssm
+    wave: compute
+  - pulumi_type: aws:iam/instanceProfile:InstanceProfile
+    name: app
+    terraform_type: aws_iam_instance_profile
+    address: aws_iam_instance_profile.app
+    report: [outputs.name]
+    wave: compute
+  - pulumi_type: aws:ec2/launchTemplate:LaunchTemplate
+    name: app
+    terraform_type: aws_launch_template
+    address: aws_launch_template.app
+    wave: compute
+  - pulumi_type: aws:autoscaling/group:Group
+    name: web
+    terraform_type: aws_autoscaling_group
+    address: aws_autoscaling_group.web
+    report: [outputs.name]
+    wave: compute

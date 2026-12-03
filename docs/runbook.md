@@ -18,7 +18,7 @@ Branch `migrate/<wave>`, one PR, two commits (adopt, release).
 |---|---|---|---|
 | 1 | Snapshot before | <!-- TODO(step 10): verify/snapshot.sh --> | file saved |
 | 2 | Start load | <!-- TODO(step 10): k6 run ... --> | k6 running, 0 errors |
-| 3 | Generate imports | <!-- TODO(step 7): scripts/gen_imports.py ... --> | no unmapped resources |
+| 3 | Generate imports | `make gen-imports STACK=<project> WAVE=<wave> OUT=terraform/<layer>` (read-only export; the raw export stays in gitignored `build/`) | exit 0: no unmapped resources, no errors; HCL uses the physical names from `build/imports/*-report.md` |
 | 4 | Adopt PR | commit 1: HCL + import blocks | CI plan comment: imports + no-ops only (migration gate green) |
 | 5 | Apply | merge → approve `prod` environment | apply log: N imported, 0 added/changed/destroyed |
 | 6 | Verify adoption | `terraform plan` on the layer | no changes |

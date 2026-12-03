@@ -1,0 +1,229 @@
+{
+  "version": 3,
+  "deployment": {
+    "manifest": {
+      "time": "2026-12-03T00:00:00Z",
+      "magic": "fixture",
+      "version": "v3.279.0"
+    },
+    "secrets_providers": {
+      "type": "cloud",
+      "state": {
+        "url": "awskms://alias/pulumi-secrets?region=eu-north-1"
+      }
+    },
+    "resources": [
+      {
+        "urn": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "custom": false,
+        "type": "pulumi:pulumi:Stack",
+        "inputs": {},
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::pulumi:providers:pulumi::default",
+        "custom": true,
+        "id": "7a53cff3-34fe-4f69-9de0-73de79b471f9",
+        "type": "pulumi:providers:pulumi",
+        "inputs": {},
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0",
+        "custom": true,
+        "id": "c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "type": "pulumi:providers:aws",
+        "inputs": {},
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::aws:iam/role:Role::app",
+        "custom": true,
+        "id": "app-4298d58",
+        "type": "aws:iam/role:Role",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "inputs": {
+          "name": "app-4298d58"
+        },
+        "outputs": {
+          "arn": "arn:aws:iam::123456789012:role/app-4298d58",
+          "id": "app-4298d58",
+          "name": "app-4298d58"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::aws:iam/instanceProfile:InstanceProfile::app",
+        "custom": true,
+        "id": "app-d13de98",
+        "type": "aws:iam/instanceProfile:InstanceProfile",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "inputs": {
+          "name": "app-d13de98",
+          "role": "app-4298d58"
+        },
+        "outputs": {
+          "arn": "arn:aws:iam::123456789012:instance-profile/app-d13de98",
+          "id": "app-d13de98",
+          "name": "app-d13de98",
+          "role": "app-4298d58"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::aws:iam/rolePolicyAttachment:RolePolicyAttachment::app-ssm",
+        "custom": true,
+        "id": "app-4298d58/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        "type": "aws:iam/rolePolicyAttachment:RolePolicyAttachment",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "inputs": {
+          "role": "app-4298d58"
+        },
+        "outputs": {
+          "id": "app-4298d58/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+          "role": "app-4298d58"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/data/prod",
+        "custom": true,
+        "id": "organization/data/prod",
+        "type": "pulumi:pulumi:StackReference",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:pulumi::default::7a53cff3-34fe-4f69-9de0-73de79b471f9",
+        "inputs": {
+          "name": "organization/data/prod"
+        },
+        "outputs": {
+          "name": "organization/data/prod"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::aws:iam/rolePolicy:RolePolicy::app",
+        "custom": true,
+        "id": "app-4298d58:app-044440d",
+        "type": "aws:iam/rolePolicy:RolePolicy",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "inputs": {
+          "name": "app-044440d",
+          "role": "app-4298d58"
+        },
+        "outputs": {
+          "id": "app-4298d58:app-044440d",
+          "name": "app-044440d",
+          "role": "app-4298d58"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/network/prod",
+        "custom": true,
+        "id": "organization/network/prod",
+        "type": "pulumi:pulumi:StackReference",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:pulumi::default::7a53cff3-34fe-4f69-9de0-73de79b471f9",
+        "inputs": {
+          "name": "organization/network/prod"
+        },
+        "outputs": {
+          "name": "organization/network/prod"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::aws:ec2/securityGroup:SecurityGroup::app",
+        "custom": true,
+        "id": "sg-0bfca8c54c1f72209",
+        "type": "aws:ec2/securityGroup:SecurityGroup",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "inputs": {
+          "name": "app-b1f8cce",
+          "vpcId": "vpc-059ec81c1ea352544"
+        },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:security-group/sg-0bfca8c54c1f72209",
+          "id": "sg-0bfca8c54c1f72209",
+          "name": "app-b1f8cce",
+          "vpcId": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::aws:lb/loadBalancer:LoadBalancer::web",
+        "custom": true,
+        "id": "arn:aws:elasticloadbalancing:eu-north-1:123456789012:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6",
+        "type": "aws:lb/loadBalancer:LoadBalancer",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "inputs": {
+          "name": "web-f74b0f6"
+        },
+        "outputs": {
+          "arn": "arn:aws:elasticloadbalancing:eu-north-1:123456789012:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6",
+          "dnsName": "web-f74b0f6-2098511654.eu-north-1.elb.amazonaws.com",
+          "id": "arn:aws:elasticloadbalancing:eu-north-1:123456789012:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6",
+          "name": "web-f74b0f6",
+          "vpcId": "vpc-059ec81c1ea352544"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::aws:vpc/securityGroupIngressRule:SecurityGroupIngressRule::app-to-db",
+        "custom": true,
+        "id": "sgr-03d75f375fa327c30",
+        "type": "aws:vpc/securityGroupIngressRule:SecurityGroupIngressRule",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "inputs": {},
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:security-group-rule/sgr-03d75f375fa327c30",
+          "id": "sgr-03d75f375fa327c30"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::aws:ec2/launchTemplate:LaunchTemplate::app",
+        "custom": true,
+        "id": "lt-0b6d74502060a5a29",
+        "type": "aws:ec2/launchTemplate:LaunchTemplate",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "inputs": {
+          "name": "app-00c271a"
+        },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-north-1:123456789012:launch-template/lt-0b6d74502060a5a29",
+          "id": "lt-0b6d74502060a5a29",
+          "name": "app-00c271a"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::aws:lb/listener:Listener::http",
+        "custom": true,
+        "id": "arn:aws:elasticloadbalancing:eu-north-1:123456789012:listener/app/web-f74b0f6/51f8559e2fdce3e6/e2b2ec3248ba7fb5",
+        "type": "aws:lb/listener:Listener",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "inputs": {},
+        "outputs": {
+          "arn": "arn:aws:elasticloadbalancing:eu-north-1:123456789012:listener/app/web-f74b0f6/51f8559e2fdce3e6/e2b2ec3248ba7fb5",
+          "id": "arn:aws:elasticloadbalancing:eu-north-1:123456789012:listener/app/web-f74b0f6/51f8559e2fdce3e6/e2b2ec3248ba7fb5"
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::compute::aws:autoscaling/group:Group::web",
+        "custom": true,
+        "id": "web-4771def",
+        "type": "aws:autoscaling/group:Group",
+        "parent": "urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod",
+        "provider": "urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809",
+        "inputs": {
+          "name": "web-4771def"
+        },
+        "outputs": {
+          "arn": "arn:aws:autoscaling:eu-north-1:123456789012:autoScalingGroup:4fcd0eb1-14a4-48cc-ab3e-c63c2702de79:autoScalingGroupName/web-4771def",
+          "id": "web-4771def",
+          "name": "web-4771def"
+        }
+      }
+    ]
+  }
+}

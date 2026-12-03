@@ -31,7 +31,7 @@ another stack's group).
       export, dependency graph, waves pilot → network → data → compute, coexistence via RemoteStateReference, release
       method, owner of the cross-stack SG rule, per-wave definition of done, rollback, non-goals). Runbook skeleton.
       Pulumi: protect transform on stateful resources, RDS deletion protection on.
-- [ ] **7. feat(scripts): gen_imports.py.** Pulumi stack export + YAML mapping → import blocks + markdown report
+- [x] **7. feat(scripts): gen_imports.py.** Pulumi stack export + YAML mapping → import blocks + markdown report
       (mapped, skipped, unmapped = fail loudly, real physical names). Stack filter. pytest on sanitized fixtures.
 - [ ] **8. feat(terraform): bootstrap [live].** State bucket (versioned, KMS, PAB, TLS-only, `use_lockfile`), one key per
       layer, GitHub OIDC provider, read-only plan role (PRs), apply role (main + `prod` environment). Local state, then
