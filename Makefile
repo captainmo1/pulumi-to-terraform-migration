@@ -71,16 +71,22 @@ app-dist: ## Build the deployable tarball (aarch64 / CPython 3.12 wheels vendore
 	$(UV) pip install -q --target build/app/write-counter/vendor --python-version 3.12 \
 		--python-platform aarch64-manylinux_2_28 --no-deps build/app/wheel/*.whl
 	cp -R app/nginx app/deploy build/app/write-counter/
-	git rev-parse --short HEAD > build/app/write-counter/VERSION
-	COPYFILE_DISABLE=1 tar -czf $(APP_DIST) -C build/app write-counter
+	git log -1 --format=%h -- app > build/app/write-counter/VERSION
+	COPYFILE_DISABLE=1 tar --no-xattrs -czf $(APP_DIST) -C build/app write-counter
 	@echo "built $(APP_DIST) ($$(cat build/app/write-counter/VERSION))"
 
 .PHONY: publish-app
 publish-app: app-dist ## [AWS] Upload the tarball: make publish-app ARTIFACT_BUCKET=<bucket>
-	@test -n "$(ARTIFACT_BUCKET)" || { echo "set ARTIFACT_BUCKET (pulumi -C pulumi/data stack output artifact_bucket)"; exit 1; }
-	@test -z "$$(git status --porcelain)" || { echo "commit first: the tarball is stamped with the git SHA"; exit 1; }
-	aws s3 cp $(APP_DIST) s3://$(ARTIFACT_BUCKET)/app/releases/write-counter-$$(cat build/app/write-counter/VERSION).tar.gz
-	aws s3 cp $(APP_DIST) s3://$(ARTIFACT_BUCKET)/app/write-counter.tar.gz
+	@test -n "$(ARTIFACT_BUCKET)" || { echo "set ARTIFACT_BUCKET=\$$(pulumi -C pulumi/data stack output artifact_bucket --stack prod)"; exit 1; }
+	@test -z "$$(git status --porcelain -- app)" || { echo "commit app/ first: the tarball is stamped with its last commit"; exit 1; }
+	@# Upload once, then point app/write-counter.tar.gz at it with a server-side copy: half the
+	@# upload, and new instances only ever see a release that finished uploading.
+	AWS_RETRY_MODE=adaptive AWS_MAX_ATTEMPTS=10 aws s3 cp --only-show-errors $(APP_DIST) \
+		s3://$(ARTIFACT_BUCKET)/app/releases/write-counter-$$(cat build/app/write-counter/VERSION).tar.gz
+	AWS_RETRY_MODE=adaptive AWS_MAX_ATTEMPTS=10 aws s3 cp --only-show-errors \
+		s3://$(ARTIFACT_BUCKET)/app/releases/write-counter-$$(cat build/app/write-counter/VERSION).tar.gz \
+		s3://$(ARTIFACT_BUCKET)/app/write-counter.tar.gz
+	@echo "published write-counter-$$(cat build/app/write-counter/VERSION) to s3://$(ARTIFACT_BUCKET)/app/"
 
 .PHONY: pulumi-check
 pulumi-check: ## Every legacy Pulumi project carries an identical tagging.py

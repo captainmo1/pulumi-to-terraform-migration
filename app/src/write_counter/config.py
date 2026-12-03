@@ -32,10 +32,12 @@ def conninfo_from_secret(secret: dict, sslmode: str) -> str:
     )
 
 
-def _read_secret(secret_id: str) -> dict:
+def _read_secret(secret_id: str, region: str | None) -> dict:
     import boto3  # imported lazily: not needed locally or in tests
 
-    client = boto3.client("secretsmanager")
+    # Region passed explicitly: botocore reads AWS_DEFAULT_REGION, not the AWS_REGION that user
+    # data writes (and that most other AWS SDKs use). Without this the app can't start on EC2.
+    client = boto3.client("secretsmanager", region_name=region)
     return json.loads(client.get_secret_value(SecretId=secret_id)["SecretString"])
 
 
@@ -46,7 +48,8 @@ def load_settings(env: dict[str, str] | None = None) -> Settings:
     if url := env.get("DATABASE_URL"):
         return Settings(conninfo=url, instance_id=instance_id)
     if secret_id := env.get("DB_SECRET_ID"):
-        secret = _read_secret(secret_id)
+        region = env.get("AWS_REGION") or env.get("AWS_DEFAULT_REGION")
+        secret = _read_secret(secret_id, region)
         return Settings(
             conninfo=conninfo_from_secret(secret, env.get("DB_SSLMODE", "require")),
             instance_id=instance_id,
