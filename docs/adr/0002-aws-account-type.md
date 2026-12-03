@@ -1,7 +1,8 @@
 # ADR-0002: AWS account type, home region and credentials
 
 - Status: accepted
-- Date: 2026-12-03
+- Date: 2026-12-03 (credentials section amended the same day, before anything was deployed: `aws login`
+  instead of IAM Identity Center)
 
 ## Context and problem statement
 
@@ -34,8 +35,10 @@ Region:
 
 Human credentials:
 
-1. **IAM Identity Center user with an `AdministratorAccess` permission set, CLI profile `p2tf`.**
-2. Keep the IAM user's access keys.
+1. **`aws login --profile p2tf`**: the CLI's console sign-in, which issues short-lived credentials and rotates them
+   automatically.
+2. IAM Identity Center user with an `AdministratorAccess` permission set.
+3. Keep the IAM user's access keys.
 
 ## Decision outcome
 
@@ -43,8 +46,29 @@ Human credentials:
 requirement. Option 2 weakens a guardrail the organization put there on purpose. Option 3 throws away a working,
 governed account to avoid a config change.
 
-**Credentials: IAM Identity Center, profile `p2tf`.** Short-lived, auto-expiring sessions. Option 2 is exactly what the
-rule forbids. CI uses GitHub OIDC (step 8), so after this no long-lived key exists anywhere.
+**Credentials: `aws login`, profile `p2tf`.** Short-lived credentials with nothing long-lived stored on disk, and no
+extra service to set up in the management account, which Identity Center (option 2) would need for one person and one
+account. Option 3 is exactly what the rule forbids. CI uses GitHub OIDC (step 8), so after this no long-lived key
+exists anywhere.
+
+Every tool must read these credentials, and newer credential types aren't always supported by older SDKs. Checked
+2026-12-03 with one read-only call each, all authenticated as the `p2tf` role:
+
+| Tool | Call | Result |
+|---|---|---|
+| AWS CLI 2.34 | `sts get-caller-identity` | OK |
+| Terraform 1.17.3 + hashicorp/aws 6.74.0 | `data "aws_caller_identity"` in a plan | OK |
+| Pulumi 3.279.0 + pulumi-aws 7.55.0 (provider) | `aws:getCallerIdentity` in a preview | OK |
+| Pulumi CLI (S3 backend, KMS secrets provider) | `pulumi login s3://...`, `stack init --secrets-provider awskms://...` | Authenticated (`NoSuchBucket` / alias `NotFound`, as nothing existed yet) |
+
+So no `credential_process` fallback profile is needed. The Terraform AWS provider gets pinned to an older version in
+step 8, so that step re-runs the check with the pinned version and adds the fallback if it fails:
+
+```ini
+[profile p2tf-tools]
+credential_process = aws configure export-credentials --profile p2tf --format process
+region = eu-north-1
+```
 
 Where it is set: `AWS_REGION=eu-north-1` and `AWS_PROFILE=p2tf` in `mise.toml` (repeated as defaults in the
 `Makefile`), the Pulumi stack config (`aws:region`, AZs `eu-north-1a`/`eu-north-1b`), the backend bootstrap
@@ -53,13 +77,13 @@ default, and the Pulumi backend URL (`s3://...?region=eu-north-1&awssdk=v2&profi
 ### Consequences
 
 - Good: workloads, state and keys are in one region, and the org guardrail stays intact.
-- Good: no long-lived keys. Once SSO works, the IAM user's access keys are deleted.
+- Good: no long-lived keys. The old IAM user's access keys are deleted.
 - Neutral: AZ names map to different physical AZs in each account (here `eu-north-1a` = `eun1-az1`,
   `eu-north-1b` = `eun1-az2`). That doesn't matter within one account.
 - Neutral: global services (IAM, Budgets) are still called through their `us-east-1` endpoints, which the SCP allows.
 - Bad: AMI IDs are per region, so the pinned AMI was looked up for eu-north-1 (`docs/versions.md`).
-- Bad: Identity Center sessions expire. The permission set's session length must be longer than the longest
-  operation (a wave). k6 itself needs no AWS credentials, so an expired session can't break the load test, only the
-  `pulumi`/`aws` commands around it.
+- Bad: the `aws login` session eventually expires and needs a fresh sign-in. k6 needs no AWS credentials, so an
+  expired session can't break the load test, only the `pulumi`/`aws` commands around it. Sign in again before
+  starting a wave.
 - Bad: higher latency from the k6 laptop to Stockholm than to some other regions. The ALB's server-side metrics stay
   the source of truth for failures, so this affects latency numbers, not correctness.

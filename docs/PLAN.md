@@ -1,6 +1,6 @@
 # Plan
 
-ADR-0002 (AWS account type: home region eu-north-1, IAM Identity Center) was added before step 3, so the migration
+ADR-0002 (AWS account type: home region eu-north-1, `aws login` credentials) was added before step 3, so the migration
 plan is ADR-0003.
 
 Each step is one commit (wave steps: one PR with `adopt` + `release` commits). Tick the box in the step's own commit.
