@@ -41,6 +41,9 @@ migrated to Terraform one wave at a time **while serving traffic**, with nothing
 
 ## How to reproduce
 
+Prerequisites: [mise](https://mise.jdx.dev) (`mise install` gives you the pinned terraform, pulumi, k6, tflint and
+uv from `mise.toml`), Docker, and the AWS CLI v2 for the live parts.
+
 Local development needs no AWS account; see [`app/`](app/). The full plan is in [`docs/PLAN.md`](docs/PLAN.md) and
 pinned versions in [`docs/versions.md`](docs/versions.md).
 

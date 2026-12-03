@@ -5,19 +5,22 @@ Every tool, package, image and action is pinned. Versions were looked up from th
 
 ## CLIs
 
+`mise.toml` pins the CLIs for local work (`mise install`); CI installs the same versions (step 9).
+
 | Tool | Pinned | Where it is enforced | Looked up |
 |---|---|---|---|
-| Terraform | 1.17.3 | CI (step 9); `required_version` in each layer (step 8) | 2026-12-02 |
+| Terraform | 1.17.3 | `mise.toml`; CI (step 9); `required_version` in each layer (step 8) | 2026-12-02 |
 | OpenTofu | 1.13.11 | CI `tofu validate` (step 9) | 2026-12-02 |
-| Pulumi CLI | 3.279.0 | local only (the user runs Pulumi) | 2026-12-02 |
-| AWS CLI | v2 (2.34.x) | local only | installed |
-| uv | 0.13.12 | `app/Dockerfile`, `[tool.uv] required-version` | 2026-12-02 |
-| Python | 3.12 (image `3.12.16-slim`) | `requires-python`, Dockerfile | 2026-12-02 |
-| k6 | 2.4.0 | step 10 | 2026-12-02 |
-| tflint | 0.66.0 | CI (step 9), local install | 2026-12-02 |
+| Pulumi CLI | 3.279.0 | `mise.toml` | 2026-12-02 |
+| uv | 0.13.12 | `mise.toml`, `app/Dockerfile`, `[tool.uv] required-version` | 2026-12-02 |
+| k6 | 2.4.0 | `mise.toml` | 2026-12-02 |
+| tflint | 0.66.0 | `mise.toml`; CI (step 9) | 2026-12-02 |
 | tflint-ruleset-aws | 0.50.0 | `.tflint.hcl` | 2026-12-02 |
 | pre-commit | 4.7.0 | `Makefile` (`uvx pre-commit@4.7.0`) | 2026-12-02 |
-| gh | 2.x | local only | installed |
+| ruff | 0.17.6 | `Makefile` (`uvx ruff@0.17.6`), pre-commit rev | 2026-12-02 |
+| Python | 3.12 (image `3.12.16-slim`) | `requires-python`, Dockerfile | 2026-12-02 |
+| AWS CLI | v2 (2.34.x) | local only, not pinned by mise | installed |
+| gh | 2.x | local only, not pinned by mise | installed |
 
 ## pre-commit hooks (`.pre-commit-config.yaml`)
 
@@ -39,9 +42,15 @@ Every tool, package, image and action is pinned. Versions were looked up from th
 | boto3 | 1.44.18 | app |
 | pytest | 9.2.0 | app (dev) |
 | uv_build | 0.13.12 | app (build backend) |
-| httpx2 | 2.17.0 | app (dev, Starlette TestClient; plain httpx is deprecated there) |
+| httpx | 0.29.0 | app (dev, Starlette TestClient). Not `httpx2`: see below |
 
 Transitive dependencies are pinned by each component's `uv.lock`.
+
+**httpx, not httpx2.** Starlette's TestClient warns that plain `httpx` is deprecated and suggests `httpx2`. Checked
+2026-12-03: `httpx2` (github.com/pydantic/httpx2, created 2026-05) is maintained by Pydantic Services Inc. and is not
+a fork of or linked from encode/httpx (its README, docs site and PyPI page do not mention it). A successor that the
+original project doesn't endorse doesn't meet our bar for adding a dependency, so we stay on `httpx` and filter that one
+warning in `app/pyproject.toml`. Revisit if encode/httpx points to it.
 
 ## Container images (local development only)
 
@@ -64,7 +73,8 @@ to the AMI's release version). Their availability and versions are confirmed at 
 - GitHub Actions: pinned to commit SHAs with the tag in a comment (step 9).
 - Amazon Linux 2023 AMI ID (step 5).
 
-## Local machine at scaffold time
+## Local machine
 
-terraform 1.12.1, tofu 1.12.5, aws-cli 2.34.32, gh 2.66.1, python 3.12.11, uv 0.12.3, docker 27.3.1 (compose v2.30.3).
-Missing: pulumi, k6, tflint, gitleaks (pre-commit provides it), pre-commit (run through `uvx`).
+mise 2026.12.0 provides terraform, pulumi, k6, tflint and uv at the versions above. Also installed: tofu 1.12.5 (CI
+pins 1.13.11), aws-cli 2.34.32, gh 2.66.1, docker 27.3.1 (compose v2.30.3). pre-commit and its gitleaks run through
+`uvx`.

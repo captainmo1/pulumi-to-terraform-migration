@@ -1,14 +1,13 @@
 # Entry points for local work. Nothing here touches AWS unless its name says so (publish-*).
-# Tool versions are pinned in docs/versions.md.
+# CLI versions come from mise.toml (activate mise, or prefix with `mise exec --`); see docs/versions.md.
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 PRE_COMMIT_VERSION := 4.7.0
 RUFF_VERSION       := 0.17.6
-UV_VERSION         := 0.13.12
 PRE_COMMIT := uvx pre-commit@$(PRE_COMMIT_VERSION)
 RUFF       := uvx ruff@$(RUFF_VERSION)
-UV         := uvx uv@$(UV_VERSION)
+UV         := uv
 
 APP_DIST    := dist/write-counter.tar.gz
 COMPOSE     := docker compose -f app/compose.yaml
