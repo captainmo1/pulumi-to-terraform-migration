@@ -15,7 +15,9 @@ Restart=always
 RestartSec=2
 NoNewPrivileges=true
 ProtectSystem=strict
-ProtectHome=true
+# tmpfs, not true: libpq always looks for an optional client cert in ~/.postgresql/. It skips a
+# missing file but fails on an unreadable one, and ProtectHome=true makes /home unreadable.
+ProtectHome=tmpfs
 PrivateTmp=true
 
 [Install]
