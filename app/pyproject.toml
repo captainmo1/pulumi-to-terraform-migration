@@ -14,7 +14,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest==9.2.0",
-    "httpx2==2.17.0",
+    "httpx==0.29.0",
 ]
 
 [build-system]
@@ -28,3 +28,10 @@ required-version = "==0.13.12"
 testpaths = ["tests"]
 pythonpath = ["src"]  # do not depend on the editable-install .pth (macOS may hide it and Python skips hidden .pth files)
 markers = ["integration: needs a real Postgres (TEST_DATABASE_URL)"]
+# Any warning fails the suite, except one: Starlette's TestClient now nudges towards the httpx2 package.
+# httpx2 is a Pydantic-maintained continuation that encode/httpx does not link to, so we stay on httpx
+# (see docs/versions.md) and silence exactly that message.
+filterwarnings = [
+    "error",
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
