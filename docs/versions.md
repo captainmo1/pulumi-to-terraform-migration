@@ -56,10 +56,26 @@ warning in `app/pyproject.toml`. Revisit if encode/httpx points to it.
 
 | Image | Tag | Why this tag |
 |---|---|---|
-| postgres | 17.12-alpine | Same major as the RDS instance (step 4 confirms the exact RDS minor) |
+| postgres | 17.12-alpine | Same version as the RDS instance |
 | nginx | 1.30.8-alpine | Current stable branch |
 | python | 3.12.16-slim | Matches the instance runtime major.minor |
 | ghcr.io/astral-sh/uv | 0.13.12 | Same uv as local |
+
+## AMI
+
+| Image | ID (eu-north-1) | Name | Looked up |
+|---|---|---|---|
+| Amazon Linux 2023, arm64 | `ami-0f806607306c019ac` | `al2023-ami-2023.12.20261127.0-kernel-6.18-arm64` (owner: Amazon) | 2026-12-03 |
+
+Found through the public SSM parameter `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64`, then
+pinned literally (step 5). AMI IDs are per region: moving regions means looking it up again. AL2023 also locks its
+package repositories to the AMI's release, so `dnf install` on boot is reproducible too.
+
+## Managed services
+
+| Service | Version | Looked up |
+|---|---|---|
+| RDS PostgreSQL | 17.12 on `db.t4g.micro`, gp3 (eu-north-1) | 2026-12-03 |
 
 ## Runtime on the instances
 
@@ -71,7 +87,6 @@ to the AMI's release version). Their availability and versions are confirmed at 
 - Terraform AWS provider: the upstream terraform-provider-aws version that our pulumi-aws release is built on (step 8).
 - Pulumi packages: pulumi, pulumi-aws, pulumi-awsx, pulumi-terraform (steps 3–5, 12).
 - GitHub Actions: pinned to commit SHAs with the tag in a comment (step 9).
-- Amazon Linux 2023 AMI ID (step 5).
 
 ## Local machine
 

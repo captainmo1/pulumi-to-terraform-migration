@@ -39,3 +39,9 @@ docs/evidence/**/raw/
 
 # k6 / verify outputs
 verify/out/
+
+# Local, per-machine settings (backend URL contains the account ID)
+mise.local.toml
+
+# Pulumi project virtualenvs
+pulumi/*/.venv/

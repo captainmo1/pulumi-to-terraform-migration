@@ -25,7 +25,7 @@ migrated to Terraform one wave at a time **while serving traffic**, with nothing
 
 ## Start here
 
-- ADR-0002: migration plan and safety rails <!-- TODO: link (step 6) -->
+- ADR-0003: migration plan and safety rails <!-- TODO: link (step 6) -->
 - Runbook <!-- TODO: link (step 6) -->
 - Best wave PR <!-- TODO: link (steps 11–14) -->
 - `scripts/gen_imports.py` <!-- TODO: link (step 7) -->
@@ -57,7 +57,7 @@ make help
 
 ## What I deliberately didn't do
 
-<!-- TODO (step 6, ADR-0002): multiple environments, custom domain/TLS, EKS, ... -->
+<!-- TODO (step 6, ADR-0003): multiple environments, custom domain/TLS, EKS, ... -->
 
 ## Repository layout
 

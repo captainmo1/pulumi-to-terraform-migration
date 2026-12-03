@@ -1,3 +1,8 @@
+[env]
+# Committed on purpose: neither is a secret. Account-specific values (backend URL) go in mise.local.toml.
+AWS_PROFILE = "p2tf"
+AWS_REGION = "eu-north-1"
+
 [tools]
 k6 = "2.4.0"
 pulumi = "3.279.0"

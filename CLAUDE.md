@@ -37,7 +37,8 @@ creation timestamps). Small, sharp, well documented, believable as a few days of
 11. **Keep it small.** Simplest thing that makes the point. No extra layers, environments or tools beyond the plan.
 
 ## Defaults
-- AWS `us-east-1`, one environment, stack/workspace name `prod`.
+- AWS `eu-north-1` (the account's only allowed region, ADR-0002), profile `p2tf` (IAM Identity Center), both set in
+  `mise.toml`. One environment, stack/workspace name `prod`.
 - Pulumi: Python 3.12 + uv, self-managed S3 backend, AWS KMS secrets provider.
 - Cost: 2 AZs, 1 NAT, 2 small on-demand Graviton instances in an ASG, smallest single-AZ RDS PostgreSQL (gp3), AWS Budget.
 - AMI ID pinned explicitly (no "latest" lookups). No custom domain: HTTP via the ALB DNS name.

@@ -1,5 +1,8 @@
 # Plan
 
+ADR-0002 (AWS account type: home region eu-north-1, IAM Identity Center) was added before step 3, so the migration
+plan is ADR-0003.
+
 Each step is one commit (wave steps: one PR with `adopt` + `release` commits). Tick the box in the step's own commit.
 `[live]` = touches AWS; the user runs the cloud commands and pastes results back.
 
@@ -24,7 +27,7 @@ another stack's group).
       StackReferences to network and data. User smoke-tests and tags `v0-legacy`.
 
 ## Phase 2: prepare
-- [ ] **6. chore(migration): plan and safety rails [live].** ADR-0002 (target and why, inventory from a redacted stack
+- [ ] **6. chore(migration): plan and safety rails [live].** ADR-0003 (target and why, inventory from a redacted stack
       export, dependency graph, waves pilot → network → data → compute, coexistence via RemoteStateReference, release
       method, owner of the cross-stack SG rule, per-wave definition of done, rollback, non-goals). Runbook skeleton.
       Pulumi: protect transform on stateful resources, RDS deletion protection on.

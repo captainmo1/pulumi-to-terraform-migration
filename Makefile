@@ -3,6 +3,10 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
+# Also set by mise.toml; repeated so `make` works without mise activated.
+export AWS_PROFILE ?= p2tf
+export AWS_REGION  ?= eu-north-1
+
 PRE_COMMIT_VERSION := 4.7.0
 RUFF_VERSION       := 0.17.6
 PRE_COMMIT := uvx pre-commit@$(PRE_COMMIT_VERSION)
