@@ -1,0 +1,13 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod]
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/data/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/data/prod]
+        name: "organization/data/prod"
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+Resources:
+    13 unchanged

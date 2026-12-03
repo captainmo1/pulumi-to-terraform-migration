@@ -1,0 +1,381 @@
+Previewing update (prod):
++ pulumi:pulumi:Stack: (create)
+    [urn=urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod]
+    > pulumi:pulumi:StackReference: (read)
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+    > pulumi:pulumi:StackReference: (read)
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/data/prod]
+        name: "organization/data/prod"
+    + aws:iam/role:Role: (create)
+        [urn=urn:pulumi:prod::compute::aws:iam/role:Role::app]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        assumeRolePolicy  : (json) {
+            Statement: [
+                [0]: {
+                    Action   : "sts:AssumeRole"
+                    Effect   : "Allow"
+                    Principal: {
+                        Service: "ec2.amazonaws.com"
+                    }
+                }
+            ]
+            Version  : "2012-10-17"
+        }
+
+        maxSessionDuration: 3600
+        name              : "app-032ae9c"
+        path              : "/"
+        tags              : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll           : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+    + aws:iam/rolePolicyAttachment:RolePolicyAttachment: (create)
+        [urn=urn:pulumi:prod::compute::aws:iam/rolePolicyAttachment:RolePolicyAttachment::app-ssm]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        policyArn : "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+        role      : "app-032ae9c"
+    + aws:iam/instanceProfile:InstanceProfile: (create)
+        [urn=urn:pulumi:prod::compute::aws:iam/instanceProfile:InstanceProfile::app]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        name      : "app-5fb8aa8"
+        path      : "/"
+        role      : "app-032ae9c"
+        tags      : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll   : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        --outputs:--
+        outputs          : {
+            artifact_bucket       : "artifacts-c44cadd"
+            artifact_bucket_arn   : "arn:aws:s3:::artifacts-c44cadd"
+            db_address            : "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com"
+            db_instance_identifier: "dbafe69c3"
+            db_name               : "writecounter"
+            db_port               : 5432
+            db_secret_arn         : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+            db_security_group_id  : "sg-026a9138e23f35167"
+        }
+    + aws:iam/rolePolicy:RolePolicy: (create)
+        [urn=urn:pulumi:prod::compute::aws:iam/rolePolicy:RolePolicy::app]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        name      : "app-459d5a1"
+        policy    : (json) {
+            Statement: [
+                [0]: {
+                    Action  : "secretsmanager:GetSecretValue"
+                    Effect  : "Allow"
+                    Resource: "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+                    Sid     : "ReadDbSecret"
+                }
+                [1]: {
+                    Action  : "s3:GetObject"
+                    Effect  : "Allow"
+                    Resource: "arn:aws:s3:::artifacts-c44cadd/app/*"
+                    Sid     : "ReadAppArtifacts"
+                }
+            ]
+            Version  : "2012-10-17"
+        }
+
+        role      : [unknown]
+        --outputs:--
+        outputs          : {
+            availability_zones: [
+                [0]: "eu-north-1a"
+                [1]: "eu-north-1b"
+            ]
+            private_subnet_ids: [
+                [0]: "subnet-09d05b1559e7c7ef8"
+                [1]: "subnet-0de0aeea5d004df6b"
+            ]
+            public_subnet_ids : [
+                [0]: "subnet-0819b0b19eb5400a1"
+                [1]: "subnet-09e933e16070d2833"
+            ]
+            vpc_cidr          : "10.0.0.0/16"
+            vpc_id            : "vpc-059ec81c1ea352544"
+        }
+    + aws:ec2/securityGroup:SecurityGroup: (create)
+        [urn=urn:pulumi:prod::compute::aws:ec2/securityGroup:SecurityGroup::alb]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        description: "write-counter ALB: HTTP from the internet"
+        egress     : [
+            [0]: {
+                cidrBlocks: [
+                    [0]: "0.0.0.0/0"
+                ]
+                fromPort  : 0
+                protocol  : "-1"
+                toPort    : 0
+            }
+        ]
+        ingress    : [
+            [0]: {
+                cidrBlocks: [
+                    [0]: "0.0.0.0/0"
+                ]
+                fromPort  : 80
+                protocol  : "tcp"
+                toPort    : 80
+            }
+        ]
+        name       : "alb-64a2962"
+        region     : "eu-north-1"
+        tags       : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll    : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        vpcId      : "vpc-059ec81c1ea352544"
+    + aws:lb/targetGroup:TargetGroup: (create)
+        [urn=urn:pulumi:prod::compute::aws:lb/targetGroup:TargetGroup::web]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        deregistrationDelay: 30
+        healthCheck        : {
+            enabled           : true
+            healthyThreshold  : 2
+            interval          : 10
+            matcher           : "200"
+            path              : "/livez"
+            port              : "traffic-port"
+            timeout           : 5
+            unhealthyThreshold: 3
+        }
+        name               : "web-c7f05e7"
+        port               : 80
+        protocol           : "HTTP"
+        region             : "eu-north-1"
+        tags               : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll            : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        targetType         : "instance"
+        vpcId              : "vpc-059ec81c1ea352544"
+    + aws:ec2/securityGroup:SecurityGroup: (create)
+        [urn=urn:pulumi:prod::compute::aws:ec2/securityGroup:SecurityGroup::app]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        description: "write-counter instances: HTTP from the ALB only"
+        egress     : [
+            [0]: {
+                cidrBlocks: [
+                    [0]: "0.0.0.0/0"
+                ]
+                fromPort  : 0
+                protocol  : "-1"
+                toPort    : 0
+            }
+        ]
+        ingress    : [
+            [0]: {
+                fromPort      : 80
+                protocol      : "tcp"
+                securityGroups: [
+                    [0]: [unknown]
+                ]
+                toPort        : 80
+            }
+        ]
+        name       : "app-a71be16"
+        region     : "eu-north-1"
+        tags       : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll    : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        vpcId      : "vpc-059ec81c1ea352544"
+    + aws:lb/loadBalancer:LoadBalancer: (create)
+        [urn=urn:pulumi:prod::compute::aws:lb/loadBalancer:LoadBalancer::web]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        clientKeepAlive             : 3600
+        desyncMitigationMode        : "defensive"
+        dnsRecordClientRoutingPolicy: "any_availability_zone"
+        enableHttp2                 : true
+        idleTimeout                 : 60
+        loadBalancerType            : "application"
+        name                        : "web-04d4505"
+        region                      : "eu-north-1"
+        securityGroups              : [
+            [0]: [unknown]
+        ]
+        subnets                     : [
+            [0]: "subnet-0819b0b19eb5400a1"
+            [1]: "subnet-09e933e16070d2833"
+        ]
+        tags                        : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll                     : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        xffHeaderProcessingMode     : "append"
+    + aws:vpc/securityGroupIngressRule:SecurityGroupIngressRule: (create)
+        [urn=urn:pulumi:prod::compute::aws:vpc/securityGroupIngressRule:SecurityGroupIngressRule::app-to-db]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        description              : "PostgreSQL from write-counter instances"
+        fromPort                 : 5432
+        ipProtocol               : "tcp"
+        referencedSecurityGroupId: [unknown]
+        region                   : "eu-north-1"
+        securityGroupId          : "sg-026a9138e23f35167"
+        tags                     : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        toPort                   : 5432
+    + aws:ec2/launchTemplate:LaunchTemplate: (create)
+        [urn=urn:pulumi:prod::compute::aws:ec2/launchTemplate:LaunchTemplate::app]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        iamInstanceProfile  : {
+            arn       : [unknown]
+        }
+        imageId             : "ami-0f806607306c019ac"
+        instanceType        : "t4g.small"
+        metadataOptions     : {
+            httpEndpoint           : "enabled"
+            httpPutResponseHopLimit: 1
+            httpTokens             : "required"
+        }
+        name                : "app-ddb51bf"
+        region              : "eu-north-1"
+        tagSpecifications   : [
+            [0]: {
+                resourceType: "instance"
+                tags        : {
+                    Environment: "prod"
+                    Name       : "write-counter"
+                    Project    : "write-counter"
+                    Repository : "pulumi-to-terraform-migration"
+                }
+            }
+            [1]: {
+                resourceType: "volume"
+                tags        : {
+                    Environment: "prod"
+                    Name       : "write-counter"
+                    Project    : "write-counter"
+                    Repository : "pulumi-to-terraform-migration"
+                }
+            }
+        ]
+        tags                : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll             : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        updateDefaultVersion: true
+        userData            : "IyEvYmluL2Jhc2gKc2V0IC1ldW8gcGlwZWZhaWwKY2F0ID4gL2V0Yy93cml0ZS1jb3VudGVyLmVudiA8PEVPRgpBV1NfUkVHSU9OPWV1LW5vcnRoLTEKREJfU0VDUkVUX0lEPWFybjphd3M6c2Vjcm..."
+        vpcSecurityGroupIds : [
+            [0]: [unknown]
+        ]
+    + aws:lb/listener:Listener: (create)
+        [urn=urn:pulumi:prod::compute::aws:lb/listener:Listener::http]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        defaultActions : [
+            [0]: {
+                targetGroupArn: [unknown]
+                type          : "forward"
+            }
+        ]
+        loadBalancerArn: [unknown]
+        port           : 80
+        protocol       : "HTTP"
+        region         : "eu-north-1"
+        tags           : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll        : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+    + aws:autoscaling/group:Group: (create)
+        [urn=urn:pulumi:prod::compute::aws:autoscaling/group:Group::web]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::04da6b54-80e4-46f7-96ec-b56ff0331ba9]
+        desiredCapacity       : 2
+        healthCheckGracePeriod: 300
+        healthCheckType       : "ELB"
+        launchTemplate        : {
+            id        : [unknown]
+            version   : [unknown]
+        }
+        maxSize               : 4
+        metricsGranularity    : "1Minute"
+        minSize               : 2
+        name                  : "web-4cc4bb8"
+        region                : "eu-north-1"
+        tags                  : [
+            [0]: {
+                key              : "Project"
+                propagateAtLaunch: false
+                value            : "write-counter"
+            }
+            [1]: {
+                key              : "Environment"
+                propagateAtLaunch: false
+                value            : "prod"
+            }
+            [2]: {
+                key              : "Repository"
+                propagateAtLaunch: false
+                value            : "pulumi-to-terraform-migration"
+            }
+        ]
+        targetGroupArns       : [
+            [0]: [unknown]
+        ]
+        vpcZoneIdentifiers    : [
+            [0]: "subnet-09d05b1559e7c7ef8"
+            [1]: "subnet-0de0aeea5d004df6b"
+        ]
+        waitForCapacityTimeout: "10m"
+        waitForElbCapacity    : 2
+    --outputs:--
+    alb_arn              : [unknown]
+    alb_dns_name         : [unknown]
+    app_security_group_id: [unknown]
+    asg_name             : "web-4cc4bb8"
+    launch_template_id   : [unknown]
+    target_group_arn     : [unknown]
+Resources:
+    + 13 to create

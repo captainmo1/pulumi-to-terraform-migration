@@ -1,0 +1,87 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod]
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/data/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/data/prod]
+        name: "organization/data/prod"
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+    + aws:lb/listener:Listener: (create)
+        [urn=urn:pulumi:prod::compute::aws:lb/listener:Listener::http]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809]
+        defaultActions : [
+            [0]: {
+                targetGroupArn: "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:targetgroup/web-b78a423/49c51b168f85d698"
+                type          : "forward"
+            }
+        ]
+        loadBalancerArn: "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6"
+        port           : 80
+        protocol       : "HTTP"
+        region         : "eu-north-1"
+        tags           : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll        : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+    ~ aws:autoscaling/group:Group: (update)
+        [id=web-4771def]
+        [urn=urn:pulumi:prod::compute::aws:autoscaling/group:Group::web]
+        [provider=urn:pulumi:prod::compute::pulumi:providers:aws::default_7_53_0::c60a17e0-4fb2-4e36-a6e6-51a58ee54809]
+        desiredCapacity       : 2
+        healthCheckGracePeriod: 300
+        healthCheckType       : "ELB"
+        launchTemplate        : {
+            id        : "lt-0b6d74502060a5a29"
+            version   : "1"
+        }
+        maxSize               : 4
+        metricsGranularity    : "1Minute"
+        minSize               : 2
+        name                  : "web-4771def"
+        region                : "eu-north-1"
+        tags                  : [
+            [0]: {
+                key              : "Project"
+                propagateAtLaunch: false
+                value            : "write-counter"
+            }
+            [1]: {
+                key              : "Environment"
+                propagateAtLaunch: false
+                value            : "prod"
+            }
+            [2]: {
+                key              : "Repository"
+                propagateAtLaunch: false
+                value            : "pulumi-to-terraform-migration"
+            }
+        ]
+        targetGroupArns       : [
+            [0]: "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:targetgroup/web-b78a423/49c51b168f85d698"
+        ]
+        vpcZoneIdentifiers    : [
+            [0]: "subnet-09d05b1559e7c7ef8"
+            [1]: "subnet-0de0aeea5d004df6b"
+        ]
+        waitForCapacityTimeout: "10m"
+        waitForElbCapacity    : 2
+    --outputs:--
+  + alb_arn              : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6"
+  + alb_dns_name         : "web-f74b0f6-2098511654.eu-north-1.elb.amazonaws.com"
+  + app_security_group_id: "sg-0bfca8c54c1f72209"
+  + asg_name             : "web-4771def"
+  + launch_template_id   : "lt-0b6d74502060a5a29"
+  + target_group_arn     : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:targetgroup/web-b78a423/49c51b168f85d698"
+Resources:
+    + 1 to create
+    ~ 1 to update
+    2 changes. 11 unchanged

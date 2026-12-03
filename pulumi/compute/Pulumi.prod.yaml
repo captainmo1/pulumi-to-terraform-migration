@@ -1,0 +1,11 @@
+config:
+  aws:region: eu-north-1
+  compute:networkStack: organization/network/prod
+  compute:dataStack: organization/data/prod
+  # Amazon Linux 2023 arm64, pinned (docs/versions.md). A "latest" lookup would drift and show a
+  # diff during adoption.
+  compute:amiId: ami-0f806607306c019ac
+  compute:instanceType: t4g.small
+  compute:desiredCapacity: "2"
+secretsprovider: awskms://alias/pulumi-secrets?region=eu-north-1
+encryptedkey: AQICAHgavPAZmvaoRR6qE5x6wJgfJ177FX9ZnvoxO2M2yODwXQF+sgmH+fQdp4ofpK/1NE4aAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMK7r5p9rI4A2+9NONAgEQgDt0Cp3S3SAk6KJNgAQ91nofpF7mx9ylvtEWVoVh9gj+57mhO76nfAumHhMjl/+pvuAvSQRFVnybEFJPHQ==

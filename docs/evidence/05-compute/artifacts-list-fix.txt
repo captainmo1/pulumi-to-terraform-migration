@@ -1,0 +1,3 @@
+app/releases/write-counter-288ef93.tar.gz	25296260	"b2f7caa92ecd611058fc19044cd050f9-4"
+app/releases/write-counter-8b19e76.tar.gz	25506523	"459e579675bdb2f177c412cd82598b26-4"
+app/write-counter.tar.gz	25296260	"b2f7caa92ecd611058fc19044cd050f9-4"

@@ -21,7 +21,7 @@ another stack's group).
 - [x] **4. feat(pulumi): data stack [live].** RDS PostgreSQL (master password via `pulumi config --secret`), subnet group,
       parameter group, DB SG with no ingress of its own, Secrets Manager secret with connection details, auto-named
       artifact bucket (versioning, encryption, public access block). StackReference to network.
-- [ ] **5. feat(pulumi): compute stack [live].** ALB, target group, listener, ALB + app SGs; ingress rule on the data
+- [x] **5. feat(pulumi): compute stack [live].** ALB, target group, listener, ALB + app SGs; ingress rule on the data
       stack's DB SG (cross-stack resource); IAM role + instance profile (secret + bucket read); launch template whose user
       data installs nginx, pulls the tarball, starts the service; ASG of 2 across both AZs with ELB health checks.
       StackReferences to network and data. User smoke-tests and tags `v0-legacy`.

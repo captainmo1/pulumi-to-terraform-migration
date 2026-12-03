@@ -38,6 +38,14 @@ TAGGABLE = {
     "aws:rds/parameterGroup:ParameterGroup",
     "aws:secretsmanager/secret:Secret",
     "aws:s3/bucket:Bucket",
+    # compute (not the ASG: its tags are a list with propagate_at_launch, set in its own code)
+    "aws:vpc/securityGroupIngressRule:SecurityGroupIngressRule",
+    "aws:lb/loadBalancer:LoadBalancer",
+    "aws:lb/targetGroup:TargetGroup",
+    "aws:lb/listener:Listener",
+    "aws:iam/role:Role",
+    "aws:iam/instanceProfile:InstanceProfile",
+    "aws:ec2/launchTemplate:LaunchTemplate",
 }
 
 

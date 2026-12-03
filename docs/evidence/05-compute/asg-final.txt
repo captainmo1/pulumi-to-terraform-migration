@@ -1,0 +1,3 @@
+0
+i-07962d3c3b3cf8eb3	eu-north-1b	InService	Healthy
+i-0a127d61a7c079911	eu-north-1a	InService	Healthy

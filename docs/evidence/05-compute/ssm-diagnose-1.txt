@@ -1,0 +1,87 @@
+Success	● write-counter.service - write-counter service
+     Loaded: loaded (/etc/systemd/system/write-counter.service; enabled; preset: disabled)
+     Active: activating (auto-restart) (Result: exit-code) since Thu 2026-12-03 18:03:56 UTC; 1s ago
+    Process: 27007 ExecStart=/usr/bin/python3.12 -m uvicorn write_counter.main:app --host 127.0.0.1 --port 8000 --proxy-headers --timeout-graceful-shutdown 20 (code=exited, status=3)
+   Main PID: 27007 (code=exited, status=3)
+        CPU: 2.086s
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]:     return endpoint_bridge.resolve(
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]:            ^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]:   File "/opt/write-counter/vendor/botocore/client.py", line 681, in resolve
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]:     resolved = self.endpoint_resolver.construct_endpoint(
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]:   File "/opt/write-counter/vendor/botocore/regions.py", line 237, in construct_endpoint
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]:     result = self._endpoint_for_partition(
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]:   File "/opt/write-counter/vendor/botocore/regions.py", line 285, in _endpoint_for_partition
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]:     raise NoRegionError()
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]: botocore.exceptions.NoRegionError: You must specify a region.
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27004]: ERROR:    Application startup failed. Exiting.
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal systemd[1]: write-counter.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal systemd[1]: write-counter.service: Failed with result 'exit-code'.
+Dec 03 18:03:52 ip-10-0-1-201.eu-north-1.compute.internal systemd[1]: write-counter.service: Consumed 2.101s CPU time.
+Dec 03 18:03:54 ip-10-0-1-201.eu-north-1.compute.internal systemd[1]: write-counter.service: Scheduled restart job, restart counter is at 136.
+Dec 03 18:03:54 ip-10-0-1-201.eu-north-1.compute.internal systemd[1]: Stopped write-counter.service - write-counter service.
+Dec 03 18:03:54 ip-10-0-1-201.eu-north-1.compute.internal systemd[1]: write-counter.service: Consumed 2.101s CPU time.
+Dec 03 18:03:54 ip-10-0-1-201.eu-north-1.compute.internal systemd[1]: Started write-counter.service - write-counter service.
+Dec 03 18:03:55 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]: INFO:     Started server process [27007]
+Dec 03 18:03:55 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]: INFO:     Waiting for application startup.
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]: ERROR:    Traceback (most recent call last):
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/starlette/routing.py", line 661, in lifespan
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     async with self.lifespan_context(app) as maybe_state:
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/usr/lib64/python3.12/contextlib.py", line 210, in __aenter__
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     return await anext(self.gen)
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:            ^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/write_counter/main.py", line 40, in lifespan
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     settings = load_settings()
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:                ^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/write_counter/config.py", line 49, in load_settings
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     secret = _read_secret(secret_id)
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:              ^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/write_counter/config.py", line 38, in _read_secret
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     client = boto3.client("secretsmanager")
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/boto3/__init__.py", line 93, in client
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     return _get_default_session().client(*args, **kwargs)
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/boto3/session.py", line 337, in client
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     return self._session.create_client(
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/context.py", line 123, in wrapper
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     return func(*args, **kwargs)
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:            ^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/session.py", line 1031, in create_client
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     client = client_creator.create_client(
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/client.py", line 163, in create_client
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     client_args = self._get_client_args(
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:                   ^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/client.py", line 567, in _get_client_args
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     return args_creator.get_client_args(
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/args.py", line 121, in get_client_args
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     final_args = self.compute_client_args(
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/args.py", line 265, in compute_client_args
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     endpoint_config = self._compute_endpoint_config(
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/args.py", line 459, in _compute_endpoint_config
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     return self._resolve_endpoint(**resolve_endpoint_kwargs)
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/args.py", line 577, in _resolve_endpoint
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     return endpoint_bridge.resolve(
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:            ^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/client.py", line 681, in resolve
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     resolved = self.endpoint_resolver.construct_endpoint(
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/regions.py", line 237, in construct_endpoint
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     result = self._endpoint_for_partition(
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:   File "/opt/write-counter/vendor/botocore/regions.py", line 285, in _endpoint_for_partition
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]:     raise NoRegionError()
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]: botocore.exceptions.NoRegionError: You must specify a region.
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal python3.12[27007]: ERROR:    Application startup failed. Exiting.
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal systemd[1]: write-counter.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal systemd[1]: write-counter.service: Failed with result 'exit-code'.
+Dec 03 18:03:56 ip-10-0-1-201.eu-north-1.compute.internal systemd[1]: write-counter.service: Consumed 2.086s CPU time.
+db-port-open

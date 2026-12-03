@@ -1,0 +1,17 @@
+rm -rf build/app dist && mkdir -p build/app/write-counter dist
+cd app && uv export --frozen --no-dev --no-emit-project --format requirements.txt -o ../build/app/requirements.txt -q
+cd app && uv build --wheel --out-dir ../build/app/wheel -q
+uv pip install -q --target build/app/write-counter/vendor --python-version 3.12 \
+		--python-platform aarch64-manylinux_2_28 --only-binary :all: -r build/app/requirements.txt
+uv pip install -q --target build/app/write-counter/vendor --python-version 3.12 \
+		--python-platform aarch64-manylinux_2_28 --no-deps build/app/wheel/*.whl
+cp -R app/nginx app/deploy build/app/write-counter/
+git log -1 --format=%h -- app > build/app/write-counter/VERSION
+COPYFILE_DISABLE=1 tar -czf dist/write-counter.tar.gz -C build/app write-counter
+built dist/write-counter.tar.gz (8b19e76)
+AWS_RETRY_MODE=adaptive AWS_MAX_ATTEMPTS=10 aws s3 cp --only-show-errors dist/write-counter.tar.gz \
+		s3://artifacts-c44cadd/app/releases/write-counter-$(cat build/app/write-counter/VERSION).tar.gz
+AWS_RETRY_MODE=adaptive AWS_MAX_ATTEMPTS=10 aws s3 cp --only-show-errors \
+		s3://artifacts-c44cadd/app/releases/write-counter-$(cat build/app/write-counter/VERSION).tar.gz \
+		s3://artifacts-c44cadd/app/write-counter.tar.gz
+published write-counter-8b19e76 to s3://artifacts-c44cadd/app/

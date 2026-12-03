@@ -44,6 +44,10 @@ migrated to Terraform one wave at a time **while serving traffic**, with nothing
 Prerequisites: [mise](https://mise.jdx.dev) (`mise install` gives you the pinned terraform, pulumi, k6, tflint and
 uv from `mise.toml`), Docker, and the AWS CLI v2 for the live parts.
 
+In a fresh AWS account, the first ASG can fail to launch while AWS creates its service-linked role on the fly. Re-run
+`pulumi up`, or create the role first: `aws iam create-service-linked-role --aws-service-name autoscaling.amazonaws.com`
+(see `docs/evidence/05-compute/`).
+
 Local development needs no AWS account; see [`app/`](app/). The full plan is in [`docs/PLAN.md`](docs/PLAN.md) and
 pinned versions in [`docs/versions.md`](docs/versions.md).
 

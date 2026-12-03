@@ -1,0 +1,54 @@
+Success	288ef93
+● write-counter.service - write-counter service
+     Loaded: loaded (/etc/systemd/system/write-counter.service; enabled; preset: disabled)
+     Active: active (running) since Thu 2026-12-03 18:18:49 UTC; 2s ago
+   Main PID: 26544 (python3.12)
+      Tasks: 5 (limit: 2193)
+Dec 03 18:18:15 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: write-counter.service: Scheduled restart job, restart counter is at 12.
+Dec 03 18:18:15 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: Stopped write-counter.service - write-counter service.
+Dec 03 18:18:15 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: write-counter.service: Consumed 2.421s CPU time.
+Dec 03 18:18:15 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: Started write-counter.service - write-counter service.
+Dec 03 18:18:16 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: INFO:     Started server process [26479]
+Dec 03 18:18:16 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: INFO:     Waiting for application startup.
+Dec 03 18:18:17 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: error connecting in 'pool-1': connection failed: connection to server at "10.0.129.125", port 5432 failed: could not open certificate file "/home/write-counter/.postgresql/postgresql.crt": Permission denied
+Dec 03 18:18:18 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: error connecting in 'pool-1': connection failed: connection to server at "10.0.129.125", port 5432 failed: could not open certificate file "/home/write-counter/.postgresql/postgresql.crt": Permission denied
+Dec 03 18:18:20 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: error connecting in 'pool-1': connection failed: connection to server at "10.0.129.125", port 5432 failed: could not open certificate file "/home/write-counter/.postgresql/postgresql.crt": Permission denied
+Dec 03 18:18:24 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: error connecting in 'pool-1': connection failed: connection to server at "10.0.129.125", port 5432 failed: could not open certificate file "/home/write-counter/.postgresql/postgresql.crt": Permission denied
+Dec 03 18:18:31 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: error connecting in 'pool-1': connection failed: connection to server at "10.0.129.125", port 5432 failed: could not open certificate file "/home/write-counter/.postgresql/postgresql.crt": Permission denied
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: error connecting in 'pool-1': connection failed: connection to server at "10.0.129.125", port 5432 failed: could not open certificate file "/home/write-counter/.postgresql/postgresql.crt": Permission denied
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: ERROR:    Traceback (most recent call last):
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:   File "/opt/write-counter/vendor/starlette/routing.py", line 661, in lifespan
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:     async with self.lifespan_context(app) as maybe_state:
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:   File "/usr/lib64/python3.12/contextlib.py", line 210, in __aenter__
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:     return await anext(self.gen)
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:            ^^^^^^^^^^^^^^^^^^^^^
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:   File "/opt/write-counter/vendor/write_counter/main.py", line 42, in lifespan
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:     pg.open()  # creates the table if missing; failing here lets systemd restart us
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:     ^^^^^^^^^
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:   File "/opt/write-counter/vendor/write_counter/store.py", line 39, in open
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:     self.pool.open(wait=True, timeout=timeout)
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:   File "/opt/write-counter/vendor/psycopg_pool/pool.py", line 397, in open
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:     self.wait(timeout=timeout)
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:   File "/opt/write-counter/vendor/psycopg_pool/pool.py", line 163, in wait
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]:     raise PoolTimeout(f"pool initialization incomplete after {timeout} sec")
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: psycopg_pool.PoolTimeout: pool initialization incomplete after 30.0 sec
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26479]: ERROR:    Application startup failed. Exiting.
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: write-counter.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: write-counter.service: Failed with result 'exit-code'.
+Dec 03 18:18:47 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: write-counter.service: Consumed 2.077s CPU time.
+Dec 03 18:18:49 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: write-counter.service: Scheduled restart job, restart counter is at 13.
+Dec 03 18:18:49 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: Stopped write-counter.service - write-counter service.
+Dec 03 18:18:49 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: write-counter.service: Consumed 2.077s CPU time.
+Dec 03 18:18:49 ip-10-0-1-33.eu-north-1.compute.internal systemd[1]: Started write-counter.service - write-counter service.
+Dec 03 18:18:50 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26544]: INFO:     Started server process [26544]
+Dec 03 18:18:50 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26544]: INFO:     Waiting for application startup.
+Dec 03 18:18:51 ip-10-0-1-33.eu-north-1.compute.internal python3.12[26544]: error connecting in 'pool-1': connection failed: connection to server at "10.0.129.125", port 5432 failed: could not open certificate file "/home/write-counter/.postgresql/postgresql.crt": Permission denied
+
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>

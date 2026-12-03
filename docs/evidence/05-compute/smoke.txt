@@ -1,0 +1,7 @@
+ok  static page
+ok  /healthz
+ok  3 writes
+ok  count=3
+ok  missing=[3]
+ok  checksum
+smoke test passed

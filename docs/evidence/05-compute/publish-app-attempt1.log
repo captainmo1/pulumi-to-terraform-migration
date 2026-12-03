@@ -1,0 +1,14 @@
+rm -rf build/app dist && mkdir -p build/app/write-counter dist
+cd app && uv export --frozen --no-dev --no-emit-project --format requirements.txt -o ../build/app/requirements.txt -q
+cd app && uv build --wheel --out-dir ../build/app/wheel -q
+uv pip install -q --target build/app/write-counter/vendor --python-version 3.12 \
+		--python-platform aarch64-manylinux_2_28 --only-binary :all: -r build/app/requirements.txt
+uv pip install -q --target build/app/write-counter/vendor --python-version 3.12 \
+		--python-platform aarch64-manylinux_2_28 --no-deps build/app/wheel/*.whl
+cp -R app/nginx app/deploy build/app/write-counter/
+git log -1 --format=%h -- app > build/app/write-counter/VERSION
+COPYFILE_DISABLE=1 tar -czf dist/write-counter.tar.gz -C build/app write-counter
+built dist/write-counter.tar.gz (8b19e76)
+aws s3 cp dist/write-counter.tar.gz s3://artifacts-c44cadd/app/releases/write-counter-$(cat build/app/write-counter/VERSION).tar.gz
+Completed 1.0 MiB/24.3 MiB (1.2 MiB/s) with 1 file(s) remainingCompleted 1.3 MiB/24.3 MiB (985.8 KiB/s) with 1 file(s) remainingCompleted 2.3 MiB/24.3 MiB (1.7 MiB/s) with 1 file(s) remaining  Completed 3.3 MiB/24.3 MiB (2.1 MiB/s) with 1 file(s) remaining  Completed 4.3 MiB/24.3 MiB (829.6 KiB/s) with 1 file(s) remainingCompleted 5.3 MiB/24.3 MiB (880.8 KiB/s) with 1 file(s) remainingCompleted 6.3 MiB/24.3 MiB (925.9 KiB/s) with 1 file(s) remainingCompleted 7.3 MiB/24.3 MiB (644.4 KiB/s) with 1 file(s) remainingCompleted 8.3 MiB/24.3 MiB (732.3 KiB/s) with 1 file(s) remainingCompleted 9.3 MiB/24.3 MiB (820.2 KiB/s) with 1 file(s) remainingCompleted 10.3 MiB/24.3 MiB (908.1 KiB/s) with 1 file(s) remainingCompleted 11.3 MiB/24.3 MiB (883.6 KiB/s) with 1 file(s) remainingCompleted 12.3 MiB/24.3 MiB (727.5 KiB/s) with 1 file(s) remainingCompleted 13.3 MiB/24.3 MiB (571.4 KiB/s) with 1 file(s) remainingCompleted 14.3 MiB/24.3 MiB (540.0 KiB/s) with 1 file(s) remainingCompleted 15.3 MiB/24.3 MiB (491.4 KiB/s) with 1 file(s) remainingCompleted 16.3 MiB/24.3 MiB (408.9 KiB/s) with 1 file(s) remainingCompleted 17.3 MiB/24.3 MiB (301.4 KiB/s) with 1 file(s) remainingupload failed: dist/write-counter.tar.gz to s3://artifacts-c44cadd/app/releases/write-counter-8b19e76.tar.gz An error occurred (RequestTimeout) when calling the UploadPart operation (reached max retries: 2): Your socket connection to the server was not read from or written to within the timeout period. Idle connections will be closed.
+make: *** [publish-app] Error 1

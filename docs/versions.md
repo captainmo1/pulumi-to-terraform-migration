@@ -88,7 +88,8 @@ package repositories to the AMI's release, so `dnf install` on boot is reproduci
 ## Runtime on the instances
 
 Amazon Linux 2023 packages `nginx` and `python3.12`, installed by `app/deploy/install.sh` from the AL2023 repos (locked
-to the AMI's release version). Their availability and versions are confirmed at the first boot in step 5.
+to the AMI's release version). Confirmed at first boot (step 5): `python3.12-3.12.16-2.amzn2023.0.1.aarch64`, and nginx
+installs and passes `nginx -t`.
 
 ## To be filled in by later steps
 

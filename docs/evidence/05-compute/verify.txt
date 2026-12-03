@@ -1,0 +1,13 @@
+target health:
+i-0dedd075b3e7dddc2	initial
+i-0b6d0bee7fc02842b	initial
+asg instances:
+i-0b6d0bee7fc02842b	eu-north-1a	InService	Healthy
+i-0dedd075b3e7dddc2	eu-north-1b	InService	Healthy
+instance launch times:
+i-0b6d0bee7fc02842b	2026-12-03T17:53:13+00:00	ami-0f806607306c019ac	t4g.small	required
+i-0dedd075b3e7dddc2	2026-12-03T17:53:13+00:00	ami-0f806607306c019ac	t4g.small	required
+alb:
+web-f74b0f6	active	internet-facing	2026-12-03T17:51:51.057000+00:00
+db sg rules now:
+False	tcp	5432	5432	sg-0bfca8c54c1f72209
