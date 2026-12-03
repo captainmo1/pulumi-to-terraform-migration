@@ -1,0 +1,1 @@
+plan bootstrap	Run aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e	2026-12-03T20:46:51.8801283Z ##[error]Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity

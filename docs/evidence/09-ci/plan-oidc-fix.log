@@ -1,0 +1,92 @@
+aws_iam_openid_connect_provider.github: Refreshing state... [id=arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com]
+aws_kms_key.state: Refreshing state... [id=2d4c3698-05b0-41a5-81da-f86767e8a7aa]
+aws_s3_bucket.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+data.aws_iam_policy_document.trust_plan: Reading...
+data.aws_iam_policy_document.trust_apply: Reading...
+data.aws_iam_policy_document.trust_plan: Read complete after 0s [id=3342510882]
+data.aws_iam_policy_document.trust_apply: Read complete after 0s [id=3251033076]
+aws_iam_role.plan: Refreshing state... [id=github-terraform-plan]
+aws_iam_role.apply: Refreshing state... [id=github-terraform-apply]
+aws_kms_alias.state: Refreshing state... [id=alias/terraform-state]
+aws_iam_role_policy_attachment.apply_admin: Refreshing state... [id=github-terraform-apply/arn:aws:iam::aws:policy/AdministratorAccess]
+aws_iam_role_policy_attachment.plan_readonly: Refreshing state... [id=github-terraform-plan/arn:aws:iam::aws:policy/ReadOnlyAccess]
+aws_s3_bucket_public_access_block.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_server_side_encryption_configuration.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_ownership_controls.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_versioning.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+data.aws_iam_policy_document.state_bucket: Reading...
+data.aws_iam_policy_document.plan_state: Reading...
+data.aws_iam_policy_document.state_bucket: Read complete after 0s [id=3330609133]
+data.aws_iam_policy_document.plan_state: Read complete after 0s [id=93317650]
+aws_iam_role_policy.plan_state: Refreshing state... [id=github-terraform-plan:terraform-state]
+aws_s3_bucket_policy.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_iam_role.apply will be updated in-place
+  ~ resource "aws_iam_role" "apply" {
+      ~ assume_role_policy    = jsonencode(
+          ~ {
+              ~ Statement = [
+                  ~ {
+                      ~ Condition = {
+                          ~ StringEquals = {
+                              ~ "token.actions.githubusercontent.com:sub" = "repo:captainmo1/pulumi-to-terraform-migration:environment:prod" -> "repo:captainmo1@96528303/pulumi-to-terraform-migration@1481345529:environment:prod"
+                                # (1 unchanged attribute hidden)
+                            }
+                        }
+                        # (3 unchanged attributes hidden)
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            }
+        )
+        id                    = "github-terraform-apply"
+        name                  = "github-terraform-apply"
+        tags                  = {}
+        # (11 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.plan will be updated in-place
+  ~ resource "aws_iam_role" "plan" {
+      ~ assume_role_policy    = jsonencode(
+          ~ {
+              ~ Statement = [
+                  ~ {
+                      ~ Condition = {
+                          ~ StringEquals = {
+                              ~ "token.actions.githubusercontent.com:sub" = [
+                                  ~ "repo:captainmo1/pulumi-to-terraform-migration:pull_request" -> "repo:captainmo1@96528303/pulumi-to-terraform-migration@1481345529:pull_request",
+                                  ~ "repo:captainmo1/pulumi-to-terraform-migration:ref:refs/heads/main" -> "repo:captainmo1@96528303/pulumi-to-terraform-migration@1481345529:ref:refs/heads/main",
+                                ]
+                                # (1 unchanged attribute hidden)
+                            }
+                        }
+                        # (3 unchanged attributes hidden)
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            }
+        )
+        id                    = "github-terraform-plan"
+        name                  = "github-terraform-plan"
+        tags                  = {}
+        # (11 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+Plan: 0 to add, 2 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to:
+/Users/mohammedfuta/Desktop/pulumi-to-terraform-migration/docs/evidence/09-ci/raw/oidc-fix.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "/Users/mohammedfuta/Desktop/pulumi-to-terraform-migration/docs/evidence/09-ci/raw/oidc-fix.tfplan"
+Releasing state lock. This may take a few moments...
