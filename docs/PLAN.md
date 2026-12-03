@@ -33,7 +33,7 @@ another stack's group).
       Pulumi: protect transform on stateful resources, RDS deletion protection on.
 - [x] **7. feat(scripts): gen_imports.py.** Pulumi stack export + YAML mapping → import blocks + markdown report
       (mapped, skipped, unmapped = fail loudly, real physical names). Stack filter. pytest on sanitized fixtures.
-- [ ] **8. feat(terraform): bootstrap [live].** State bucket (versioned, KMS, PAB, TLS-only, `use_lockfile`), one key per
+- [x] **8. feat(terraform): bootstrap [live].** State bucket (versioned, KMS, PAB, TLS-only, `use_lockfile`), one key per
       layer, GitHub OIDC provider, read-only plan role (PRs), apply role (main + `prod` environment). Local state, then
       migrated into the bucket. AWS provider pinned to the upstream version our pulumi-aws is built on. `default_tags`
       match the Pulumi transform exactly. Commit `.terraform.lock.hcl`.

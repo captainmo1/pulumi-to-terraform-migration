@@ -1,0 +1,27 @@
+aws_iam_openid_connect_provider.github: Refreshing state... [id=arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com]
+aws_kms_key.state: Refreshing state... [id=2d4c3698-05b0-41a5-81da-f86767e8a7aa]
+aws_s3_bucket.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+data.aws_iam_policy_document.trust_plan: Reading...
+data.aws_iam_policy_document.trust_apply: Reading...
+data.aws_iam_policy_document.trust_apply: Read complete after 0s [id=2432812831]
+data.aws_iam_policy_document.trust_plan: Read complete after 0s [id=1917781036]
+aws_iam_role.plan: Refreshing state... [id=github-terraform-plan]
+aws_iam_role.apply: Refreshing state... [id=github-terraform-apply]
+aws_kms_alias.state: Refreshing state... [id=alias/terraform-state]
+aws_iam_role_policy_attachment.apply_admin: Refreshing state... [id=github-terraform-apply/arn:aws:iam::aws:policy/AdministratorAccess]
+aws_iam_role_policy_attachment.plan_readonly: Refreshing state... [id=github-terraform-plan/arn:aws:iam::aws:policy/ReadOnlyAccess]
+aws_s3_bucket_public_access_block.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_ownership_controls.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_versioning.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_server_side_encryption_configuration.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+data.aws_iam_policy_document.state_bucket: Reading...
+data.aws_iam_policy_document.plan_state: Reading...
+data.aws_iam_policy_document.state_bucket: Read complete after 0s [id=3330609133]
+data.aws_iam_policy_document.plan_state: Read complete after 0s [id=93317650]
+aws_iam_role_policy.plan_state: Refreshing state... [id=github-terraform-plan:terraform-state]
+aws_s3_bucket_policy.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

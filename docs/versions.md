@@ -53,6 +53,14 @@ a fork of or linked from encode/httpx (its README, docs site and PyPI page do no
 original project doesn't endorse doesn't meet our bar for adding a dependency, so we stay on `httpx` and filter that one
 warning in `app/pyproject.toml`. Revisit if encode/httpx points to it.
 
+## Terraform providers
+
+| Provider | Pinned | Why this version | Looked up |
+|---|---|---|---|
+| hashicorp/aws | = 6.71.0 | pulumi-aws 7.53.0 (the version every legacy resource runs on) is built on it: its release notes say "Upgrade terraform-provider-aws to v6.71.0", and its `upstream` submodule points at commit `d5f4cd8a`, which is tag `v6.71.0` | 2026-12-03 |
+
+Each layer commits `.terraform.lock.hcl` with hashes for `darwin_arm64` (local) and `linux_amd64` (CI).
+
 ## Pulumi packages (legacy stacks)
 
 | Package | Pinned | Notes |
@@ -94,7 +102,6 @@ installs and passes `nginx -t`.
 
 ## To be filled in by later steps
 
-- Terraform AWS provider: the upstream terraform-provider-aws version that our pulumi-aws release is built on (step 8).
 - pulumi-terraform (step 12).
 - GitHub Actions: pinned to commit SHAs with the tag in a comment (step 9).
 

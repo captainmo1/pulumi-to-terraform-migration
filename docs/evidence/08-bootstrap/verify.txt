@@ -1,0 +1,11 @@
+versioning: Enabled
+encryption: aws:kms True
+public access block: True True True True
+ownership: BucketOwnerEnforced
+policy: ['DenyInsecureTransport']
+tags: Project=write-counter Environment=prod Repository=pulumi-to-terraform-migration
+kms rotation: True
+role plan trusted sub: ['repo:captainmo1/pulumi-to-terraform-migration:pull_request', 'repo:captainmo1/pulumi-to-terraform-migration:ref:refs/heads/main']
+role plan policies: ReadOnlyAccess | inline: terraform-state
+role apply trusted sub: repo:captainmo1/pulumi-to-terraform-migration:environment:prod
+role apply policies: AdministratorAccess | inline:
