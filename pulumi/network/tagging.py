@@ -21,14 +21,23 @@ TAGS = {
 
 # Resource types that accept a `tags` input. Explicit on purpose: adding `tags` to a type that
 # doesn't take it fails the deployment. A taggable type missing from this list would go untagged
-# and show up as a tag diff when Terraform adopts it, so the list grows with each stack.
+# and show up as a tag diff when Terraform adopts it. The copies in every project stay identical
+# (`make pulumi-check`), so the list is the union for all stacks.
 TAGGABLE = {
+    # network
     "aws:ec2/vpc:Vpc",
     "aws:ec2/subnet:Subnet",
     "aws:ec2/routeTable:RouteTable",
     "aws:ec2/internetGateway:InternetGateway",
     "aws:ec2/natGateway:NatGateway",
     "aws:ec2/eip:Eip",
+    # data
+    "aws:ec2/securityGroup:SecurityGroup",
+    "aws:rds/instance:Instance",
+    "aws:rds/subnetGroup:SubnetGroup",
+    "aws:rds/parameterGroup:ParameterGroup",
+    "aws:secretsmanager/secret:Secret",
+    "aws:s3/bucket:Bucket",
 }
 
 

@@ -1,0 +1,10 @@
+rds: dbafe69c3	available	postgres	17.12	db.t4g.micro	gp3	20	True	False	False	False	False	db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M	2026-12-03T15:38:00.268000+00:00
+rds parameter group status: db-173e4b7	in-sync
+db sg rules (ingress/egress): 0
+secret: db-connection-5b0962e	2026-12-03T15:33:51.816000+00:00
+bucket versioning: Enabled; encryption: AES256; PAB: True True True True
+bucket created: 2026-12-03T15:34:03+00:00
+secret keys: ['dbname', 'engine', 'host', 'password', 'port', 'username']
+host matches db_address: True
+port/user/db: 5432 writecounter writecounter
+password length: 48

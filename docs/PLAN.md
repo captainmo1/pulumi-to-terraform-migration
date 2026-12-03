@@ -18,7 +18,7 @@ another stack's group).
 - [x] **3. feat(pulumi): network stack [live].** `scripts/bootstrap-pulumi-backend.sh` (idempotent: S3 state bucket with
       versioning/encryption/public access block, KMS key, AWS Budget). awsx `ec2.Vpc`, 2 AZs, single NAT, auto-naming,
       stack-wide tag transform. Export outputs.
-- [ ] **4. feat(pulumi): data stack [live].** RDS PostgreSQL (master password via `pulumi config --secret`), subnet group,
+- [x] **4. feat(pulumi): data stack [live].** RDS PostgreSQL (master password via `pulumi config --secret`), subnet group,
       parameter group, DB SG with no ingress of its own, Secrets Manager secret with connection details, auto-named
       artifact bucket (versioning, encryption, public access block). StackReference to network.
 - [ ] **5. feat(pulumi): compute stack [live].** ALB, target group, listener, ALB + app SGs; ingress rule on the data

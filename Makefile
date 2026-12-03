@@ -82,5 +82,10 @@ publish-app: app-dist ## [AWS] Upload the tarball: make publish-app ARTIFACT_BUC
 	aws s3 cp $(APP_DIST) s3://$(ARTIFACT_BUCKET)/app/releases/write-counter-$$(cat build/app/write-counter/VERSION).tar.gz
 	aws s3 cp $(APP_DIST) s3://$(ARTIFACT_BUCKET)/app/write-counter.tar.gz
 
+.PHONY: pulumi-check
+pulumi-check: ## Every legacy Pulumi project carries an identical tagging.py
+	@for f in pulumi/*/tagging.py; do cmp -s "$$f" pulumi/network/tagging.py || { echo "$$f differs from pulumi/network/tagging.py"; exit 1; }; done
+	@echo "tagging.py identical in: $$(ls -d pulumi/*/ | tr '\n' ' ')"
+
 .PHONY: check
-check: lint test ## Everything that must pass before a commit
+check: lint pulumi-check test ## Everything that must pass before a commit

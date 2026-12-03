@@ -58,7 +58,7 @@ warning in `app/pyproject.toml`. Revisit if encode/httpx points to it.
 |---|---|---|
 | pulumi | 3.279.0 | same as the CLI |
 | pulumi-awsx | 3.15.0 | its children use its own default AWS provider, **7.53.0** |
-| pulumi-aws | 7.55.0 in network (unused there directly); **7.53.0 from step 4** | aligned with awsx so the whole legacy setup runs on one provider version |
+| pulumi-aws | 7.53.0 (data, compute); network keeps 7.55.0 in its lockfile but creates nothing with it | aligned with awsx: every legacy resource runs on AWS provider 7.53.0 |
 
 ## Container images (local development only)
 

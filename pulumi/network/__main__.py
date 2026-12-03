@@ -1,9 +1,9 @@
 """Legacy network layer: one awsx VPC, 2 AZs, public + private subnets, a single NAT gateway."""
 
-import pulumi_awsx as awsx
-import tagging
-
 import pulumi
+import pulumi_awsx as awsx
+
+import tagging
 
 tagging.register()
 

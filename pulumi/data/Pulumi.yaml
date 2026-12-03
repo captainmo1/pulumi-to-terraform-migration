@@ -1,0 +1,6 @@
+name: data
+description: Legacy data layer - RDS PostgreSQL, its connection secret, and the app artifact bucket
+runtime:
+  name: python
+  options:
+    toolchain: uv

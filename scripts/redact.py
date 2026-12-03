@@ -2,7 +2,8 @@
 """Redact command output before it is committed as evidence.
 
 Replaces AWS account IDs (any 12-digit number), email addresses, public IPv4 addresses (and the EC2
-hostnames built from them), and the local machine/user name in `pulumi login` output. Resource IDs
+hostnames built from them), the account-specific part of RDS endpoints, and the local machine/user
+name in `pulumi login` output. Resource IDs
 (vpc-..., subnet-...) are kept on purpose: "IDs unchanged" is part of what the evidence proves.
 
 Usage: scripts/redact.py < raw.log > redacted.log
@@ -17,6 +18,8 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 IPV4 = re.compile(r"(?<![\d.])(\d{1,3}(?:\.\d{1,3}){3})(?![\d.])")
 EC2_HOST = re.compile(r"ec2-\d+-\d+-\d+-\d+\.[\w.-]+\.amazonaws\.com")
 LOGIN = re.compile(r"Logged in to \S+ as \S+")
+# RDS endpoints embed a per-account, per-region ID: <instance>.<id>.<region>.rds.amazonaws.com
+RDS_ID = re.compile(r"(?<=\.)[a-z0-9]{12}(?=\.[a-z0-9-]+\.rds\.amazonaws\.com)")
 
 
 def _ip(match: re.Match) -> str:
@@ -32,6 +35,7 @@ def redact(text: str) -> str:
     text = EMAIL.sub("<EMAIL>", text)
     text = ACCOUNT.sub("<ACCOUNT_ID>", text)
     text = IPV4.sub(_ip, text)
+    text = RDS_ID.sub("<RDS_ENDPOINT_ID>", text)
     return LOGIN.sub("Logged in to <HOST> as <USER>", text)
 
 

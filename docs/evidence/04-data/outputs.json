@@ -1,0 +1,10 @@
+{
+  "artifact_bucket": "artifacts-c44cadd",
+  "artifact_bucket_arn": "arn:aws:s3:::artifacts-c44cadd",
+  "db_address": "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com",
+  "db_instance_identifier": "dbafe69c3",
+  "db_name": "writecounter",
+  "db_port": 5432,
+  "db_secret_arn": "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP",
+  "db_security_group_id": "sg-026a9138e23f35167"
+}
