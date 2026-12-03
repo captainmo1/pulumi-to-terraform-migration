@@ -115,3 +115,20 @@ jobs:
           fetch-depth: 0 # scan the whole history, not just the last commit
       - name: scan history
         run: docker run --rm -v "$PWD:/repo" "$GITLEAKS_IMAGE" git /repo --config /repo/.gitleaks.toml --redact --verbose
+
+  # The one check branch protection requires. The per-layer job names change as layers are added,
+  # so requiring them by name would either miss new layers or block PRs on a check that never runs.
+  ci-ok:
+    name: ci ok
+    if: always()
+    needs: [layers, terraform, python, gitleaks]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: all required jobs succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            [ "$r" = success ] || { echo "::error::a required job ended with: $r"; exit 1; }
+          done
