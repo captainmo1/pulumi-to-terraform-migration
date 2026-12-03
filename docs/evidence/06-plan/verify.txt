@@ -1,0 +1,6 @@
+rds: available	True	db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M	2026-12-03T15:38:00.268000+00:00	0
+protected in Pulumi state:
+   aws:secretsmanager/secret:Secret db-connection
+   aws:s3/bucket:Bucket artifacts
+   aws:rds/instance:Instance db
+   aws:secretsmanager/secretVersion:SecretVersion db-connection

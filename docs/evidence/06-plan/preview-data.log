@@ -1,0 +1,27 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod]
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::data::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+      aws:secretsmanager/secret:Secret: (same) 🔒
+        [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP]
+        [urn=urn:pulumi:prod::data::aws:secretsmanager/secret:Secret::db-connection]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+      aws:s3/bucket:Bucket: (same) 🔒
+        [id=artifacts-c44cadd]
+        [urn=urn:pulumi:prod::data::aws:s3/bucket:Bucket::artifacts]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+    ~ aws:rds/instance:Instance: (update) 🔒
+        [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M]
+        [urn=urn:pulumi:prod::data::aws:rds/instance:Instance::db]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+      ~ deletionProtection: false => true
+      aws:secretsmanager/secretVersion:SecretVersion: (same) 🔒
+        [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP|terraform-0Ch09fzzpGx06whWaq4Y85GcwN]
+        [urn=urn:pulumi:prod::data::aws:secretsmanager/secretVersion:SecretVersion::db-connection]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+Resources:
+    ~ 1 to update
+    10 unchanged

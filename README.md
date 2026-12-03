@@ -17,7 +17,24 @@ migrated to Terraform one wave at a time **while serving traffic**, with nothing
 
 ## Architecture
 
-<!-- TODO: before/after Mermaid diagram (step 6). -->
+```mermaid
+flowchart LR
+  user((k6 / browser)) -->|HTTP| ALB
+  subgraph eu-north-1 VPC
+    ALB[ALB<br/>public subnets 1a/1b] --> ASG[ASG: 2 × t4g.small<br/>nginx + write-counter<br/>private subnets]
+    ASG -->|5432, TLS| RDS[(RDS PostgreSQL 17)]
+    ASG -->|via NAT| SM[Secrets Manager<br/>DB connection]
+    ASG -->|via NAT| S3[S3 artifact bucket<br/>app tarball]
+  end
+```
+
+| | Before | After |
+|---|---|---|
+| Tool | Pulumi (Python), 3 stacks: network, data, compute | Terraform (OpenTofu-compatible), 3 layers + bootstrap |
+| State | Pulumi self-managed S3 backend, KMS secrets provider | S3 backend with native locking, one state per layer |
+| Cross-layer reads | `StackReference` | `terraform_remote_state` |
+| Applies | `pulumi up` from a laptop | PR → plan comment → merge → environment approval → apply (GitHub OIDC) |
+| AWS resources | 42 | the same 42: same IDs, same creation timestamps |
 
 ## Load test across all waves
 
@@ -25,8 +42,8 @@ migrated to Terraform one wave at a time **while serving traffic**, with nothing
 
 ## Start here
 
-- ADR-0003: migration plan and safety rails <!-- TODO: link (step 6) -->
-- Runbook <!-- TODO: link (step 6) -->
+- [ADR-0003: migration plan and safety rails](docs/adr/0003-migration-plan.md)
+- [Runbook](docs/runbook.md)
 - Best wave PR <!-- TODO: link (steps 11–14) -->
 - `scripts/gen_imports.py` <!-- TODO: link (step 7) -->
 - Retro <!-- TODO: link (step 17) -->
@@ -61,7 +78,9 @@ make help
 
 ## What I deliberately didn't do
 
-<!-- TODO (step 6, ADR-0003): multiple environments, custom domain/TLS, EKS, ... -->
+No improvements during the migration (hardening comes after every wave), no extra environments, no HTTPS or custom
+domain, no module library or wrapper tools (Terragrunt, Atlantis, HCP Terraform), no state-file conversion, no
+platform changes. Details in [ADR-0003](docs/adr/0003-migration-plan.md#what-we-deliberately-dont-do).
 
 ## Repository layout
 

@@ -4,9 +4,11 @@ S3 bucket the app tarball is published to."""
 import pulumi
 import pulumi_aws as aws
 
+import protection
 import tagging
 
 tagging.register()
+protection.register()
 
 config = pulumi.Config()
 network = pulumi.StackReference(config.require("networkStack"))
@@ -58,8 +60,11 @@ db = aws.rds.Instance(
     parameter_group_name=params.name,
     vpc_security_group_ids=[db_sg.id],
     backup_retention_period=1,
-    # The layer must be destroyable with one command. A real production database would keep a final
-    # snapshot; step 6 turns on deletion protection before any migration work starts.
+    # On from step 6: the database must survive any mistake made during the migration, in either
+    # tool. Destroying the layer now takes a deliberate extra step (turn this off first).
+    deletion_protection=True,
+    # A real production database would keep a final snapshot. Here it keeps the layer cheap to
+    # tear down once deletion protection is deliberately turned off.
     skip_final_snapshot=True,
 )
 

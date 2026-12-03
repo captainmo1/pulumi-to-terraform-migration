@@ -27,7 +27,7 @@ another stack's group).
       StackReferences to network and data. User smoke-tests and tags `v0-legacy`.
 
 ## Phase 2: prepare
-- [ ] **6. chore(migration): plan and safety rails [live].** ADR-0003 (target and why, inventory from a redacted stack
+- [x] **6. chore(migration): plan and safety rails [live].** ADR-0003 (target and why, inventory from a redacted stack
       export, dependency graph, waves pilot → network → data → compute, coexistence via RemoteStateReference, release
       method, owner of the cross-stack SG rule, per-wave definition of done, rollback, non-goals). Runbook skeleton.
       Pulumi: protect transform on stateful resources, RDS deletion protection on.
