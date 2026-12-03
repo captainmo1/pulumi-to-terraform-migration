@@ -40,7 +40,7 @@ another stack's group).
 - [x] **9. ci: terraform workflow.** fmt/validate/tflint + tofu validate per layer, pytest + ruff, gitleaks; PR plan per
       changed layer via OIDC as an in-place PR comment; apply on merge behind `prod` approval; migration gate on
       `migrate/*` (plan JSON: only no-op/import); nightly drift plan opening/updating an issue.
-- [ ] **10. feat(verify): measurement harness [live].** k6 (constant-arrival-rate writes with run_id + seq, reads of `/`
+- [x] **10. feat(verify): measurement harness [live].** k6 (constant-arrival-rate writes with run_id + seq, reads of `/`
       and `/healthz`, records acknowledged writes), `lost-writes.sh`, `alb-metrics.sh` (CloudWatch: requests, ELB 5xx,
       target 5xx), `snapshot.sh` (IDs, creation timestamps, checksum; diff mode). Optional VictoriaMetrics + Grafana.
       Capture a baseline.

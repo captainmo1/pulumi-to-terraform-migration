@@ -108,5 +108,15 @@ pulumi-check: ## Every legacy Pulumi project carries an identical tagging.py
 	@for f in pulumi/*/tagging.py; do cmp -s "$$f" pulumi/network/tagging.py || { echo "$$f differs from pulumi/network/tagging.py"; exit 1; }; done
 	@echo "tagging.py identical in: $$(ls -d pulumi/*/ | tr '\n' ' ')"
 
+## ---- verify ----------------------------------------------------------------
+
+.PHONY: metrics-up
+metrics-up: ## Local VictoriaMetrics + Grafana for the load graph (http://localhost:3000)
+	docker compose -f verify/metrics/compose.yaml up -d --wait
+
+.PHONY: metrics-down
+metrics-down: ## Stop the local metrics stack (keeps its data volume)
+	docker compose -f verify/metrics/compose.yaml down
+
 .PHONY: check
 check: lint pulumi-check test ## Everything that must pass before a commit

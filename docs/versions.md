@@ -94,6 +94,8 @@ Workflows were checked with actionlint 1.7.12 (local, Docker) before the first p
 | nginx | 1.30.8-alpine | Current stable branch |
 | python | 3.12.16-slim | Matches the instance runtime major.minor |
 | ghcr.io/astral-sh/uv | 0.13.12 | Same uv as local |
+| victoriametrics/victoria-metrics | v1.157.0 | load graph (verify/metrics), receives k6 remote-write |
+| grafana/grafana | 13.3.2 | load graph dashboard (verify/metrics) |
 
 ## AMI
 

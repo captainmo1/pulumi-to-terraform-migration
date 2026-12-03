@@ -26,8 +26,8 @@ Branch `migrate/<wave>`, one PR, two commits (adopt, release).
 
 | # | Step | Command | Pass criteria |
 |---|---|---|---|
-| 1 | Snapshot before | <!-- TODO(step 10): verify/snapshot.sh --> | file saved |
-| 2 | Start load | <!-- TODO(step 10): k6 run ... --> | k6 running, 0 errors |
+| 1 | Snapshot before | `verify/snapshot.py take verify/out/<wave>-before.json --base-url "$BASE_URL"` | 27 resources recorded; no k6 running |
+| 2 | Start load | `METRICS=1 verify/run-load.sh <wave> 60m` (separate terminal; longer than the wave) | k6 running, 0 failed writes |
 | 3 | Generate imports | `make gen-imports STACK=<project> WAVE=<wave> OUT=terraform/<layer>` (read-only export; the raw export stays in gitignored `build/`) | exit 0: no unmapped resources, no errors; HCL uses the physical names from `build/imports/*-report.md` |
 | 4 | Adopt PR | commit 1: HCL + import blocks; branch `migrate/<wave>` | CI plan comment: imports + no-ops only; the `migration gate` step (`scripts/check_migration_plan.py`) passes |
 | 5 | Apply | merge → review the main-branch plan in the run summary → approve the `prod` environment | apply log: N imported, 0 added/changed/destroyed |
@@ -35,8 +35,8 @@ Branch `migrate/<wave>`, one PR, two commits (adopt, release).
 | 7 | Release, part 1 | `protect=False`, `retain_on_delete=True` → `pulumi up` | preview: no AWS changes |
 | 8 | Release, part 2 | remove the code → `pulumi up` | preview: only `[retain]` deletes |
 | 9 | Remaining stacks | `pulumi preview` on each | no changes |
-| 10 | Stop load | <!-- TODO(step 10) --> | k6 summary saved |
-| 11 | Verify | <!-- TODO(step 10): lost-writes.sh, alb-metrics.sh, snapshot.sh --diff --> | 0 lost writes, 0 ELB/target 5xx, IDs and timestamps unchanged |
+| 10 | Stop load | let k6 finish (or Ctrl-C once; it still writes its summary) | `verify/out/<run_id>/` complete |
+| 11 | Verify | `verify/lost-writes.sh <out>`; after 5 min `verify/alb-metrics.sh <out>`; `verify/snapshot.py take ...-after.json --exclude-run <run_id>` and `verify/snapshot.py diff` | all three exit 0: 0 lost writes, 0 ELB/target 5xx, "RESULT: identical" |
 | 12 | Evidence + docs | `docs/evidence/<wave>/`, README results, this runbook | committed |
 
 ## Stop criteria (any one stops the wave)
