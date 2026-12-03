@@ -12,4 +12,4 @@ RUN uv sync --frozen --no-dev
 RUN useradd --system write-counter
 USER write-counter
 EXPOSE 8000
-CMD ["/opt/venv/bin/uvicorn", "write_counter.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+CMD ["/opt/venv/bin/uvicorn", "write_counter.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--timeout-keep-alive", "75"]

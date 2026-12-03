@@ -2,6 +2,9 @@
 upstream write_counter {
     server ${APP_UPSTREAM};
     keepalive 16;
+    # nginx must drop idle upstream connections before uvicorn does (uvicorn: 75s), or it can reuse
+    # one uvicorn is closing and turn the request into a 502 ("connection reset by peer").
+    keepalive_timeout 60s;
 }
 
 server {
