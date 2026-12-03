@@ -10,17 +10,23 @@ creation timestamps). Small, sharp, well documented, believable as a few days of
 ## Non-negotiable rules
 1. **Follow `docs/PLAN.md`.** One step = one commit, ticked in that commit. Wave steps = one PR on `migrate/<wave>` with an
    `adopt` commit and a `release` commit (pilot adds a rollback-rehearsal commit). Conventional Commits, small diffs.
-2. **Cloud safety.** Never run anything that changes AWS: `pulumi up/destroy/import/state`, `terraform|tofu
-   apply/destroy/import/state`, `aws ... create/delete/put/modify/update`. Never run *any* cloud command (even read-only,
-   including `terraform plan` or `pulumi preview`) unless the user allows it in the current session.
-   Local-only is fine: fmt, `init -backend=false` + validate, lint, tests, pre-commit, docker compose.
-3. **Live steps (`[live]`).** Write code, run local checks, then STOP and hand the user a numbered list of exact commands and
-   which output to paste back. Save pasted results under `docs/evidence/<step>/`, redacted (account IDs, ARNs, IPs,
-   secrets). Then update docs and commit. The commit must contain the code that was actually applied.
+2. **Cloud commands.**
+   - Read-only commands may run without asking: `pulumi preview`, `terraform plan`, `aws ... describe/list/get`,
+     `gh run view`. Local-only is always fine: fmt, `init -backend=false` + validate, lint, tests, pre-commit, compose.
+   - Anything that changes AWS (`pulumi up`, `terraform apply`, `aws create/put/modify/update/...`): show the user the
+     exact commands, what they will change, and the preview/plan output, then wait for an explicit "yes". After that,
+     run them, capture the output, redact it, save it as evidence.
+   - Ask **separately, per command**, before anything destructive or state-altering: destroy, delete,
+     `pulumi state delete/import`, `pulumi import`, `terraform state ...`, `removed` blocks, any `--force` flag.
+   - If actual output differs from the approved preview (any unexpected replace or delete), **stop immediately**. Never
+     retry something that may have partly applied without asking first.
+3. **Live steps (`[live]`).** Write code and run local checks, run the read-only preview/plan, then ask for approval as
+   above. Save results under `docs/evidence/<step>/`, redacted (account IDs, ARNs, IPs, secrets, emails). Then update
+   docs and commit. The commit must contain the code that was actually applied.
 4. **Never fabricate evidence.** No invented plan output, metrics, timings, counts, screenshots, retro content. Use
    `<!-- TODO(evidence): ... -->` placeholders. Never commit raw Pulumi/Terraform state; fixtures must be sanitized.
-5. **Terraform applies go through CI** once it exists (step 9): PR → plan comment → merge → env approval → apply.
-   The user applies bootstrap (step 8) locally and runs all Pulumi commands locally.
+5. **Terraform applies go through CI** from step 9 onward: Claude opens the PR, the user merges and approves the `prod`
+   environment. Before CI exists (bootstrap, step 8), applies follow rule 2.
 6. **Git.** Claude may branch, commit, push and open PRs with `gh`. The user merges. Never merge.
 7. **Pin every version** (CLIs, Terraform, providers, Pulumi packages, Python deps, GitHub Actions, Docker images). Look up
    current stable versions; record them in `docs/versions.md`. Terraform >= 1.11; all HCL must stay OpenTofu-compatible.
@@ -44,5 +50,7 @@ creation timestamps). Small, sharp, well documented, believable as a few days of
   `ruff.toml`). Tests with pytest.
 - ADRs: MADR format, `docs/adr/NNNN-kebab-title.md`, numbered sequentially, never rewritten once accepted (supersede).
 - Evidence: `docs/evidence/<step>/`, redacted, with a short README saying what was run and when.
+- CLIs are pinned in `mise.toml`. Claude's shell doesn't activate mise: run tools as `mise exec -- <cmd>` (including
+  `mise exec -- make ...`). `grep` may be shadowed by a broken shell function; use `command grep`.
 - `make help` lists the entry points. Run `make check` (pre-commit on all files + tests) before committing.
 - Commit attribution trailer: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
