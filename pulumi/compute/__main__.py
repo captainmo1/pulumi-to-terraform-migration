@@ -37,9 +37,10 @@ def terraform_outputs(layer: str) -> pulumi.Output[dict]:
     ).outputs
 
 
-# Rollback rehearsal (pilot): the artifact bucket is back in the Pulumi data stack.
-artifact_bucket = data.require_output("artifact_bucket")
-artifact_bucket_arn = data.require_output("artifact_bucket_arn")
+# Pilot wave: the artifact bucket moved to terraform/data (same output names as before).
+tf_data = terraform_outputs("data")
+artifact_bucket = tf_data["artifact_bucket"]
+artifact_bucket_arn = tf_data["artifact_bucket_arn"]
 region = aws.config.region
 
 ALL_TRAFFIC_OUT = aws.ec2.SecurityGroupEgressArgs(
