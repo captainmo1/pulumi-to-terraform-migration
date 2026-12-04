@@ -1,0 +1,8 @@
+pulumi network  Resources: 1 unchanged
+pulumi data     Resources: 7 unchanged
+pulumi compute  Resources: 13 unchanged
+terraform bootstrap No changes. Your infrastructure matches the configuration.
+terraform network   No changes. Your infrastructure matches the configuration.
+terraform data      No changes. Your infrastructure matches the configuration.
+network stack state: pulumi:pulumi:Stack×1
+vpc: available; nat: available 2026-12-03T15:14:34+00:00

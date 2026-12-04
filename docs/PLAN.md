@@ -54,7 +54,7 @@ removed in the release commit.
 - [x] **11. migrate(pilot): S3 bucket [live].** Adopt into the data layer with gen_imports.py output and the real
       auto-generated name. Release: unprotect + retainOnDelete → up → remove code → up. Rollback-rehearsal commit:
       `removed { lifecycle { destroy = false } }` + `pulumi import`, timed, then forward again; documented in runbook.
-- [ ] **12. migrate(network) [live].** awsx VPC broken into VPC, subnets, route tables, routes, associations, IGW, NAT,
+- [x] **12. migrate(network) [live].** awsx VPC broken into VPC, subnets, route tables, routes, associations, IGW, NAT,
       EIP; non-obvious import IDs in the mapping. On release, data and compute switch to RemoteStateReference; their
       previews show no changes.
 - [ ] **13. migrate(data) [live].** RDS instance, subnet group, parameter group, DB SG, secret. Temporary

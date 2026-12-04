@@ -82,3 +82,9 @@ See "Known traps" in [ADR-0003](adr/0003-migration-plan.md). Each wave adds what
 - Keep the load generator awake (`run-load.sh` uses `caffeinate -i`) and expect home-network blips: judge by the ALB.
 - Don't edit `verify/run-load.sh` while a run is using it.
 - Pulumi reads Terraform state with `get_s3_reference_output` and the `p2tf-tools` profile (ADR-0005).
+
+**Network:**
+- A whole-stack release can use a type-prefix transform (`aws:*`); it reaches the children of packaged components.
+- Removing an awsx component deletes it from state (no AWS resource behind it); its providers go too.
+- Two client-side outages (one with DNS failures, ALB 0 requests, targets healthy). A single home-network load
+  generator can't prove where an outage was: add a second observer for the remaining waves.

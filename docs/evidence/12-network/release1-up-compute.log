@@ -1,0 +1,76 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod]
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/data/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/data/prod]
+        name: "organization/data/prod"
+        --outputs:--
+      ~ outputs          : {
+          - artifact_bucket       : "artifacts-c44cadd"
+          - artifact_bucket_arn   : "arn:aws:s3:::artifacts-c44cadd"
+            db_address            : "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com"
+            db_instance_identifier: "dbafe69c3"
+            db_name               : "writecounter"
+            db_port               : 5432
+            db_secret_arn         : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+            db_security_group_id  : "sg-026a9138e23f35167"
+        }
+    < pulumi:pulumi:StackReference: (discard)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+Resources:
+    13 unchanged
+Updating (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod]
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/data/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/data/prod]
+        name: "organization/data/prod"
+        --outputs:--
+      ~ outputs          : {
+          - artifact_bucket       : "artifacts-c44cadd"
+          - artifact_bucket_arn   : "arn:aws:s3:::artifacts-c44cadd"
+            db_address            : "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com"
+            db_instance_identifier: "dbafe69c3"
+            db_name               : "writecounter"
+            db_port               : 5432
+            db_secret_arn         : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+            db_security_group_id  : "sg-026a9138e23f35167"
+        }
+    < pulumi:pulumi:StackReference: (discard)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+        --outputs:--
+      - name             : "organization/network/prod"
+      - outputs          : {
+          - availability_zones: [
+          -     [0]: "eu-north-1a"
+          -     [1]: "eu-north-1b"
+            ]
+          - private_subnet_ids: [
+          -     [0]: "subnet-09d05b1559e7c7ef8"
+          -     [1]: "subnet-0de0aeea5d004df6b"
+            ]
+          - public_subnet_ids : [
+          -     [0]: "subnet-0819b0b19eb5400a1"
+          -     [1]: "subnet-09e933e16070d2833"
+            ]
+          - vpc_cidr          : "10.0.0.0/16"
+          - vpc_id            : "vpc-059ec81c1ea352544"
+        }
+      - secretOutputNames: []
+    --outputs:--
+    alb_arn              : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6"
+    alb_dns_name         : "web-f74b0f6-2098511654.eu-north-1.elb.amazonaws.com"
+    app_security_group_id: "sg-0bfca8c54c1f72209"
+    asg_name             : "web-4771def"
+    launch_template_id   : "lt-0b6d74502060a5a29"
+    target_group_arn     : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:targetgroup/web-b78a423/49c51b168f85d698"
+Resources:
+    13 unchanged
+
+Duration: 10s
