@@ -42,12 +42,6 @@ resource "aws_launch_template" "app" {
   }
 
   update_default_version = true
-
-  lifecycle {
-    # Temporary, removed in step 16: state-only; the import leaves it empty, and applying it would
-    # make Terraform recompute the default version.
-    ignore_changes = [update_default_version]
-  }
 }
 
 resource "aws_autoscaling_group" "web" {
@@ -63,12 +57,6 @@ resource "aws_autoscaling_group" "web" {
   launch_template {
     id      = aws_launch_template.app.id
     version = aws_launch_template.app.latest_version
-  }
-
-  lifecycle {
-    # Temporary, removed in step 16: state-only arguments the import leaves empty, so their schema
-    # defaults would show as an update and fail the migration gate.
-    ignore_changes = [force_delete, force_delete_warm_pool, ignore_failed_scaling_activities, wait_for_capacity_timeout]
   }
 
   dynamic "tag" {
