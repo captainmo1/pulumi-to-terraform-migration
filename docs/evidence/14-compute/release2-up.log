@@ -1,0 +1,83 @@
+Previewing update (prod):
+
+@ previewing update....
+ -  aws:autoscaling:Group web delete[retain]
+ -  aws:vpc:SecurityGroupIngressRule app-to-db delete[retain]
+ -  aws:lb:Listener http delete[retain]
+ -  aws:ec2:LaunchTemplate app delete[retain]
+ -  aws:iam:RolePolicyAttachment app-ssm delete[retain]
+ -  aws:iam:RolePolicy app delete[retain]
+ -  aws:iam:InstanceProfile app delete[retain]
+ -  aws:ec2:SecurityGroup app delete[retain]
+ -  aws:lb:LoadBalancer web delete[retain]
+ -  aws:iam:Role app delete[retain]
+ -  aws:ec2:SecurityGroup alb delete[retain]
+ -  aws:lb:TargetGroup web delete[retain]
+    pulumi:pulumi:Stack compute-prod
+Outputs:
+  - alb_arn              : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6"
+  - alb_dns_name         : "web-f74b0f6-2098511654.eu-north-1.elb.amazonaws.com"
+  - app_security_group_id: "sg-0bfca8c54c1f72209"
+  - asg_name             : "web-4771def"
+  - launch_template_id   : "lt-0b6d74502060a5a29"
+  - target_group_arn     : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:targetgroup/web-b78a423/49c51b168f85d698"
+
+Resources:
+    - 12 to delete
+    1 unchanged
+
+Updating (prod):
+
+@ updating....
+ -  aws:autoscaling:Group web deleting (0s)[retain]
+@ updating....
+ -  aws:autoscaling:Group web deleted (1s)[retain]
+ -  aws:lb:Listener http deleting (0s)[retain]
+ -  aws:vpc:SecurityGroupIngressRule app-to-db deleting (0s)[retain]
+@ updating....
+ -  aws:ec2:LaunchTemplate app deleting (0s)[retain]
+ -  aws:lb:Listener http deleted (0.84s)[retain]
+@ updating....
+ -  aws:vpc:SecurityGroupIngressRule app-to-db deleted (1s)[retain]
+@ updating....
+ -  aws:ec2:LaunchTemplate app deleted (2s)[retain]
+@ updating......
+ -  aws:iam:RolePolicyAttachment app-ssm deleting (0s)[retain]
+ -  aws:iam:InstanceProfile app deleting (0s)[retain]
+ -  aws:iam:RolePolicy app deleting (0s)[retain]
+ -  aws:ec2:SecurityGroup app deleting (0s)[retain]
+ -  aws:lb:LoadBalancer web deleting (0s)[retain]
+@ updating....
+ -  aws:iam:RolePolicyAttachment app-ssm deleted (0.87s)[retain]
+ -  aws:iam:InstanceProfile app deleted (1s)[retain]
+@ updating....
+ -  aws:iam:RolePolicy app deleted (2s)[retain]
+@ updating....
+ -  aws:ec2:SecurityGroup app deleted (3s)[retain]
+@ updating....
+ -  aws:lb:LoadBalancer web deleted (4s)[retain]
+@ updating.......
+ -  aws:iam:Role app deleting (0s)[retain]
+ -  aws:ec2:SecurityGroup alb deleting (0s)[retain]
+ -  aws:lb:TargetGroup web deleting (0s)[retain]
+@ updating....
+ -  aws:iam:Role app deleted (0.90s)[retain]
+@ updating....
+ -  aws:ec2:SecurityGroup alb deleted (1s)[retain]
+@ updating....
+ -  aws:lb:TargetGroup web deleted (3s)[retain]
+@ updating..........
+    pulumi:pulumi:Stack compute-prod
+Outputs:
+  - alb_arn              : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6"
+  - alb_dns_name         : "web-f74b0f6-2098511654.eu-north-1.elb.amazonaws.com"
+  - app_security_group_id: "sg-0bfca8c54c1f72209"
+  - asg_name             : "web-4771def"
+  - launch_template_id   : "lt-0b6d74502060a5a29"
+  - target_group_arn     : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:targetgroup/web-b78a423/49c51b168f85d698"
+
+Resources:
+    - 12 deleted
+    1 unchanged
+
+Duration: 27s

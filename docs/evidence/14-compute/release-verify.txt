@@ -1,0 +1,28 @@
+== pulumi network
+Resources:
+    1 unchanged
+
+Current stack resources (1):
+== pulumi data
+Resources:
+    1 unchanged
+
+Current stack resources (1):
+== pulumi compute
+Resources:
+    1 unchanged
+
+Current stack resources (1):
+== terraform bootstrap
+No changes. Your infrastructure matches the configuration.
+== terraform network
+No changes. Your infrastructure matches the configuration.
+== terraform data
+No changes. Your infrastructure matches the configuration.
+== terraform compute
+No changes. Your infrastructure matches the configuration.
+== AWS
+i-0661a347a2cb7c355	healthy
+i-0285b6cff1783e1ec	healthy
+web-4771def	2026-12-03T17:52:07.734000+00:00	1	2
+{"status":"ok","db":"ok","instance_id":"i-0285b6cff1783e1ec"}

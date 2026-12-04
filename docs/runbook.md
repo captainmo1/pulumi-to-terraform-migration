@@ -95,3 +95,11 @@ See "Known traps" in [ADR-0003](adr/0003-migration-plan.md). Each wave adds what
 - Parameters equal to the engine default are invisible to the import: leave them out of the HCL.
 - Some importers leave state-only arguments empty: use a temporary `ignore_changes`, not just the defaults.
 - A public ALB sees unsolicited traffic: ELB 4xx that neither observer received aren't migration failures.
+
+**Compute:**
+- Derive launch template user data from the exact bytes in Pulumi's state; any difference creates a new template
+  version, which the ASG would roll out to new instances.
+- Write the listener's forward action the way AWS reports it (`target_group_arn` plus a `forward` block); the
+  shorthand alone plans a real `ModifyListener`.
+- When the laptop drops out, the probe is the tie-breaker: an ALB request rate that equals the probe's rate, all 200,
+  means AWS was up.

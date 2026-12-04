@@ -1,0 +1,15 @@
+data.aws_caller_identity.current
+data.terraform_remote_state.data
+data.terraform_remote_state.network
+aws_autoscaling_group.web
+aws_iam_instance_profile.app
+aws_iam_role.app
+aws_iam_role_policy.app
+aws_iam_role_policy_attachment.ssm
+aws_launch_template.app
+aws_lb.web
+aws_lb_listener.http
+aws_lb_target_group.web
+aws_security_group.alb
+aws_security_group.app
+aws_vpc_security_group_ingress_rule.app_to_db
