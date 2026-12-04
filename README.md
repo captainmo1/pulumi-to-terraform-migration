@@ -5,15 +5,14 @@ migrated to Terraform one wave at a time **while serving traffic**, with nothing
 
 ## Result
 
-<!-- TODO(evidence): fill from docs/evidence once the waves have run (step 17). -->
-
 | Metric | Value |
 |---|---|
-| Resources migrated | <!-- TODO(evidence) --> |
-| Waves | 4 (pilot → network → data → compute) |
-| Failed requests (ALB 5xx, server-side) | <!-- TODO(evidence) --> |
-| Lost writes | <!-- TODO(evidence) --> |
-| Resource IDs and creation timestamps | <!-- TODO(evidence): unchanged? --> |
+| Resources migrated | **41 of 42** adopted by Terraform; the 42nd (the secret's value) deliberately never imported, then rewritten write-only with identical content |
+| Waves | 4 (pilot → network → data → compute), under constant load |
+| Failed requests (ALB 5xx, server-side) | **0** ELB and **0** target 5xx in 146,992 requests |
+| Lost writes | **0** of 97,309 acknowledged |
+| Resource IDs and creation timestamps | **unchanged**: 27/27 snapshot entries identical after every wave, including both instance IDs |
+| Cost | $1.38 of AWS usage over the project ([retro](docs/retro.md#cost-actually-spent)) |
 
 ## Architecture
 
@@ -34,23 +33,39 @@ flowchart LR
 | State | Pulumi self-managed S3 backend, KMS secrets provider | S3 backend with native locking, one state per layer |
 | Cross-layer reads | `StackReference` | `terraform_remote_state` |
 | Applies | `pulumi up` from a laptop | PR → plan comment → merge → environment approval → apply (GitHub OIDC) |
-| AWS resources | 42 | the same 42: same IDs, same creation timestamps |
+| AWS resources | 42 | 41 adopted with the same IDs and creation timestamps; the secret's value written anew by Terraform (same content, write-only) |
 
 ## Load test across all waves
 
-<!-- TODO(evidence): graph from verify/ (step 10 onwards). -->
+![ALB requests per minute during each wave: steady at about 910 per minute with 0 ELB or target 5xx in every run; dips are the load-testing laptop going offline](docs/assets/load.svg)
+
+Rendered by [`verify/load_chart.py`](verify/load_chart.py) from CloudWatch's per-minute data
+([CSV](docs/evidence/17-retro/alb-per-minute.csv)).
 
 ## Start here
 
 - [ADR-0003: migration plan and safety rails](docs/adr/0003-migration-plan.md)
 - [Runbook](docs/runbook.md) and the [measurement harness](verify/README.md)
-- Best wave PR <!-- TODO: link (steps 11–14) -->
+- Best wave: compute, adopt [#19](https://github.com/captainmo1/pulumi-to-terraform-migration/pull/19) and release [#20](https://github.com/captainmo1/pulumi-to-terraform-migration/pull/20) ([evidence](docs/evidence/14-compute/README.md))
 - [`scripts/gen_imports.py`](scripts/gen_imports.py): Pulumi stack export → Terraform import blocks + report ([mapping](scripts/import-mapping.yaml))
-- Retro <!-- TODO: link (step 17) -->
+- [Retro](docs/retro.md): what went to plan, surprises, what would differ at scale, cost
 
 ## How it works
 
-<!-- TODO: adopt (Terraform import blocks, no-op plan) → release (Pulumi retains and forgets) → verify. -->
+Each wave moves one group of resources, in two PRs ([ADR-0005](docs/adr/0005-wave-mechanics.md)):
+
+1. **Adopt.** HCL written to match what exists, plus `import` blocks generated from the Pulumi stack export. CI's
+   migration gate fails the PR unless the plan contains only imports and no-ops. Merge, approve, CI applies: both
+   tools now track the same resources, and Terraform must show no changes.
+2. **Release.** Pulumi sets `retain_on_delete` on the adopted resources (no AWS calls), consumers switch to reading
+   Terraform state, then the code is removed: Pulumi forgets the resources (`delete[retain]`) and never touches
+   AWS. The release PR deletes the import blocks; its plan must be empty.
+3. **Verify.** Throughout, k6 writes and reads through the ALB and a probe on a GitHub runner watches from another
+   network. The verdict is server side: ALB 5xx from CloudWatch, every acknowledged write found in the database,
+   and a snapshot diff of IDs and creation timestamps.
+
+Order: pilot (one S3 bucket, with a rehearsed rollback) → network → data → compute, then Pulumi is decommissioned
+and the temporary migration settings are removed ([hardening](docs/evidence/16-hardening/README.md)).
 
 ## Results per wave
 
@@ -85,7 +100,8 @@ make help
 
 ## Cost
 
-<!-- TODO(evidence): actual spend (step 17). Target: a few dollars a day, each layer destroyable with one command. -->
+**$1.38** of AWS usage from 2026-12-02 to 2026-12-04 per Cost Explorer (estimated, offset by credits): mostly the NAT
+gateway, the ALB and RDS. Breakdown in the [retro](docs/retro.md#cost-actually-spent).
 
 ## What I deliberately didn't do
 
@@ -99,6 +115,6 @@ platform changes. Details in [ADR-0003](docs/adr/0003-migration-plan.md#what-we-
 app/          write-counter service, nginx config, systemd unit, tests, local docker compose
 terraform/    bootstrap/, network/, data/, compute/ (one state per layer)
 scripts/      gen_imports.py (+ tests), check_migration_plan.py, redact.py
-verify/       k6 script, verification scripts, optional local metrics stack
+verify/       k6 script, verification scripts, load chart, optional local metrics stack
 docs/         adr/, runbook.md, evidence/, retro.md, versions.md, PLAN.md
 ```

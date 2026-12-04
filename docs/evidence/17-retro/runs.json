@@ -1,0 +1,94 @@
+{
+  "title": "ALB requests per minute during each wave",
+  "subtitle": [
+    "Server side (CloudWatch). Dashed lines: Terraform import applied, Pulumi released. 0 ELB or target 5xx in every run.",
+    "Dips: the load-testing laptop went offline (asleep in the pilot, its home network later), not the system.",
+    "From wave 3 a second observer on GitHub's network kept reaching the ALB through them (~73 requests/min)."
+  ],
+  "description": "Five panels, one per run, sharing one y-scale (0 to 1,200 requests per minute) and one time scale. Load runs at about 910 requests per minute. Dips are the load-testing laptop going offline; from wave 3 on, a second observer kept reaching the ALB at about 73 requests per minute. Every run has zero ELB and target 5xx.",
+  "x_label": "Minutes from the start of each run (same scale in every panel)",
+  "y_max": 1200,
+  "runs": [
+    {
+      "id": "pilot",
+      "label": "Wave 1: pilot",
+      "note": "artifact bucket, 4 resources",
+      "start": "2026-12-04T08:08:26Z",
+      "end": "2026-12-04T09:05:17Z",
+      "events": [
+        {
+          "at": "2026-12-04T08:18:52Z",
+          "label": "import"
+        },
+        {
+          "at": "2026-12-04T08:52:10Z",
+          "label": "release"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "label": "Wave 2: network",
+      "note": "awsx VPC, 20 resources",
+      "start": "2026-12-04T10:44:45Z",
+      "end": "2026-12-04T11:28:27Z",
+      "events": [
+        {
+          "at": "2026-12-04T10:51:21Z",
+          "label": "import"
+        },
+        {
+          "at": "2026-12-04T11:10:23Z",
+          "label": "release PR"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Wave 3: data",
+      "note": "RDS + 4 resources",
+      "start": "2026-12-04T11:56:21Z",
+      "end": "2026-12-04T12:32:11Z",
+      "events": [
+        {
+          "at": "2026-12-04T12:00:38Z",
+          "label": "import"
+        },
+        {
+          "at": "2026-12-04T12:22:16Z",
+          "label": "release"
+        }
+      ]
+    },
+    {
+      "id": "compute",
+      "label": "Wave 4: compute",
+      "note": "ALB, ASG, IAM, 12 resources",
+      "start": "2026-12-04T12:51:40Z",
+      "end": "2026-12-04T14:17:01Z",
+      "events": [
+        {
+          "at": "2026-12-04T13:01:58Z",
+          "label": "import"
+        },
+        {
+          "at": "2026-12-04T14:09:00Z",
+          "label": "release"
+        }
+      ]
+    },
+    {
+      "id": "hardening",
+      "label": "Hardening",
+      "note": "write-only DB password",
+      "start": "2026-12-04T15:28:47Z",
+      "end": "2026-12-04T15:44:06Z",
+      "events": [
+        {
+          "at": "2026-12-04T15:30:31Z",
+          "label": "apply"
+        }
+      ]
+    }
+  ]
+}

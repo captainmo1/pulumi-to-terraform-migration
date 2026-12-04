@@ -10,6 +10,7 @@ load goes through the public ALB like any client, and the rest are describe/list
 | `lost-writes.sh` | Is every acknowledged write in the database? | the database, via `POST /api/runs/<run>/missing` |
 | `snapshot.py take/diff` | Was anything recreated? Did existing data change? | AWS describe calls, CloudTrail (VPC), the app's checksum |
 | `.github/workflows/probe.yml` | Did a second observer on another network see the same? | GitHub-hosted runner, `/healthz` and `/` every second |
+| `load_chart.py fetch/render` | What did the load look like across all waves? (the README graph) | CloudWatch per-minute ALB metrics |
 
 ## A wave, in order
 
