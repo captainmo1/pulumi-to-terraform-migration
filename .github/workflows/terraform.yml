@@ -30,6 +30,11 @@ env:
   TERRAFORM_VERSION: "1.17.3"
   AWS_REGION: eu-north-1
 
+defaults:
+  run:
+    # Explicit bash = "bash -eo pipefail": without it, a failing command piped into tee passes.
+    shell: bash
+
 jobs:
   changes:
     name: changed layers
@@ -104,13 +109,19 @@ jobs:
         id: gate
         if: startsWith(github.head_ref, 'migrate/')
         run: python3 "$GITHUB_WORKSPACE/scripts/check_migration_plan.py" plan.json --markdown gate.md
+      - name: stage plan for apply
+        if: github.event_name == 'push'
+        # A unique file name per layer, so the apply job finds every plan however the
+        # artifacts get unpacked.
+        run: mkdir -p "$RUNNER_TEMP/plans" && cp tfplan "$RUNNER_TEMP/plans/${{ matrix.layer }}.tfplan"
       - name: save plan for apply
         if: github.event_name == 'push'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tfplan-${{ matrix.layer }}
-          path: terraform/${{ matrix.layer }}/tfplan
+          path: ${{ runner.temp }}/plans/${{ matrix.layer }}.tfplan
           retention-days: 1
+          if-no-files-found: error
       - name: run summary
         if: always() && steps.plan.outcome != 'skipped'
         run: |
@@ -178,6 +189,7 @@ jobs:
         with:
           pattern: tfplan-*
           path: plans
+          merge-multiple: true # plans/<layer>.tfplan
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ secrets.AWS_APPLY_ROLE_ARN }}
@@ -194,10 +206,16 @@ jobs:
               echo "::notice::bootstrap defines CI's own roles and is applied locally (ADR-0004); skipping"
               continue
             fi
+            plan="$GITHUB_WORKSPACE/plans/$layer.tfplan"
+            if [ ! -f "$plan" ]; then
+              echo "::error::no reviewed plan for $layer; nothing applied"
+              ls -lR plans || true
+              exit 1
+            fi
             echo "::group::apply $layer"
             (cd "terraform/$layer" \
               && terraform init -input=false -lockfile=readonly \
-              && terraform apply -input=false -no-color -lock-timeout=5m "$GITHUB_WORKSPACE/plans/tfplan-$layer/tfplan") \
+              && terraform apply -input=false -no-color -lock-timeout=5m "$plan") \
               | tee "apply-$layer.log"
             echo "::endgroup::"
             { echo "### apply $layer"; grep -E '^Apply complete!' "apply-$layer.log" || true; } >> "$GITHUB_STEP_SUMMARY"
