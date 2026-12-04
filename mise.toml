@@ -5,7 +5,6 @@ AWS_REGION = "eu-north-1"
 
 [tools]
 k6 = "2.4.0"
-pulumi = "3.279.0"
 terraform = "1.17.3"
 tflint = "0.66.0"
 uv = "0.13.12"

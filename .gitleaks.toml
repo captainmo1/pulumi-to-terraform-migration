@@ -7,6 +7,7 @@ useDefault = true
 # they can only be decrypted with access to that key. Only lines of exactly those two shapes are allowed;
 # any other secret in a Pulumi.*.yaml file is still reported. (A path-scoped allowlist was tried first and
 # silenced *every* finding in those files, so it is deliberately not path-based.)
+# pulumi/ was removed in step 15, but CI scans the whole history, where those files remain (tag v0-legacy).
 [[allowlists]]
 description = "KMS-encrypted Pulumi stack config"
 regexTarget = "line"

@@ -11,7 +11,7 @@ Every tool, package, image and action is pinned. Versions were looked up from th
 |---|---|---|---|
 | Terraform | 1.17.3 | `mise.toml`; CI (step 9); `required_version` in each layer (step 8) | 2026-12-02 |
 | OpenTofu | 1.13.11 | CI `tofu validate` (step 9) | 2026-12-02 |
-| Pulumi CLI | 3.279.0 | `mise.toml` | 2026-12-02 |
+| Pulumi CLI | 3.279.0 (removed in step 15) | `mise.toml` until step 15 | 2026-12-02 |
 | uv | 0.13.12 | `mise.toml`, `app/Dockerfile`, `[tool.uv] required-version` | 2026-12-02 |
 | k6 | 2.4.0 | `mise.toml` | 2026-12-02 |
 | tflint | 0.66.0 | `mise.toml`; CI (step 9) | 2026-12-02 |
@@ -61,13 +61,14 @@ warning in `app/pyproject.toml`. Revisit if encode/httpx points to it.
 
 Each layer commits `.terraform.lock.hcl` with hashes for `darwin_arm64` (local) and `linux_amd64` (CI).
 
-## Pulumi packages (legacy stacks)
+## Pulumi packages (legacy stacks, removed in step 15; see tag `v0-legacy`)
 
 | Package | Pinned | Notes |
 |---|---|---|
 | pulumi | 3.279.0 | same as the CLI |
 | pulumi-awsx | 3.15.0 | its children use its own default AWS provider, **7.53.0** |
 | pulumi-aws | 7.53.0 (data, compute); network keeps 7.55.0 in its lockfile but creates nothing with it | aligned with awsx: every legacy resource runs on AWS provider 7.53.0 |
+| pulumi-terraform | 6.2.0 (data, compute) | reads Terraform state during coexistence (ADR-0005) |
 
 ## GitHub Actions (pinned to commit SHAs, tag in a comment)
 
@@ -119,12 +120,8 @@ Amazon Linux 2023 packages `nginx` and `python3.12`, installed by `app/deploy/in
 to the AMI's release version). Confirmed at first boot (step 5): `python3.12-3.12.16-2.amzn2023.0.1.aarch64`, and nginx
 installs and passes `nginx -t`.
 
-## To be filled in by later steps
-
-- pulumi-terraform (step 12).
-
 ## Local machine
 
-mise 2026.12.0 provides terraform, pulumi, k6, tflint and uv at the versions above. Also installed: tofu 1.12.5 (CI
+mise 2026.12.0 provides terraform, k6, tflint and uv (and pulumi until step 15) at the versions above. Also installed: tofu 1.12.5 (CI
 pins 1.13.11), aws-cli 2.34.32, gh 2.66.1, docker 27.3.1 (compose v2.30.3). pre-commit and its gitleaks run through
 `uvx`.

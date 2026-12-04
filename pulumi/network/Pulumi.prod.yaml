@@ -1,8 +1,0 @@
-config:
-  aws:region: eu-north-1
-  network:vpcCidr: 10.0.0.0/16
-  network:availabilityZones:
-    - eu-north-1a
-    - eu-north-1b
-secretsprovider: awskms://alias/pulumi-secrets?region=eu-north-1
-encryptedkey: AQICAHgavPAZmvaoRR6qE5x6wJgfJ177FX9ZnvoxO2M2yODwXQGTMR21I2E8ZNgZoNOYnTTcAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMlBvQ02p/dpOkRQuxAgEQgDtfpLAWmTLGj+ulpU30wIcGUxWL88in7XUoFPeYFA7yEnMVnUJ+h/4EIrLFw7m6Tinb+54MnnEjOhX0RQ==

@@ -39,12 +39,13 @@ creation timestamps). Small, sharp, well documented, believable as a few days of
 ## Defaults
 - AWS `eu-north-1` (the account's only allowed region, ADR-0002), profile `p2tf` (`aws login`, short-lived), both set in
   `mise.toml`. One environment, stack/workspace name `prod`.
-- Pulumi: Python 3.12 + uv, self-managed S3 backend, AWS KMS secrets provider.
+- Pulumi (legacy, removed in step 15; the code is at tag `v0-legacy`): Python 3.12 + uv, self-managed S3 backend,
+  AWS KMS secrets provider.
 - Cost: 2 AZs, 1 NAT, 2 small on-demand Graviton instances in an ASG, smallest single-AZ RDS PostgreSQL (gp3), AWS Budget.
 - AMI ID pinned explicitly (no "latest" lookups). No custom domain: HTTP via the ALB DNS name.
 
 ## Repo conventions
-- Layout: `app/` service, `pulumi/{network,data,compute}`, `terraform/{bootstrap,network,data,compute}` (one state per
+- Layout: `app/` service, `pulumi/{network,data,compute}` (until step 15), `terraform/{bootstrap,network,data,compute}` (one state per
   layer; `modules/` only if genuinely reused), `scripts/`, `verify/`, `docs/{adr,evidence}`, `.github/workflows/`.
   Directories are created by the step that first needs them.
 - Python: 3.12, uv, one `pyproject.toml` + `uv.lock` per component, exact pins (`==`). Lint/format with ruff (root

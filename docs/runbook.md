@@ -28,7 +28,7 @@ Branch `migrate/<wave>`, one PR, two commits (adopt, release).
 |---|---|---|---|
 | 1 | Snapshot before | `verify/snapshot.py take verify/out/<wave>-before.json --base-url "$BASE_URL"` | 27 resources recorded; no k6 running |
 | 2 | Start load + second observer | `METRICS=1 verify/run-load.sh <wave> 60m` (separate terminal; longer than the wave) and `gh workflow run probe.yml -f url="$BASE_URL" -f minutes=<n>` | k6 running, 0 failed writes; probe run in progress |
-| 3 | Generate imports | `make gen-imports STACK=<project> WAVE=<wave> OUT=terraform/<layer>` (read-only export; the raw export stays in gitignored `build/`) | exit 0: no unmapped resources, no errors; HCL uses the physical names from `build/imports/*-report.md` |
+| 3 | Generate imports | `make gen-imports STACK=<project> WAVE=<wave> OUT=terraform/<layer>` (read-only export; the raw export stays in gitignored `build/`; target removed with the stacks in step 15, see tag `v0.5-coexistence`) | exit 0: no unmapped resources, no errors; HCL uses the physical names from `build/imports/*-report.md` |
 | 4 | Adopt PR | commit 1: HCL + import blocks; branch `migrate/<wave>` | CI plan comment: imports + no-ops only; the `migration gate` step (`scripts/check_migration_plan.py`) passes |
 | 5 | Apply | merge → review the main-branch plan in the run summary → approve the `prod` environment | apply log: N imported, 0 added/changed/destroyed |
 | 6 | Verify adoption | `terraform plan` on the layer | no changes |
@@ -70,6 +70,40 @@ clock, about 2 min of tool time**. Order matters: Pulumi takes over before Terra
 
 Going forward again is a normal wave (adopt PR with regenerated import blocks, then the release): measured 40 min
 wall clock, about 3.5 min of tool time.
+
+## Decommissioning Pulumi (step 15)
+
+After the last wave every stack holds only its root `pulumi:pulumi:Stack` resource. Per stack, each step approved:
+
+```sh
+pulumi destroy --stack prod --yes   # preview first: exactly "1 to delete", the Stack resource; no AWS calls
+pulumi stack rm prod --yes          # no --force needed once the stack is empty
+```
+
+Then remove `pulumi/` from the repo; the legacy code stays reachable at tag `v0-legacy`.
+
+**Deleting the Pulumi backend (optional, after the stacks are gone).** `scripts/bootstrap-pulumi-backend.sh` (at
+`v0-legacy`) created three things outside any IaC: the state bucket `pulumi-state-<account>-eu-north-1`, the KMS key
+`alias/pulumi-secrets`, and the AWS Budget. **Keep the budget**: it guards the whole account. Before deleting, check
+that nothing else uses the key (step 15 found only the state bucket: RDS uses `aws/rds`, the Terraform state bucket
+its own key, and the key had no grants).
+
+```sh
+B=pulumi-state-<account>-eu-north-1
+# The bucket is versioned: delete every version and delete marker (at most 1,000 per call; repeat if more).
+aws s3api list-object-versions --bucket "$B" --output json \
+  --query '{Objects: (Versions || `[]`)[].{Key: Key, VersionId: VersionId}}' > versions.json
+aws s3api delete-objects --bucket "$B" --delete file://versions.json
+aws s3api list-object-versions --bucket "$B" --output json \
+  --query '{Objects: (DeleteMarkers || `[]`)[].{Key: Key, VersionId: VersionId}}' > markers.json
+aws s3api delete-objects --bucket "$B" --delete file://markers.json
+aws s3api delete-bucket --bucket "$B"
+# KMS keys are never deleted immediately: 7-30 days pending, cancellable with `aws kms cancel-key-deletion`.
+aws kms schedule-key-deletion --key-id alias/pulumi-secrets --pending-window-in-days 7
+```
+
+Consequence: once the key is gone, the encrypted values in `v0-legacy`'s `Pulumi.prod.yaml` files can't be decrypted.
+Rebuilding the legacy system from that tag means re-running its bootstrap script and setting new secrets.
 
 ## Known traps
 
