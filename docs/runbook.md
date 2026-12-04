@@ -88,3 +88,10 @@ See "Known traps" in [ADR-0003](adr/0003-migration-plan.md). Each wave adds what
 - Removing an awsx component deletes it from state (no AWS resource behind it); its providers go too.
 - Two client-side outages (one with DNS failures, ALB 0 requests, targets healthy). A single home-network load
   generator can't prove where an outage was: add a second observer for the remaining waves.
+
+**Data:**
+- Keep Pulumi's default descriptions ("Managed by Pulumi"): Terraform's default would replace subnet and parameter
+  groups.
+- Parameters equal to the engine default are invisible to the import: leave them out of the HCL.
+- Some importers leave state-only arguments empty: use a temporary `ignore_changes`, not just the defaults.
+- A public ALB sees unsolicited traffic: ELB 4xx that neither observer received aren't migration failures.

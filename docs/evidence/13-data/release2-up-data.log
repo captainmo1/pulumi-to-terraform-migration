@@ -1,0 +1,491 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod]
+    - aws:secretsmanager/secretVersion:SecretVersion: (delete[retain])
+        [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP|terraform-0Ch09fzzpGx06whWaq4Y85GcwN]
+        [urn=urn:pulumi:prod::data::aws:secretsmanager/secretVersion:SecretVersion::db-connection]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        region      : "eu-north-1"
+        secretId    : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+        secretString: [secret]
+    - aws:rds/instance:Instance: (delete[retain])
+        [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M]
+        [urn=urn:pulumi:prod::data::aws:rds/instance:Instance::db]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        allocatedStorage       : 20
+        autoMinorVersionUpgrade: false
+        backupRetentionPeriod  : 1
+        dbName                 : "writecounter"
+        dbSubnetGroupName      : "db-e0efc32"
+        deleteAutomatedBackups : true
+        deletionProtection     : true
+        engine                 : "postgres"
+        engineVersion          : "17.12"
+        identifier             : "dbafe69c3"
+        instanceClass          : "db.t4g.micro"
+        multiAz                : false
+        parameterGroupName     : "db-173e4b7"
+        password               : [secret]
+        publiclyAccessible     : false
+        region                 : "eu-north-1"
+        skipFinalSnapshot      : true
+        storageEncrypted       : true
+        storageType            : "gp3"
+        tags                   : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll                : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        username               : "writecounter"
+        vpcSecurityGroupIds    : [
+            [0]: "sg-026a9138e23f35167"
+        ]
+    - aws:rds/subnetGroup:SubnetGroup: (delete[retain])
+        [id=db-e0efc32]
+        [urn=urn:pulumi:prod::data::aws:rds/subnetGroup:SubnetGroup::db]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        description: "Managed by Pulumi"
+        name       : "db-e0efc32"
+        region     : "eu-north-1"
+        subnetIds  : [
+            [0]: "subnet-09d05b1559e7c7ef8"
+            [1]: "subnet-0de0aeea5d004df6b"
+        ]
+        tags       : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll    : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+    - aws:ec2/securityGroup:SecurityGroup: (delete[retain])
+        [id=sg-026a9138e23f35167]
+        [urn=urn:pulumi:prod::data::aws:ec2/securityGroup:SecurityGroup::db]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        description: "PostgreSQL; ingress is added by the compute stack"
+        name       : "db-32a0b66"
+        region     : "eu-north-1"
+        tags       : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll    : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        vpcId      : "vpc-059ec81c1ea352544"
+    - aws:secretsmanager/secret:Secret: (delete[retain])
+        [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP]
+        [urn=urn:pulumi:prod::data::aws:secretsmanager/secret:Secret::db-connection]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        description         : "write-counter database connection details"
+        name                : "db-connection-5b0962e"
+        recoveryWindowInDays: 0
+        region              : "eu-north-1"
+        tags                : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll             : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+    - aws:rds/parameterGroup:ParameterGroup: (delete[retain])
+        [id=db-173e4b7]
+        [urn=urn:pulumi:prod::data::aws:rds/parameterGroup:ParameterGroup::db]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        description: "Managed by Pulumi"
+        family     : "postgres17"
+        name       : "db-173e4b7"
+        parameters : [
+            [0]: {
+                applyMethod: "immediate"
+                name       : "rds.force_ssl"
+                value      : "1"
+            }
+            [1]: {
+                applyMethod: "immediate"
+                name       : "log_min_duration_statement"
+                value      : "1000"
+            }
+        ]
+        region     : "eu-north-1"
+        tags       : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll    : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+    --outputs:--
+  - db_address            : "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com"
+  - db_instance_identifier: "dbafe69c3"
+  - db_name               : "writecounter"
+  - db_port               : 5432
+  - db_secret_arn         : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+  - db_security_group_id  : "sg-026a9138e23f35167"
+Resources:
+    - 6 to delete
+    1 unchanged
+Updating (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod]
+    - aws:secretsmanager/secretVersion:SecretVersion: (delete[retain])
+        [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP|terraform-0Ch09fzzpGx06whWaq4Y85GcwN]
+        [urn=urn:pulumi:prod::data::aws:secretsmanager/secretVersion:SecretVersion::db-connection]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        region      : "eu-north-1"
+        secretId    : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+        secretString: [secret]
+        --outputs:--
+      - arn           : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+      - id            : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP|terraform-0Ch09fzzpGx06whWaq4Y85GcwN"
+      - region        : "eu-north-1"
+      - secretArn     : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+      - secretBinary  : [secret]
+      - secretId      : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+      - secretString  : [secret]
+      - secretStringWo: [secret]
+      - versionId     : "terraform-0Ch09fzzpGx06whWaq4Y85GcwN"
+      - versionStages : [
+      -     [0]: "AWSCURRENT"
+        ]
+    - aws:rds/instance:Instance: (delete[retain])
+        [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M]
+        [urn=urn:pulumi:prod::data::aws:rds/instance:Instance::db]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        allocatedStorage       : 20
+        autoMinorVersionUpgrade: false
+        backupRetentionPeriod  : 1
+        dbName                 : "writecounter"
+        dbSubnetGroupName      : "db-e0efc32"
+        deleteAutomatedBackups : true
+        deletionProtection     : true
+        engine                 : "postgres"
+        engineVersion          : "17.12"
+        identifier             : "dbafe69c3"
+        instanceClass          : "db.t4g.micro"
+        multiAz                : false
+        parameterGroupName     : "db-173e4b7"
+        password               : [secret]
+        publiclyAccessible     : false
+        region                 : "eu-north-1"
+        skipFinalSnapshot      : true
+        storageEncrypted       : true
+        storageType            : "gp3"
+        tags                   : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll                : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        username               : "writecounter"
+        vpcSecurityGroupIds    : [
+            [0]: "sg-026a9138e23f35167"
+        ]
+        --outputs:--
+      - address                           : "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com"
+      - allocatedStorage                  : 20
+      - applyImmediately                  : false
+      - arn                               : "arn:aws:rds:eu-north-1:<ACCOUNT_ID>:db:dbafe69c3"
+      - autoMinorVersionUpgrade           : false
+      - availabilityZone                  : "eu-north-1b"
+      - backupRetentionPeriod             : 1
+      - backupTarget                      : "region"
+      - backupWindow                      : "00:28-00:58"
+      - caCertIdentifier                  : "rds-ca-rsa2048-g1"
+      - characterSetName                  : ""
+      - copyTagsToSnapshot                : false
+      - customIamInstanceProfile          : ""
+      - customerOwnedIpEnabled            : false
+      - databaseInsightsMode              : "standard"
+      - dbName                            : "writecounter"
+      - dbSubnetGroupName                 : "db-e0efc32"
+      - dedicatedLogVolume                : false
+      - deleteAutomatedBackups            : true
+      - deletionProtection                : true
+      - domain                            : ""
+      - domainAuthSecretArn               : ""
+      - domainFqdn                        : ""
+      - domainIamRoleName                 : ""
+      - domainOu                          : ""
+      - endpoint                          : "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com:5432"
+      - engine                            : "postgres"
+      - engineLifecycleSupport            : "open-source-rds-extended-support"
+      - engineVersion                     : "17.12"
+      - engineVersionActual               : "17.12"
+      - hostedZoneId                      : "Z3MPDEQW7KHUGY"
+      - iamDatabaseAuthenticationEnabled  : false
+      - id                                : "db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M"
+      - identifier                        : "dbafe69c3"
+      - identifierPrefix                  : ""
+      - instanceClass                     : "db.t4g.micro"
+      - iops                              : 3000
+      - kmsKeyId                          : "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:key/16d6702e-850f-461c-8e88-d9b7b587a071"
+      - latestRestorableTime              : "2026-12-03T18:41:20Z"
+      - licenseModel                      : "postgresql-license"
+      - listenerEndpoints                 : []
+      - maintenanceWindow                 : "mon:23:07-mon:23:37"
+      - masterUserSecrets                 : []
+      - maxAllocatedStorage               : 0
+      - monitoringInterval                : 0
+      - monitoringRoleArn                 : ""
+      - multiAz                           : false
+      - multiTenant                       : false
+      - ncharCharacterSetName             : ""
+      - networkType                       : "IPV4"
+      - optionGroupName                   : "default:postgres-17"
+      - parameterGroupName                : "db-173e4b7"
+      - password                          : [secret]
+      - passwordWo                        : [secret]
+      - performanceInsightsEnabled        : false
+      - performanceInsightsKmsKeyId       : ""
+      - performanceInsightsRetentionPeriod: 0
+      - port                              : 5432
+      - publiclyAccessible                : false
+      - region                            : "eu-north-1"
+      - replicaMode                       : ""
+      - replicas                          : []
+      - replicateSourceDb                 : ""
+      - resourceId                        : "db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M"
+      - skipFinalSnapshot                 : true
+      - status                            : "available"
+      - storageEncrypted                  : true
+      - storageThroughput                 : 125
+      - storageType                       : "gp3"
+      - tags                              : {
+          - Environment: "prod"
+          - Project    : "write-counter"
+          - Repository : "pulumi-to-terraform-migration"
+        }
+      - tagsAll                           : {
+          - Environment: "prod"
+          - Project    : "write-counter"
+          - Repository : "pulumi-to-terraform-migration"
+        }
+      - timezone                          : ""
+      - upgradeRolloutOrder               : "second"
+      - username                          : "writecounter"
+      - vpcSecurityGroupIds               : [
+      -     [0]: "sg-026a9138e23f35167"
+        ]
+    - aws:rds/subnetGroup:SubnetGroup: (delete[retain])
+        [id=db-e0efc32]
+        [urn=urn:pulumi:prod::data::aws:rds/subnetGroup:SubnetGroup::db]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        description: "Managed by Pulumi"
+        name       : "db-e0efc32"
+        region     : "eu-north-1"
+        subnetIds  : [
+            [0]: "subnet-09d05b1559e7c7ef8"
+            [1]: "subnet-0de0aeea5d004df6b"
+        ]
+        tags       : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll    : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+    - aws:rds/parameterGroup:ParameterGroup: (delete[retain])
+        [id=db-173e4b7]
+        [urn=urn:pulumi:prod::data::aws:rds/parameterGroup:ParameterGroup::db]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        description: "Managed by Pulumi"
+        family     : "postgres17"
+        name       : "db-173e4b7"
+        parameters : [
+            [0]: {
+                applyMethod: "immediate"
+                name       : "rds.force_ssl"
+                value      : "1"
+            }
+            [1]: {
+                applyMethod: "immediate"
+                name       : "log_min_duration_statement"
+                value      : "1000"
+            }
+        ]
+        region     : "eu-north-1"
+        tags       : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll    : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+    - aws:secretsmanager/secret:Secret: (delete[retain])
+        [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP]
+        [urn=urn:pulumi:prod::data::aws:secretsmanager/secret:Secret::db-connection]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        description         : "write-counter database connection details"
+        name                : "db-connection-5b0962e"
+        recoveryWindowInDays: 0
+        region              : "eu-north-1"
+        tags                : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll             : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+    - aws:ec2/securityGroup:SecurityGroup: (delete[retain])
+        [id=sg-026a9138e23f35167]
+        [urn=urn:pulumi:prod::data::aws:ec2/securityGroup:SecurityGroup::db]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        description: "PostgreSQL; ingress is added by the compute stack"
+        name       : "db-32a0b66"
+        region     : "eu-north-1"
+        tags       : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll    : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        vpcId      : "vpc-059ec81c1ea352544"
+        --outputs:--
+      - arn                  : "arn:aws:rds:eu-north-1:<ACCOUNT_ID>:subgrp:db-e0efc32"
+      - description          : "Managed by Pulumi"
+      - id                   : "db-e0efc32"
+      - name                 : "db-e0efc32"
+      - namePrefix           : ""
+      - region               : "eu-north-1"
+      - subnetIds            : [
+      -     [0]: "subnet-09d05b1559e7c7ef8"
+      -     [1]: "subnet-0de0aeea5d004df6b"
+        ]
+      - supportedNetworkTypes: [
+      -     [0]: "IPV4"
+        ]
+      - tags                 : {
+          - Environment: "prod"
+          - Project    : "write-counter"
+          - Repository : "pulumi-to-terraform-migration"
+        }
+      - tagsAll              : {
+          - Environment: "prod"
+          - Project    : "write-counter"
+          - Repository : "pulumi-to-terraform-migration"
+        }
+      - vpcId                : "vpc-059ec81c1ea352544"
+        --outputs:--
+      - arn        : "arn:aws:rds:eu-north-1:<ACCOUNT_ID>:pg:db-173e4b7"
+      - description: "Managed by Pulumi"
+      - family     : "postgres17"
+      - id         : "db-173e4b7"
+      - name       : "db-173e4b7"
+      - namePrefix : ""
+      - parameters : [
+      -     [0]: {
+              - applyMethod: "immediate"
+              - name       : "log_min_duration_statement"
+              - value      : "1000"
+            }
+      -     [1]: {
+              - applyMethod: "immediate"
+              - name       : "rds.force_ssl"
+              - value      : "1"
+            }
+        ]
+      - region     : "eu-north-1"
+      - skipDestroy: false
+      - tags       : {
+          - Environment: "prod"
+          - Project    : "write-counter"
+          - Repository : "pulumi-to-terraform-migration"
+        }
+      - tagsAll    : {
+          - Environment: "prod"
+          - Project    : "write-counter"
+          - Repository : "pulumi-to-terraform-migration"
+        }
+        --outputs:--
+      - arn                        : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+      - description                : "write-counter database connection details"
+      - forceOverwriteReplicaSecret: false
+      - id                         : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+      - kmsKeyId                   : ""
+      - name                       : "db-connection-5b0962e"
+      - namePrefix                 : ""
+      - policy                     : ""
+      - recoveryWindowInDays       : 0
+      - region                     : "eu-north-1"
+      - replicas                   : []
+      - tags                       : {
+          - Environment: "prod"
+          - Project    : "write-counter"
+          - Repository : "pulumi-to-terraform-migration"
+        }
+      - tagsAll                    : {
+          - Environment: "prod"
+          - Project    : "write-counter"
+          - Repository : "pulumi-to-terraform-migration"
+        }
+      - type                       : ""
+        --outputs:--
+      - arn                : "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:security-group/sg-026a9138e23f35167"
+      - description        : "PostgreSQL; ingress is added by the compute stack"
+      - egress             : []
+      - id                 : "sg-026a9138e23f35167"
+      - ingress            : []
+      - name               : "db-32a0b66"
+      - namePrefix         : ""
+      - ownerId            : "<ACCOUNT_ID>"
+      - region             : "eu-north-1"
+      - revokeRulesOnDelete: false
+      - tags               : {
+          - Environment: "prod"
+          - Project    : "write-counter"
+          - Repository : "pulumi-to-terraform-migration"
+        }
+      - tagsAll            : {
+          - Environment: "prod"
+          - Project    : "write-counter"
+          - Repository : "pulumi-to-terraform-migration"
+        }
+      - vpcId              : "vpc-059ec81c1ea352544"
+@ updating....
+    --outputs:--
+  - db_address            : "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com"
+  - db_instance_identifier: "dbafe69c3"
+  - db_name               : "writecounter"
+  - db_port               : 5432
+  - db_secret_arn         : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+  - db_security_group_id  : "sg-026a9138e23f35167"
+Resources:
+    - 6 deleted
+    1 unchanged
+
+Duration: 37s

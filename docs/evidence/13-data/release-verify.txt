@@ -1,0 +1,9 @@
+pulumi network  Resources: 1 unchanged
+pulumi data     Resources: 1 unchanged
+pulumi compute  Resources: 13 unchanged
+terraform bootstrap No changes. Your infrastructure matches the configuration.
+terraform network   No changes. Your infrastructure matches the configuration.
+terraform data      No changes. Your infrastructure matches the configuration.
+data stack state: pulumi:pulumi:Stackx1
+rds: available True db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M 2026-12-03T15:38:00.268000+00:00
+secret: db-connection-5b0962e 2026-12-03T15:33:51.816000+00:00 1 (versions)
