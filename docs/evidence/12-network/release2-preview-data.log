@@ -1,0 +1,9 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod]
+    < pulumi:pulumi:StackReference: (discard)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::data::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+Resources:
+    7 unchanged

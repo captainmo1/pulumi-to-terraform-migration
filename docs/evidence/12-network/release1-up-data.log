@@ -1,0 +1,46 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod]
+    < pulumi:pulumi:StackReference: (discard)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::data::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+Resources:
+    7 unchanged
+Updating (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod]
+    < pulumi:pulumi:StackReference: (discard)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::data::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+        --outputs:--
+      - name             : "organization/network/prod"
+      - outputs          : {
+          - availability_zones: [
+          -     [0]: "eu-north-1a"
+          -     [1]: "eu-north-1b"
+            ]
+          - private_subnet_ids: [
+          -     [0]: "subnet-09d05b1559e7c7ef8"
+          -     [1]: "subnet-0de0aeea5d004df6b"
+            ]
+          - public_subnet_ids : [
+          -     [0]: "subnet-0819b0b19eb5400a1"
+          -     [1]: "subnet-09e933e16070d2833"
+            ]
+          - vpc_cidr          : "10.0.0.0/16"
+          - vpc_id            : "vpc-059ec81c1ea352544"
+        }
+      - secretOutputNames: []
+    --outputs:--
+    db_address            : "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com"
+    db_instance_identifier: "dbafe69c3"
+    db_name               : "writecounter"
+    db_port               : 5432
+    db_secret_arn         : "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+    db_security_group_id  : "sg-026a9138e23f35167"
+Resources:
+    7 unchanged
+
+Duration: 10s

@@ -1,0 +1,27 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::network::pulumi:pulumi:Stack::network-prod]
+Resources:
+    22 unchanged
+Updating (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::network::pulumi:pulumi:Stack::network-prod]
+    --outputs:--
+    availability_zones: [
+        [0]: "eu-north-1a"
+        [1]: "eu-north-1b"
+    ]
+    private_subnet_ids: [
+        [0]: "subnet-09d05b1559e7c7ef8"
+        [1]: "subnet-0de0aeea5d004df6b"
+    ]
+    public_subnet_ids : [
+        [0]: "subnet-0819b0b19eb5400a1"
+        [1]: "subnet-09e933e16070d2833"
+    ]
+    vpc_cidr          : "10.0.0.0/16"
+    vpc_id            : "vpc-059ec81c1ea352544"
+Resources:
+    22 unchanged
+
+Duration: 20s

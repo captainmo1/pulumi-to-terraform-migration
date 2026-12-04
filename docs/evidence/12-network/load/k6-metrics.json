@@ -1,0 +1,15 @@
+{
+  "writes_acked": 14388,
+  "writes_failed": 10546,
+  "dropped_iterations": 117,
+  "http_reqs": 34905,
+  "http_req_failed": 0.42289070333763074,
+  "http_req_duration_ms": {
+    "max": 10006.64,
+    "p(90)": 185.4472,
+    "p(95)": 193.49699999999999,
+    "avg": 138.2865450222036,
+    "min": 0,
+    "med": 158.176
+  }
+}

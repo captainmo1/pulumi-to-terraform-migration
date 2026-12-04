@@ -1,0 +1,354 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::network::pulumi:pulumi:Stack::network-prod]
+- aws:ec2/route:Route: (delete[retain])
+    [id=r-rtb-0bb4e2be06fc816a81080289494]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/route:Route::main-private-2]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    destinationCidrBlock: "0.0.0.0/0"
+    natGatewayId        : "nat-05bfa37913f3a3238"
+    region              : "eu-north-1"
+    routeTableId        : "rtb-0bb4e2be06fc816a8"
+- aws:ec2/route:Route: (delete[retain])
+    [id=r-rtb-0816e01c1e8d92be81080289494]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/route:Route::main-private-1]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    destinationCidrBlock: "0.0.0.0/0"
+    natGatewayId        : "nat-05bfa37913f3a3238"
+    region              : "eu-north-1"
+    routeTableId        : "rtb-0816e01c1e8d92be8"
+- aws:ec2/routeTableAssociation:RouteTableAssociation: (delete[retain])
+    [id=rtbassoc-0d516a47800d474e0]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/routeTableAssociation:RouteTableAssociation::main-public-1]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    region      : "eu-north-1"
+    routeTableId: "rtb-07f8c195de1613a6f"
+    subnetId    : "subnet-0819b0b19eb5400a1"
+- aws:ec2/routeTableAssociation:RouteTableAssociation: (delete[retain])
+    [id=rtbassoc-0682146dbab5e34d0]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/routeTableAssociation:RouteTableAssociation::main-private-2]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    region      : "eu-north-1"
+    routeTableId: "rtb-0bb4e2be06fc816a8"
+    subnetId    : "subnet-0de0aeea5d004df6b"
+- aws:ec2/routeTableAssociation:RouteTableAssociation: (delete[retain])
+    [id=rtbassoc-0f72b63c15f8f3bf5]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/routeTableAssociation:RouteTableAssociation::main-public-2]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    region      : "eu-north-1"
+    routeTableId: "rtb-0116bfe5b65b5e06d"
+    subnetId    : "subnet-09e933e16070d2833"
+- aws:ec2/routeTableAssociation:RouteTableAssociation: (delete[retain])
+    [id=rtbassoc-0b31d44fb0aa58315]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/routeTableAssociation:RouteTableAssociation::main-private-1]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    region      : "eu-north-1"
+    routeTableId: "rtb-0816e01c1e8d92be8"
+    subnetId    : "subnet-09d05b1559e7c7ef8"
+- aws:ec2/route:Route: (delete[retain])
+    [id=r-rtb-0116bfe5b65b5e06d1080289494]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/route:Route::main-public-2]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    destinationCidrBlock: "0.0.0.0/0"
+    gatewayId           : "igw-0a6f2345926a019ff"
+    region              : "eu-north-1"
+    routeTableId        : "rtb-0116bfe5b65b5e06d"
+- aws:ec2/route:Route: (delete[retain])
+    [id=r-rtb-07f8c195de1613a6f1080289494]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable$aws:ec2/route:Route::main-public-1]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    destinationCidrBlock: "0.0.0.0/0"
+    gatewayId           : "igw-0a6f2345926a019ff"
+    region              : "eu-north-1"
+    routeTableId        : "rtb-07f8c195de1613a6f"
+- aws:ec2/natGateway:NatGateway: (delete[retain])
+    [id=nat-05bfa37913f3a3238]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/natGateway:NatGateway::main-1]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    allocationId    : "eipalloc-04b8b310938847b98"
+    connectivityType: "public"
+    region          : "eu-north-1"
+    subnetId        : "subnet-0819b0b19eb5400a1"
+    tags            : {
+        Environment: "prod"
+        Name       : "main-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+    }
+    tagsAll         : {
+        Environment: "prod"
+        Name       : "main-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+    }
+- aws:ec2/routeTable:RouteTable: (delete[retain])
+    [id=rtb-0bb4e2be06fc816a8]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable::main-private-2]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    region    : "eu-north-1"
+    tags      : {
+        Environment: "prod"
+        Name       : "main-private-2"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Private"
+    }
+    tagsAll   : {
+        Environment: "prod"
+        Name       : "main-private-2"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Private"
+    }
+    vpcId     : "vpc-059ec81c1ea352544"
+- aws:ec2/routeTable:RouteTable: (delete[retain])
+    [id=rtb-0816e01c1e8d92be8]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable::main-private-1]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    region    : "eu-north-1"
+    tags      : {
+        Environment: "prod"
+        Name       : "main-private-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Private"
+    }
+    tagsAll   : {
+        Environment: "prod"
+        Name       : "main-private-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Private"
+    }
+    vpcId     : "vpc-059ec81c1ea352544"
+- aws:ec2/routeTable:RouteTable: (delete[retain])
+    [id=rtb-0116bfe5b65b5e06d]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable::main-public-2]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    region    : "eu-north-1"
+    tags      : {
+        Environment: "prod"
+        Name       : "main-public-2"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Public"
+    }
+    tagsAll   : {
+        Environment: "prod"
+        Name       : "main-public-2"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Public"
+    }
+    vpcId     : "vpc-059ec81c1ea352544"
+- aws:ec2/eip:Eip: (delete[retain])
+    [id=eipalloc-04b8b310938847b98]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/eip:Eip::main-1]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    region    : "eu-north-1"
+    tags      : {
+        Environment: "prod"
+        Name       : "main-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+    }
+    tagsAll   : {
+        Environment: "prod"
+        Name       : "main-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+    }
+- aws:ec2/routeTable:RouteTable: (delete[retain])
+    [id=rtb-07f8c195de1613a6f]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet$aws:ec2/routeTable:RouteTable::main-public-1]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    region    : "eu-north-1"
+    tags      : {
+        Environment: "prod"
+        Name       : "main-public-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Public"
+    }
+    tagsAll   : {
+        Environment: "prod"
+        Name       : "main-public-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Public"
+    }
+    vpcId     : "vpc-059ec81c1ea352544"
+- aws:ec2/internetGateway:InternetGateway: (delete[retain])
+    [id=igw-0a6f2345926a019ff]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/internetGateway:InternetGateway::main]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    region    : "eu-north-1"
+    tags      : {
+        Environment: "prod"
+        Name       : "main"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+    }
+    tagsAll   : {
+        Environment: "prod"
+        Name       : "main"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+    }
+    vpcId     : "vpc-059ec81c1ea352544"
+- aws:ec2/subnet:Subnet: (delete[retain])
+    [id=subnet-0819b0b19eb5400a1]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet::main-public-1]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    assignIpv6AddressOnCreation: false
+    availabilityZone           : "eu-north-1a"
+    cidrBlock                  : "10.0.0.0/24"
+    mapPublicIpOnLaunch        : true
+    region                     : "eu-north-1"
+    tags                       : {
+        Environment: "prod"
+        Name       : "main-public-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Public"
+    }
+    tagsAll                    : {
+        Environment: "prod"
+        Name       : "main-public-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Public"
+    }
+    vpcId                      : "vpc-059ec81c1ea352544"
+- aws:ec2/subnet:Subnet: (delete[retain])
+    [id=subnet-09e933e16070d2833]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet::main-public-2]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    assignIpv6AddressOnCreation: false
+    availabilityZone           : "eu-north-1b"
+    cidrBlock                  : "10.0.128.0/24"
+    mapPublicIpOnLaunch        : true
+    region                     : "eu-north-1"
+    tags                       : {
+        Environment: "prod"
+        Name       : "main-public-2"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Public"
+    }
+    tagsAll                    : {
+        Environment: "prod"
+        Name       : "main-public-2"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Public"
+    }
+    vpcId                      : "vpc-059ec81c1ea352544"
+- aws:ec2/subnet:Subnet: (delete[retain])
+    [id=subnet-09d05b1559e7c7ef8]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet::main-private-1]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    assignIpv6AddressOnCreation: false
+    availabilityZone           : "eu-north-1a"
+    cidrBlock                  : "10.0.1.0/24"
+    mapPublicIpOnLaunch        : false
+    region                     : "eu-north-1"
+    tags                       : {
+        Environment: "prod"
+        Name       : "main-private-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Private"
+    }
+    tagsAll                    : {
+        Environment: "prod"
+        Name       : "main-private-1"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Private"
+    }
+    vpcId                      : "vpc-059ec81c1ea352544"
+- aws:ec2/subnet:Subnet: (delete[retain])
+    [id=subnet-0de0aeea5d004df6b]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc$aws:ec2/subnet:Subnet::main-private-2]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    assignIpv6AddressOnCreation: false
+    availabilityZone           : "eu-north-1b"
+    cidrBlock                  : "10.0.129.0/24"
+    mapPublicIpOnLaunch        : false
+    region                     : "eu-north-1"
+    tags                       : {
+        Environment: "prod"
+        Name       : "main-private-2"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Private"
+    }
+    tagsAll                    : {
+        Environment: "prod"
+        Name       : "main-private-2"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+        SubnetType : "Private"
+    }
+    vpcId                      : "vpc-059ec81c1ea352544"
+- aws:ec2/vpc:Vpc: (delete[retain])
+    [id=vpc-059ec81c1ea352544]
+    [urn=urn:pulumi:prod::network::awsx:ec2:Vpc$aws:ec2/vpc:Vpc::main]
+    [provider=urn:pulumi:prod::network::pulumi:providers:aws::default_7_53_0::18f2c64d-11af-4c62-85b1-b74874fd8e94]
+    cidrBlock         : "10.0.0.0/16"
+    enableDnsHostnames: true
+    enableDnsSupport  : true
+    region            : "eu-north-1"
+    tags              : {
+        Environment: "prod"
+        Name       : "main"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+    }
+    tagsAll           : {
+        Environment: "prod"
+        Name       : "main"
+        Project    : "write-counter"
+        Repository : "pulumi-to-terraform-migration"
+    }
+    - awsx:ec2:Vpc: (delete)
+        [urn=urn:pulumi:prod::network::awsx:ec2:Vpc::main]
+        availabilityZoneNames: [
+            [0]: "eu-north-1a"
+            [1]: "eu-north-1b"
+        ]
+        cidrBlock            : "10.0.0.0/16"
+        enableDnsHostnames   : true
+        natGateways          : {
+            strategy: "Single"
+        }
+        subnetSpecs          : [
+            [0]: {
+                cidrMask: 24
+                type    : "Public"
+            }
+            [1]: {
+                cidrMask: 24
+                type    : "Private"
+            }
+        ]
+        subnetStrategy       : "Auto"
+    --outputs:--
+  - availability_zones: [
+  -     [0]: "eu-north-1a"
+  -     [1]: "eu-north-1b"
+    ]
+  - private_subnet_ids: [
+  -     [0]: "subnet-09d05b1559e7c7ef8"
+  -     [1]: "subnet-0de0aeea5d004df6b"
+    ]
+  - public_subnet_ids : [
+  -     [0]: "subnet-0819b0b19eb5400a1"
+  -     [1]: "subnet-09e933e16070d2833"
+    ]
+  - vpc_cidr          : "10.0.0.0/16"
+  - vpc_id            : "vpc-059ec81c1ea352544"
+Resources:
+    - 21 to delete
+    1 unchanged
