@@ -19,6 +19,14 @@ RELEASED = {
         "aws:s3/bucketServerSideEncryptionConfiguration:BucketServerSideEncryptionConfiguration",
         "artifacts",
     ),
+    # data wave. The secret version is released but not adopted by Terraform (ADR-0003): it stays in
+    # AWS, unmanaged, until step 16 manages it as a write-only argument.
+    ("aws:ec2/securityGroup:SecurityGroup", "db"),
+    ("aws:rds/subnetGroup:SubnetGroup", "db"),
+    ("aws:rds/parameterGroup:ParameterGroup", "db"),
+    ("aws:rds/instance:Instance", "db"),
+    ("aws:secretsmanager/secret:Secret", "db-connection"),
+    ("aws:secretsmanager/secretVersion:SecretVersion", "db-connection"),
 }
 
 
