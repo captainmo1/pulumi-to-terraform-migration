@@ -1,0 +1,22 @@
+AWS Cost Explorer (get-cost-and-usage), queried 2026-12-04, period 2026-12-02 to 2026-12-04, UnblendedCost USD.
+All days marked Estimated by Cost Explorer.
+
+By day and record type:
+  2026-12-02 {'Credit': -0.0, 'Tax': 0.0, 'Usage': 0.0}
+  2026-12-03 {'Credit': -0.95, 'Usage': 0.95}
+  2026-12-04 {'Credit': -0.43, 'Usage': 0.43}
+
+Usage by service (record type Usage):
+  EC2 - Other                                   0.68
+  Amazon Elastic Load Balancing                 0.26
+  Amazon Relational Database Service            0.24
+  Amazon Virtual Private Cloud                  0.16
+  AWS Key Management Service                    0.03
+  AWS Secrets Manager                           0.01
+  total                                         1.38
+
+EC2 - Other and VPC by usage type:
+  EUN1-NatGateway-Hours                       0.60
+  EUN1-PublicIPv4:InUseAddress                0.16
+  EUN1-NatGateway-Bytes                       0.05
+  EUN1-EBS:VolumeUsage.gp3                    0.02

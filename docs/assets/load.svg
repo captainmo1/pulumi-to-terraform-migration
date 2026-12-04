@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="894" height="710" viewBox="0 0 894 710" role="img" aria-labelledby="title desc">
+<title id='title'>ALB requests per minute during each wave</title>
+<desc id='desc'>Five panels, one per run, sharing one y-scale (0 to 1,200 requests per minute) and one time scale. Load runs at about 910 requests per minute. Dips are the load-testing laptop going offline; from wave 3 on, a second observer kept reaching the ALB at about 73 requests per minute. Every run has zero ELB and target 5xx.</desc>
+<style>
+.surface { fill: #fcfcfb; } .line { stroke: #2a78d6; }
+.t1 { fill: #0b0b0b; } .t2 { fill: #52514e; } .grid { stroke: #e4e3df; } .event { stroke: #8a8984; }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #1a1a19; } .line { stroke: #3987e5; }
+  .t1 { fill: #f0efec; } .t2 { fill: #c3c2b7; }
+  .grid { stroke: #3a3a37; } .event { stroke: #8f8e88; }
+}
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+</style>
+<rect class="surface" width="894" height="710" rx="6"/>
+<text class="t1" x="16.0" y="26.0" font-size="15" font-weight="600">ALB requests per minute during each wave</text>
+<text class="t2" x="16.0" y="44.0" font-size="12">Server side (CloudWatch). Dashed lines: Terraform import applied, Pulumi released. 0 ELB or target 5xx in every run.</text>
+<text class="t2" x="16.0" y="60.0" font-size="12">Dips: the load-testing laptop went offline (asleep in the pilot, its home network later), not the system.</text>
+<text class="t2" x="16.0" y="76.0" font-size="12">From wave 3 a second observer on GitHub's network kept reaching the ALB through them (~73 requests/min).</text>
+<text class="t1" x="16.0" y="132.0" font-size="13" font-weight="600">Wave 1: pilot</text>
+<text class="t2" x="16.0" y="150.0" font-size="12">34,090 requests · 0 5xx</text>
+<text class="t2" x="16.0" y="166.0" font-size="12">artifact bucket, 4 resources</text>
+<line class="grid" x1="230.0" x2="656.7" y1="194.0" y2="194.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="198.0" font-size="10" text-anchor="end">0</text>
+<line class="grid" x1="230.0" x2="656.7" y1="148.0" y2="148.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="152.0" font-size="10" text-anchor="end">600</text>
+<line class="grid" x1="230.0" x2="656.7" y1="102.0" y2="102.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="106.0" font-size="10" text-anchor="end">1200</text>
+<line class="event" x1="309.9" x2="309.9" y1="98.0" y2="194.0" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="t2" x="313.9" y="106.0" font-size="10">import</text>
+<line class="event" x1="554.9" x2="554.9" y1="98.0" y2="194.0" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="t2" x="558.9" y="106.0" font-size="10">release</text>
+<path class="line" d="M233.7,194.0 L241.0,157.8 L248.4,129.6 L255.7,129.6 L263.1,129.6 L270.5,129.6 L277.8,129.6 L285.2,129.6 L292.5,129.6 L299.9,129.5 L307.2,129.6 L314.6,129.6 L322.0,129.6 L329.3,129.6 L336.7,129.6 L344.0,129.6 L351.4,129.6 L358.7,129.6 L366.1,129.5 L373.4,129.6 L380.8,129.6 L388.2,129.6 L395.5,129.6 L402.9,129.6 L410.2,129.6 L417.6,129.6 L424.9,129.6 L432.3,129.6 L439.7,130.1 L447.0,161.2 L454.4,194.0 L461.7,194.0 L469.1,194.0 L476.4,194.0 L483.8,194.0 L491.1,194.0 L498.5,194.0 L505.9,194.0 L513.2,194.0 L520.6,194.0 L527.9,135.4 L535.3,129.5 L542.6,129.6 L550.0,129.7 L557.4,129.6 L564.7,129.6 L572.1,129.6 L579.4,129.6 L586.8,129.6 L594.1,157.7 L601.5,128.1 L608.9,169.9 L616.2,191.5 L623.6,176.5 L630.9,191.2 L638.3,129.3 L645.6,175.2 L653.0,194.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="t1" x="16.0" y="250.0" font-size="13" font-weight="600">Wave 2: network</text>
+<text class="t2" x="16.0" y="268.0" font-size="12">20,169 requests · 0 5xx</text>
+<text class="t2" x="16.0" y="284.0" font-size="12">awsx VPC, 20 resources</text>
+<line class="grid" x1="230.0" x2="561.0" y1="312.0" y2="312.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="316.0" font-size="10" text-anchor="end">0</text>
+<line class="grid" x1="230.0" x2="561.0" y1="266.0" y2="266.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="270.0" font-size="10" text-anchor="end">600</text>
+<line class="grid" x1="230.0" x2="561.0" y1="220.0" y2="220.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="224.0" font-size="10" text-anchor="end">1200</text>
+<line class="event" x1="284.1" x2="284.1" y1="216.0" y2="312.0" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="t2" x="288.1" y="224.0" font-size="10">import</text>
+<line class="event" x1="424.1" x2="424.1" y1="216.0" y2="312.0" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="t2" x="428.1" y="224.0" font-size="10">release PR</text>
+<path class="line" d="M233.7,312.0 L241.0,296.7 L248.4,247.6 L255.7,302.5 L263.1,312.0 L270.5,274.0 L277.8,247.5 L285.2,247.7 L292.5,247.4 L299.9,247.7 L307.2,247.6 L314.6,247.6 L322.0,247.6 L329.3,247.5 L336.7,247.6 L344.0,247.6 L351.4,247.6 L358.7,247.6 L366.1,247.6 L373.4,247.5 L380.8,247.7 L388.2,247.6 L395.5,247.6 L402.9,247.6 L410.2,247.6 L417.6,247.6 L424.9,266.5 L432.3,312.0 L439.7,312.0 L447.0,312.0 L454.4,312.0 L461.7,312.0 L469.1,312.0 L476.4,312.0 L483.8,312.0 L491.1,312.0 L498.5,312.0 L505.9,312.0 L513.2,312.0 L520.6,312.0 L527.9,312.0 L535.3,312.0 L542.6,256.4 L550.0,282.3 L557.4,312.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="t1" x="16.0" y="368.0" font-size="13" font-weight="600">Wave 3: data</text>
+<text class="t2" x="16.0" y="386.0" font-size="12">31,041 requests · 0 5xx</text>
+<text class="t2" x="16.0" y="402.0" font-size="12">RDS + 4 resources</text>
+<line class="grid" x1="230.0" x2="502.2" y1="430.0" y2="430.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="434.0" font-size="10" text-anchor="end">0</text>
+<line class="grid" x1="230.0" x2="502.2" y1="384.0" y2="384.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="388.0" font-size="10" text-anchor="end">600</text>
+<line class="grid" x1="230.0" x2="502.2" y1="338.0" y2="338.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="342.0" font-size="10" text-anchor="end">1200</text>
+<line class="event" x1="264.1" x2="264.1" y1="334.0" y2="430.0" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="t2" x="268.1" y="342.0" font-size="10">import</text>
+<line class="event" x1="423.2" x2="423.2" y1="334.0" y2="430.0" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="t2" x="427.2" y="342.0" font-size="10">release</text>
+<path class="line" d="M233.7,430.0 L241.0,385.4 L248.4,359.8 L255.7,359.8 L263.1,359.8 L270.5,359.8 L277.8,359.9 L285.2,359.8 L292.5,359.8 L299.9,359.8 L307.2,359.8 L314.6,359.8 L322.0,359.8 L329.3,359.8 L336.7,359.8 L344.0,359.8 L351.4,359.8 L358.7,359.8 L366.1,359.8 L373.4,359.8 L380.8,359.8 L388.2,359.9 L395.5,359.7 L402.9,359.8 L410.2,360.0 L417.6,359.6 L424.9,359.9 L432.3,359.6 L439.7,359.8 L447.0,359.8 L454.4,359.8 L461.7,359.8 L469.1,359.8 L476.4,359.8 L483.8,359.8 L491.1,412.1 L498.5,430.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="t1" x="16.0" y="486.0" font-size="13" font-weight="600">Wave 4: compute</text>
+<text class="t2" x="16.0" y="504.0" font-size="12">49,515 requests · 0 5xx</text>
+<text class="t2" x="16.0" y="520.0" font-size="12">ALB, ASG, IAM, 12 resources</text>
+<line class="grid" x1="230.0" x2="870.0" y1="548.0" y2="548.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="552.0" font-size="10" text-anchor="end">0</text>
+<line class="grid" x1="230.0" x2="870.0" y1="502.0" y2="502.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="506.0" font-size="10" text-anchor="end">600</text>
+<line class="grid" x1="230.0" x2="870.0" y1="456.0" y2="456.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="460.0" font-size="10" text-anchor="end">1200</text>
+<line class="event" x1="310.7" x2="310.7" y1="452.0" y2="548.0" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="t2" x="314.7" y="460.0" font-size="10">import</text>
+<line class="event" x1="803.8" x2="803.8" y1="452.0" y2="548.0" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="t2" x="807.8" y="460.0" font-size="10">release</text>
+<path class="line" d="M233.7,548.0 L241.0,526.2 L248.4,478.0 L255.7,478.0 L263.1,477.9 L270.5,478.1 L277.8,478.0 L285.2,478.0 L292.5,478.0 L299.9,477.9 L307.2,478.2 L314.6,477.9 L322.0,507.1 L329.3,542.3 L336.7,519.4 L344.0,478.5 L351.4,478.2 L358.7,531.7 L366.1,464.5 L373.4,491.2 L380.8,476.1 L388.2,478.0 L395.5,478.5 L402.9,508.7 L410.2,536.7 L417.6,512.9 L424.9,505.1 L432.3,542.1 L439.7,530.7 L447.0,542.2 L454.4,542.5 L461.7,542.3 L469.1,542.4 L476.4,542.5 L483.8,542.4 L491.1,542.3 L498.5,542.5 L505.9,542.3 L513.2,542.4 L520.6,542.3 L527.9,542.2 L535.3,542.5 L542.6,542.3 L550.0,542.5 L557.4,542.3 L564.7,542.4 L572.1,542.4 L579.4,540.0 L586.8,484.9 L594.1,541.3 L601.5,493.6 L608.9,477.9 L616.2,477.9 L623.6,478.7 L630.9,478.2 L638.3,477.5 L645.6,477.6 L653.0,478.1 L660.3,478.8 L667.7,478.1 L675.1,477.2 L682.4,478.5 L689.8,477.4 L697.1,478.0 L704.5,506.1 L711.8,542.4 L719.2,542.3 L726.6,542.5 L733.9,538.1 L741.3,477.9 L748.6,477.9 L756.0,478.0 L763.3,477.9 L770.7,478.0 L778.0,478.1 L785.4,478.0 L792.8,477.9 L800.1,478.1 L807.5,477.9 L814.8,477.9 L822.2,478.0 L829.5,478.0 L836.9,477.9 L844.3,477.9 L851.6,478.0 L859.0,540.7 L866.3,548.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="t1" x="16.0" y="604.0" font-size="13" font-weight="600">Hardening</text>
+<text class="t2" x="16.0" y="622.0" font-size="12">12,177 requests · 0 5xx</text>
+<text class="t2" x="16.0" y="638.0" font-size="12">write-only DB password</text>
+<line class="grid" x1="230.0" x2="355.1" y1="666.0" y2="666.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="670.0" font-size="10" text-anchor="end">0</text>
+<line class="grid" x1="230.0" x2="355.1" y1="620.0" y2="620.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="624.0" font-size="10" text-anchor="end">600</text>
+<line class="grid" x1="230.0" x2="355.1" y1="574.0" y2="574.0" stroke-width="1"/>
+<text class="t2" x="224.0" y="578.0" font-size="10" text-anchor="end">1200</text>
+<line class="event" x1="248.5" x2="248.5" y1="570.0" y2="666.0" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="t2" x="252.5" y="578.0" font-size="10">apply</text>
+<path class="line" d="M233.7,666.0 L241.0,652.1 L248.4,596.0 L255.7,596.0 L263.1,596.1 L270.5,596.1 L277.8,595.9 L285.2,596.0 L292.5,596.0 L299.9,596.0 L307.2,596.0 L314.6,596.0 L322.0,596.0 L329.3,596.0 L336.7,596.1 L344.0,656.1 L351.4,666.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="t2" x="230.0" y="698.0" font-size="11">Minutes from the start of each run (same scale in every panel)</text>
+</svg>
