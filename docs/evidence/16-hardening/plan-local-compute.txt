@@ -1,0 +1,31 @@
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+Terraform will perform the following actions:
+  # aws_autoscaling_group.web will be updated in-place
+  ~ resource "aws_autoscaling_group" "web" {
+      + force_delete                     = false
+      + force_delete_warm_pool           = false
+        id                               = "web-4771def"
+      + ignore_failed_scaling_activities = false
+        name                             = "web-4771def"
+      + wait_for_capacity_timeout        = "10m"
+        # (28 unchanged attributes hidden)
+        # (8 unchanged blocks hidden)
+    }
+  # aws_launch_template.app will be updated in-place
+  ~ resource "aws_launch_template" "app" {
+      ~ default_version                      = 1 -> (known after apply)
+        id                                   = "lt-0b6d74502060a5a29"
+        name                                 = "app-00c271a"
+        tags                                 = {}
+      + update_default_version               = true
+        # (18 unchanged attributes hidden)
+        # (4 unchanged blocks hidden)
+    }
+Plan: 0 to add, 2 to change, 0 to destroy.
+─────────────────────────────────────────────────────────────────────────────
+Saved the plan to:
+/private/tmp/claude-501/-Users-mohammedfuta-Desktop-pulumi-to-terraform-migration/6f647565-55b1-4aa8-a362-d4cd991076ba/scratchpad/compute.tfplan
+To perform exactly these actions, run the following command to apply:
+    terraform apply "/private/tmp/claude-501/-Users-mohammedfuta-Desktop-pulumi-to-terraform-migration/6f647565-55b1-4aa8-a362-d4cd991076ba/scratchpad/compute.tfplan"

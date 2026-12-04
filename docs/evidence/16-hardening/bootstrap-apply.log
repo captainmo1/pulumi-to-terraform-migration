@@ -1,0 +1,12 @@
+aws_iam_role_policy.plan_state: Modifying... [id=github-terraform-plan:terraform-state]
+aws_iam_role_policy.plan_state: Modifications complete after 2s [id=github-terraform-plan:terraform-state]
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+apply_role_arn = "arn:aws:iam::<ACCOUNT_ID>:role/github-terraform-apply"
+plan_role_arn = "arn:aws:iam::<ACCOUNT_ID>:role/github-terraform-plan"
+state_bucket = "p2tf-tfstate-1b265f-eun1"
+state_kms_key_arn = "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:key/2d4c3698-05b0-41a5-81da-f86767e8a7aa"

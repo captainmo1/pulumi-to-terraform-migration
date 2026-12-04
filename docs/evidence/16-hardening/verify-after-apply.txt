@@ -1,0 +1,23 @@
+== terraform bootstrap
+No changes. Your infrastructure matches the configuration.
+== terraform network
+No changes. Your infrastructure matches the configuration.
+== terraform data
+No changes. Your infrastructure matches the configuration.
+== terraform compute
+No changes. Your infrastructure matches the configuration.
+== secret versions (stage, created, version id)
+AWSCURRENT	2026-12-04T15:32:38.394000+00:00	terraform-KiaYaN9WO2ZTV5JsLWf6jpPJa5
+AWSPREVIOUS	2026-12-03T15:43:16.580000+00:00	terraform-0Ch09fzzpGx06whWaq4Y85GcwN
+== rds
+available	db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M	2026-12-03T15:38:00.268000+00:00	0
+== launch template
+1	1
+== targets
+i-0661a347a2cb7c355	healthy
+i-0285b6cff1783e1ec	healthy
+== app
+{"status":"ok","db":"ok","instance_id":"i-0661a347a2cb7c355"}
+== password in state / secret matches
+password in terraform/data state: False
+new version == Pulumi-era version (all keys): True | keys: ['dbname', 'engine', 'host', 'password', 'port', 'username']

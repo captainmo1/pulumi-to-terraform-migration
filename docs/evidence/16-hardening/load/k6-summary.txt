@@ -1,0 +1,40 @@
+
+
+  █ THRESHOLDS
+
+    http_req_failed
+    ✓ 'rate==0' rate=0.00%
+
+    writes_failed
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 11180   13.998039/s
+    checks_succeeded...: 100.00% 11180 out of 11180
+    checks_failed......: 0.00%   0 out of 11180
+
+    ✓ read ok (200)
+    ✓ write acknowledged (201)
+
+    CUSTOM
+    writes_acked...................: 7986   9.998957/s
+    writes_failed..................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=176.76ms min=144.98ms med=172.29ms max=1.89s p(90)=186.92ms p(95)=194.4ms
+      { expected_response:true }...: avg=176.76ms min=144.98ms med=172.29ms max=1.89s p(90)=186.92ms p(95)=194.4ms
+    http_req_failed................: 0.00%  0 out of 11180
+    http_reqs......................: 11180  13.998039/s
+
+    EXECUTION
+    dropped_iterations.............: 1      0.001252/s
+    iteration_duration.............: avg=177.47ms min=145.18ms med=172.67ms max=1.89s p(90)=187.45ms p(95)=195.55ms
+    iterations.....................: 11180  13.998039/s
+    vus............................: 1      min=1          max=11
+    vus_max........................: 26     min=25         max=26
+
+    NETWORK
+    data_received..................: 3.5 MB 4.3 kB/s
+    data_sent......................: 2.1 MB 2.6 kB/s

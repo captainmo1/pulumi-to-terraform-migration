@@ -67,7 +67,7 @@ removed in the release commit.
 ## Phase 4: finish
 - [x] **15. chore: decommission pulumi [live].** Stacks contain only stack + providers → `pulumi stack rm`, remove
       `pulumi/`, document deleting the Pulumi state bucket and KMS key.
-- [ ] **16. refactor(terraform): hardening [live].** Remove temporary `ignore_changes`; RDS password and secret value as
+- [x] **16. refactor(terraform): hardening [live].** Remove temporary `ignore_changes`; RDS password and secret value as
       write-only arguments fed from an ephemeral read (provider upgrade first in its own commit if needed). Plan shows
       only intended in-place updates.
 - [ ] **17. docs: retro + final README.** Headline + results from evidence; `docs/retro.md` (to plan, surprises
