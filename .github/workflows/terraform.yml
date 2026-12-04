@@ -76,8 +76,11 @@ jobs:
       fail-fast: false
       matrix:
         layer: ${{ fromJSON(needs.changes.outputs.layers) }}
+    # A job-level defaults.run replaces the workflow-level one: shell must be repeated here, or
+    # this job runs `bash -e` without pipefail and a failing `terraform plan | tee` passes.
     defaults:
       run:
+        shell: bash
         working-directory: terraform/${{ matrix.layer }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

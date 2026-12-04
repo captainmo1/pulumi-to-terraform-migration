@@ -26,6 +26,12 @@ variable "state_bucket_name" {
   default     = "p2tf-tfstate-1b265f-eun1"
 }
 
+variable "db_secret_name" {
+  description = "The database connection secret the plan role may read (ADR-0006). Secrets Manager appends a random suffix to the ARN."
+  type        = string
+  default     = "db-connection-5b0962e"
+}
+
 variable "layers" {
   description = "One state key per layer: <layer>/terraform.tfstate."
   type        = list(string)

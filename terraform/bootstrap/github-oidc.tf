@@ -9,6 +9,8 @@ locals {
   repo_sub  = var.github_oidc_subject_prefix
 }
 
+data "aws_caller_identity" "current" {}
+
 resource "aws_iam_openid_connect_provider" "github" {
   url            = "https://${local.oidc_host}"
   client_id_list = ["sts.amazonaws.com"]
@@ -96,6 +98,14 @@ data "aws_iam_policy_document" "plan_state" {
     sid       = "StateKey"
     actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
     resources = [aws_kms_key.state.arn]
+  }
+  # terraform/data feeds the database password to write-only arguments from an ephemeral read of
+  # this secret, and Terraform opens ephemeral resources during plan too (ADR-0006). This one
+  # secret only; the value never reaches state, plan files or logs.
+  statement {
+    sid       = "ReadDbConnectionSecret"
+    actions   = ["secretsmanager:GetSecretValue"]
+    resources = ["arn:aws:secretsmanager:${var.region}:${data.aws_caller_identity.current.account_id}:secret:${var.db_secret_name}-*"]
   }
 }
 
