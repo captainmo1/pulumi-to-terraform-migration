@@ -5,6 +5,7 @@ The app artifact bucket used to live here; Terraform owns it since the pilot wav
 
 import pulumi
 import pulumi_aws as aws
+import pulumi_terraform as terraform
 
 import protection
 import release
@@ -15,9 +16,23 @@ protection.register()
 release.register()  # after protection: it overrides protect for released resources
 
 config = pulumi.Config()
-network = pulumi.StackReference(config.require("networkStack"))
-vpc_id = network.require_output("vpc_id")
-private_subnet_ids = network.require_output("private_subnet_ids")
+
+
+def terraform_outputs(layer: str) -> pulumi.Output[dict]:
+    """Outputs of a layer Terraform already owns, read from its state in S3."""
+    state = config.require_object("terraformState")
+    return terraform.state.get_s3_reference_output(
+        bucket=state["bucket"],
+        key=f"{layer}/terraform.tfstate",
+        region=state["region"],
+        profile=state["profile"],
+    ).outputs
+
+
+# Network wave: the network moved to terraform/network (same output names as before).
+network = terraform_outputs("network")
+vpc_id = network["vpc_id"]
+private_subnet_ids = network["private_subnet_ids"]
 
 DB_NAME = "writecounter"
 DB_USER = "writecounter"

@@ -16,12 +16,8 @@ import tagging
 tagging.register()
 
 config = pulumi.Config()
-network = pulumi.StackReference(config.require("networkStack"))
 data = pulumi.StackReference(config.require("dataStack"))
 
-vpc_id = network.require_output("vpc_id")
-public_subnet_ids = network.require_output("public_subnet_ids")
-private_subnet_ids = network.require_output("private_subnet_ids")
 db_sg_id = data.require_output("db_security_group_id")
 db_secret_arn = data.require_output("db_secret_arn")
 
@@ -36,6 +32,12 @@ def terraform_outputs(layer: str) -> pulumi.Output[dict]:
         profile=state["profile"],
     ).outputs
 
+
+# Network wave: the network moved to terraform/network (same output names as before).
+network = terraform_outputs("network")
+vpc_id = network["vpc_id"]
+public_subnet_ids = network["public_subnet_ids"]
+private_subnet_ids = network["private_subnet_ids"]
 
 # Pilot wave: the artifact bucket moved to terraform/data (same output names as before).
 tf_data = terraform_outputs("data")

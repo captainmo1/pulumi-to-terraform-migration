@@ -1,6 +1,12 @@
 config:
   aws:region: eu-north-1
-  data:networkStack: organization/network/prod
+  # Layers already migrated are read from Terraform state (ADR-0003 coexistence, ADR-0005).
+  data:terraformState:
+    bucket: p2tf-tfstate-1b265f-eun1
+    region: eu-north-1
+    # pulumi-terraform reads S3 with an older AWS SDK that doesn't understand `aws login`
+    # sessions; this local profile wraps them with credential_process (ADR-0002, ADR-0005).
+    profile: p2tf-tools
   data:engineVersion: "17.12"
   data:instanceClass: db.t4g.micro
   data:dbPassword:
