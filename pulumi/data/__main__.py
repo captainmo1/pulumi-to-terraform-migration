@@ -1,14 +1,18 @@
-"""Legacy data layer: RDS PostgreSQL, a Secrets Manager secret with its connection details, and the
-S3 bucket the app tarball is published to."""
+"""Legacy data layer: RDS PostgreSQL and a Secrets Manager secret with its connection details.
+
+The app artifact bucket used to live here; Terraform owns it since the pilot wave (terraform/data).
+"""
 
 import pulumi
 import pulumi_aws as aws
 
 import protection
+import release
 import tagging
 
 tagging.register()
 protection.register()
+release.register()  # after protection: it overrides protect for released resources
 
 config = pulumi.Config()
 network = pulumi.StackReference(config.require("networkStack"))
@@ -92,34 +96,7 @@ aws.secretsmanager.SecretVersion(
     ),
 )
 
-# --- App artifact bucket (IaC owns the bucket, never the objects: those are deployments) -------
-
-artifacts = aws.s3.Bucket("artifacts", force_destroy=True)
-
-aws.s3.BucketPublicAccessBlock(
-    "artifacts",
-    bucket=artifacts.id,
-    block_public_acls=True,
-    block_public_policy=True,
-    ignore_public_acls=True,
-    restrict_public_buckets=True,
-)
-aws.s3.BucketVersioning(
-    "artifacts",
-    bucket=artifacts.id,
-    versioning_configuration=aws.s3.BucketVersioningVersioningConfigurationArgs(status="Enabled"),
-)
-aws.s3.BucketServerSideEncryptionConfiguration(
-    "artifacts",
-    bucket=artifacts.id,
-    rules=[
-        aws.s3.BucketServerSideEncryptionConfigurationRuleArgs(
-            apply_server_side_encryption_by_default=aws.s3.BucketServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefaultArgs(
-                sse_algorithm="AES256"
-            ),
-        )
-    ],
-)
+# --- App artifact bucket: moved to terraform/data in the pilot wave (ADR-0003). ---------------
 
 pulumi.export("db_instance_identifier", db.identifier)
 pulumi.export("db_address", db.address)
@@ -127,5 +104,3 @@ pulumi.export("db_port", db.port)
 pulumi.export("db_name", DB_NAME)
 pulumi.export("db_security_group_id", db_sg.id)
 pulumi.export("db_secret_arn", secret.arn)
-pulumi.export("artifact_bucket", artifacts.bucket)
-pulumi.export("artifact_bucket_arn", artifacts.arn)
