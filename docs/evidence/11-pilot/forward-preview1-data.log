@@ -1,0 +1,13 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod]
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::data::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+      aws:s3/bucket:Bucket: (same) 🔓
+        [id=artifacts-c44cadd]
+        [urn=urn:pulumi:prod::data::aws:s3/bucket:Bucket::artifacts]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+Resources:
+    11 unchanged

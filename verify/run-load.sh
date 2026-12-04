@@ -29,8 +29,13 @@ if [[ "${METRICS:-0}" == 1 ]]; then
   export K6_PROMETHEUS_RW_PUSH_INTERVAL=5s
 fi
 
+# macOS: keep the laptop awake while k6 runs. An idle sleep in the pilot froze k6 for 11 minutes
+# and reset its connections on wake (20 "failed" writes that never reached AWS).
+keep_awake=()
+if command -v caffeinate >/dev/null 2>&1; then keep_awake=(caffeinate -i); fi
+
 set +e
-k6 run --no-usage-report --quiet \
+${keep_awake[@]+"${keep_awake[@]}"} k6 run --no-usage-report --quiet \
   --log-output="file=$out/k6.log" --log-format=json \
   --summary-export="$out/summary.json" \
   ${outputs[@]+"${outputs[@]}"} \

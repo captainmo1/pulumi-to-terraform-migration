@@ -1,0 +1,10 @@
+aws_s3_bucket.artifacts: Refreshing state... [id=artifacts-c44cadd]
+aws_s3_bucket_versioning.artifacts: Refreshing state... [id=artifacts-c44cadd]
+aws_s3_bucket_public_access_block.artifacts: Refreshing state... [id=artifacts-c44cadd]
+aws_s3_bucket_server_side_encryption_configuration.artifacts: Refreshing state... [id=artifacts-c44cadd]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Releasing state lock. This may take a few moments...
