@@ -1,6 +1,5 @@
 config:
   aws:region: eu-north-1
-  compute:networkStack: organization/network/prod
   compute:dataStack: organization/data/prod
   # Layers already migrated are read from Terraform state (ADR-0003 coexistence, ADR-0005).
   compute:terraformState:

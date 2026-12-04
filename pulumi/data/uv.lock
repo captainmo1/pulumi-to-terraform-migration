@@ -64,12 +64,14 @@ source = { virtual = "." }
 dependencies = [
     { name = "pulumi" },
     { name = "pulumi-aws" },
+    { name = "pulumi-terraform" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "pulumi", specifier = "==3.279.0" },
     { name = "pulumi-aws", specifier = "==7.53.0" },
+    { name = "pulumi-terraform", specifier = "==6.2.0" },
 ]
 
 [[package]]
@@ -206,6 +208,15 @@ wheels = [
 ]
 
 [[package]]
+name = "parver"
+version = "1.0.1.post0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9a/63/fe1b2d9f19ce47e4a0da6d33ea19a20d7bd1632da432d8e32b20724c741a/parver-1.0.1.post0.tar.gz", hash = "sha256:1bfb9c3f13d5daccaa10eb605679b5dbd4bf2e15b4f5fa1bdf178c5c3f065a2c", size = 105980, upload-time = "2026-07-30T12:32:19.754Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8b/ad/92776e7199caee67944945fb2c3988443060d318782d8c25d9bb9f8d235d/parver-1.0.1.post0-py3-none-any.whl", hash = "sha256:81f5cbe349da9939749ece40b70ef97b94a346f750750ed49f3ebbf1a40f1195", size = 20853, upload-time = "2026-07-30T12:32:18.289Z" },
+]
+
+[[package]]
 name = "protobuf"
 version = "6.33.6"
 source = { registry = "https://pypi.org/simple" }
@@ -254,6 +265,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/58/d5/da86b2e94f3164e408b2887fcd3e5e1698c35378528889bee34facfdc5fc/pulumi_aws-7.53.0.tar.gz", hash = "sha256:95cf815dda03010b496b4add8f6a68a6dfc322efea5230f0e933702eae1b2c75", size = 9866892, upload-time = "2026-11-02T18:35:28.417Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/16/00/2e65969ee7259aa8b4299c2879b82847bd294e3d98253e2a4b54abc119c9/pulumi_aws-7.53.0-py3-none-any.whl", hash = "sha256:32e38df1af302249e9cac940857bfe8aba2bdda6befca4381f1626a5b0c2c29b", size = 13114473, upload-time = "2026-11-02T18:35:25.636Z" },
+]
+
+[[package]]
+name = "pulumi-terraform"
+version = "6.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "parver" },
+    { name = "pulumi" },
+    { name = "semver" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c8/12/7c878e7170736ab517e2b85616182265ac4f4998a5b46856e9821fef058a/pulumi_terraform-6.2.0.tar.gz", hash = "sha256:756360050403283ad1bcbb864ac7c5414d44d0cef6eb4a99d0bf7a72fb2058c1", size = 11344, upload-time = "2026-10-28T19:09:18.161Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9f/c3/ef8f84a986331b219443ba766a603b67eefb9650434212f30bd0986a1b33/pulumi_terraform-6.2.0-py3-none-any.whl", hash = "sha256:a57456f237d0a21c2bae695b5050de35e25f3fa5568401ef0a51a5a992e5c418", size = 16671, upload-time = "2026-10-28T19:09:16.981Z" },
 ]
 
 [[package]]
