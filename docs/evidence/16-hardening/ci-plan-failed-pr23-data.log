@@ -1,0 +1,29 @@
+Terraform planned the following actions, but then encountered a problem:
+
+  # aws_secretsmanager_secret.db_connection will be updated in-place
+  ~ resource "aws_secretsmanager_secret" "db_connection" {
+      + force_overwrite_replica_secret = false
+        id                             = "arn:aws:secretsmanager:eu-north-1:***:secret:db-connection-5b0962e-VVw6HP"
+        name                           = "db-connection-5b0962e"
+      + recovery_window_in_days        = 7
+        tags                           = {}
+        # (8 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+Error: reading AWS Secrets Manager Secret Versions Data Source (<null>): operation error Secrets Manager: GetSecretValue, https response error StatusCode: 400, RequestID: 9156e94b-b9fc-439d-969e-dfb3801dc0bd, api error AccessDeniedException: User: *** is not authorized to perform: secretsmanager:GetSecretValue on resource: arn:aws:secretsmanager:eu-north-1:***:secret:db-connection-5b0962e-VVw6HP because no identity-based policy allows the secretsmanager:GetSecretValue action
+
+  with ephemeral.aws_secretsmanager_secret_version.db_connection,
+  on database.tf line 90, in ephemeral "aws_secretsmanager_secret_version" "db_connection":
+  90: ephemeral "aws_secretsmanager_secret_version" "db_connection" {
+
+operation error Secrets Manager: GetSecretValue, https response error
+StatusCode: 400, RequestID: 9156e94b-b9fc-439d-969e-dfb3801dc0bd, api error
+AccessDeniedException: User:
+***
+is not authorized to perform: secretsmanager:GetSecretValue on resource:
+arn:aws:secretsmanager:eu-north-1:***:secret:db-connection-5b0962e-VVw6HP
+because no identity-based policy allows the secretsmanager:GetSecretValue
+action
+Releasing state lock. This may take a few moments...

@@ -137,3 +137,8 @@ See "Known traps" in [ADR-0003](adr/0003-migration-plan.md). Each wave adds what
   shorthand alone plans a real `ModifyListener`.
 - When the laptop drops out, the probe is the tie-breaker: an ALB request rate that equals the probe's rate, all 200,
   means AWS was up.
+
+**Hardening:**
+- Ephemeral resources are opened during plan too: the plan role needs read access to whatever they read (ADR-0006).
+- A job-level `defaults.run` replaces the workflow-level one: repeat `shell: bash` there, or the job loses pipefail.
+- Don't merge a PR whose CI plan differs from the local plan, even when the check is green.

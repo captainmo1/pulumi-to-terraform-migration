@@ -1,0 +1,45 @@
+ephemeral.aws_secretsmanager_secret_version.db_connection: Opening...
+ephemeral.aws_secretsmanager_secret_version.db_connection: Opening complete after 0s
+ephemeral.aws_secretsmanager_secret_version.db_connection: Closing...
+ephemeral.aws_secretsmanager_secret_version.db_connection: Closing complete after 0s
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+Terraform will perform the following actions:
+  # aws_db_instance.main will be updated in-place
+  ~ resource "aws_db_instance" "main" {
+      + apply_immediately                     = false
+        id                                    = "db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M"
+      + password_wo_version                   = 1
+        tags                                  = {}
+        # (73 unchanged attributes hidden)
+    }
+  # aws_secretsmanager_secret.db_connection will be updated in-place
+  ~ resource "aws_secretsmanager_secret" "db_connection" {
+      + force_overwrite_replica_secret = false
+        id                             = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+        name                           = "db-connection-5b0962e"
+      + recovery_window_in_days        = 7
+        tags                           = {}
+        # (8 unchanged attributes hidden)
+    }
+  # aws_secretsmanager_secret_version.db_connection will be created
+  + resource "aws_secretsmanager_secret_version" "db_connection" {
+      + arn                      = (known after apply)
+      + has_secret_string_wo     = (known after apply)
+      + id                       = (known after apply)
+      + region                   = "eu-north-1"
+      + secret_arn               = (known after apply)
+      + secret_id                = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP"
+      + secret_string_wo         = (write-only attribute)
+      + secret_string_wo_version = 1
+      + version_id               = (known after apply)
+      + version_stages           = (known after apply)
+    }
+Plan: 1 to add, 2 to change, 0 to destroy.
+─────────────────────────────────────────────────────────────────────────────
+Saved the plan to:
+/private/tmp/claude-501/-Users-mohammedfuta-Desktop-pulumi-to-terraform-migration/6f647565-55b1-4aa8-a362-d4cd991076ba/scratchpad/data.tfplan
+To perform exactly these actions, run the following command to apply:
+    terraform apply "/private/tmp/claude-501/-Users-mohammedfuta-Desktop-pulumi-to-terraform-migration/6f647565-55b1-4aa8-a362-d4cd991076ba/scratchpad/data.tfplan"
