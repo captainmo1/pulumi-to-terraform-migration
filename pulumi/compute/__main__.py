@@ -9,6 +9,7 @@ import json
 
 import pulumi
 import pulumi_aws as aws
+import pulumi_terraform as terraform
 
 import tagging
 
@@ -23,8 +24,23 @@ public_subnet_ids = network.require_output("public_subnet_ids")
 private_subnet_ids = network.require_output("private_subnet_ids")
 db_sg_id = data.require_output("db_security_group_id")
 db_secret_arn = data.require_output("db_secret_arn")
-artifact_bucket = data.require_output("artifact_bucket")
-artifact_bucket_arn = data.require_output("artifact_bucket_arn")
+
+
+def terraform_outputs(layer: str) -> pulumi.Output[dict]:
+    """Outputs of a layer Terraform already owns, read from its state in S3."""
+    state = config.require_object("terraformState")
+    return terraform.state.get_s3_reference_output(
+        bucket=state["bucket"],
+        key=f"{layer}/terraform.tfstate",
+        region=state["region"],
+        profile=state["profile"],
+    ).outputs
+
+
+# Pilot wave: the artifact bucket moved to terraform/data (same output names as before).
+tf_data = terraform_outputs("data")
+artifact_bucket = tf_data["artifact_bucket"]
+artifact_bucket_arn = tf_data["artifact_bucket_arn"]
 region = aws.config.region
 
 ALL_TRAFFIC_OUT = aws.ec2.SecurityGroupEgressArgs(

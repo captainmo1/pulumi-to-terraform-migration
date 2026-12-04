@@ -6,7 +6,7 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
 
 [lint.isort]
 # Pulumi projects import their local tagging.py as a top-level module.
-known-first-party = ["protection", "tagging"]
+known-first-party = ["protection", "release", "tagging"]
 # The repo has a pulumi/ folder, which ruff would otherwise mistake for the pulumi package.
 known-third-party = ["pulumi"]
 
