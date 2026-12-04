@@ -1,0 +1,23 @@
+Previewing update (prod):
+
+@ previewing update........
+    pulumi:pulumi:Stack compute-prod
+Resources:
+    13 unchanged
+
+Updating (prod):
+
+@ updating...................
+    pulumi:pulumi:Stack compute-prod
+Outputs:
+    alb_arn              : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6"
+    alb_dns_name         : "web-f74b0f6-2098511654.eu-north-1.elb.amazonaws.com"
+    app_security_group_id: "sg-0bfca8c54c1f72209"
+    asg_name             : "web-4771def"
+    launch_template_id   : "lt-0b6d74502060a5a29"
+    target_group_arn     : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:targetgroup/web-b78a423/49c51b168f85d698"
+
+Resources:
+    13 unchanged
+
+Duration: 17s

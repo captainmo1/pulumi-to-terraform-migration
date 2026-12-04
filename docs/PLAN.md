@@ -60,7 +60,7 @@ removed in the release commit.
 - [x] **13. migrate(data) [live].** RDS instance, subnet group, parameter group, DB SG, secret. Temporary
       `ignore_changes = [password]`; secret value kept out of state (documented). On release, compute switches to
       RemoteStateReference for data outputs.
-- [ ] **14. migrate(compute) [live].** ALB, TG, listener, SGs + cross-stack rule, IAM role/policies/instance profile,
+- [x] **14. migrate(compute) [live].** ALB, TG, listener, SGs + cross-stack rule, IAM role/policies/instance profile,
       launch template (user data byte-identical), ASG (`ignore_changes` on desired_capacity if needed). Instance IDs
       unchanged.
 

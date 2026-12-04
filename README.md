@@ -61,10 +61,9 @@ flowchart LR
 | **Wave 1: pilot** (artifact bucket, 4 resources) | 55 min | 24,168 | 0 | 34,090 | 0 / 0 | 27/27 identical, data unchanged | [11-pilot](docs/evidence/11-pilot/README.md) |
 | **Wave 2: network** (awsx VPC, 20 resources) | 42 min | 14,388 | 0 | 20,169 | 0 / 0 | 27/27 identical, data unchanged | [12-network](docs/evidence/12-network/README.md) |
 | **Wave 3: data** (RDS + 4, password never in Terraform) | 34 min | 20,300 | 0 | 31,041 | 0 / 0 | 27/27 identical, data unchanged | [13-data](docs/evidence/13-data/README.md) |
+| **Wave 4: compute** (ALB, ASG, IAM, 12 resources; instance IDs unchanged) | 83 min | 30,467 | 0 | 49,515 | 0 / 0 | 27/27 identical, data unchanged | [14-compute](docs/evidence/14-compute/README.md) |
 
 Rollback rehearsed in the pilot: Terraform → Pulumi and back, about 2 and 3.5 min of tool time ([details](docs/evidence/11-pilot/README.md#rollback-rehearsal-not-under-load)).
-
-<!-- TODO(evidence): row for the compute wave. -->
 
 ## How to reproduce
 
