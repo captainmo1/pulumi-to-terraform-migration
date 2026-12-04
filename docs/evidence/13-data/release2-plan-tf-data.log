@@ -1,0 +1,17 @@
+data.terraform_remote_state.network: Reading...
+aws_secretsmanager_secret.db_connection: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP]
+aws_db_parameter_group.main: Refreshing state... [id=db-173e4b7]
+aws_s3_bucket.artifacts: Refreshing state... [id=artifacts-c44cadd]
+data.terraform_remote_state.network: Read complete after 4s
+aws_db_subnet_group.main: Refreshing state... [id=db-e0efc32]
+aws_security_group.db: Refreshing state... [id=sg-026a9138e23f35167]
+aws_db_instance.main: Refreshing state... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M]
+aws_s3_bucket_public_access_block.artifacts: Refreshing state... [id=artifacts-c44cadd]
+aws_s3_bucket_versioning.artifacts: Refreshing state... [id=artifacts-c44cadd]
+aws_s3_bucket_server_side_encryption_configuration.artifacts: Refreshing state... [id=artifacts-c44cadd]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Releasing state lock. This may take a few moments...

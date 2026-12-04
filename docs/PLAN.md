@@ -57,7 +57,7 @@ removed in the release commit.
 - [x] **12. migrate(network) [live].** awsx VPC broken into VPC, subnets, route tables, routes, associations, IGW, NAT,
       EIP; non-obvious import IDs in the mapping. On release, data and compute switch to RemoteStateReference; their
       previews show no changes.
-- [ ] **13. migrate(data) [live].** RDS instance, subnet group, parameter group, DB SG, secret. Temporary
+- [x] **13. migrate(data) [live].** RDS instance, subnet group, parameter group, DB SG, secret. Temporary
       `ignore_changes = [password]`; secret value kept out of state (documented). On release, compute switches to
       RemoteStateReference for data outputs.
 - [ ] **14. migrate(compute) [live].** ALB, TG, listener, SGs + cross-stack rule, IAM role/policies/instance profile,
