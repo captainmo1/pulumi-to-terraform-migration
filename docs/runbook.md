@@ -27,7 +27,7 @@ Branch `migrate/<wave>`, one PR, two commits (adopt, release).
 | # | Step | Command | Pass criteria |
 |---|---|---|---|
 | 1 | Snapshot before | `verify/snapshot.py take verify/out/<wave>-before.json --base-url "$BASE_URL"` | 27 resources recorded; no k6 running |
-| 2 | Start load | `METRICS=1 verify/run-load.sh <wave> 60m` (separate terminal; longer than the wave) | k6 running, 0 failed writes |
+| 2 | Start load + second observer | `METRICS=1 verify/run-load.sh <wave> 60m` (separate terminal; longer than the wave) and `gh workflow run probe.yml -f url="$BASE_URL" -f minutes=<n>` | k6 running, 0 failed writes; probe run in progress |
 | 3 | Generate imports | `make gen-imports STACK=<project> WAVE=<wave> OUT=terraform/<layer>` (read-only export; the raw export stays in gitignored `build/`) | exit 0: no unmapped resources, no errors; HCL uses the physical names from `build/imports/*-report.md` |
 | 4 | Adopt PR | commit 1: HCL + import blocks; branch `migrate/<wave>` | CI plan comment: imports + no-ops only; the `migration gate` step (`scripts/check_migration_plan.py`) passes |
 | 5 | Apply | merge → review the main-branch plan in the run summary → approve the `prod` environment | apply log: N imported, 0 added/changed/destroyed |
