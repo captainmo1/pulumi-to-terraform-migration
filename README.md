@@ -43,7 +43,7 @@ flowchart LR
 ## Start here
 
 - [ADR-0003: migration plan and safety rails](docs/adr/0003-migration-plan.md)
-- [Runbook](docs/runbook.md)
+- [Runbook](docs/runbook.md) and the [measurement harness](verify/README.md)
 - Best wave PR <!-- TODO: link (steps 11–14) -->
 - [`scripts/gen_imports.py`](scripts/gen_imports.py): Pulumi stack export → Terraform import blocks + report ([mapping](scripts/import-mapping.yaml))
 - Retro <!-- TODO: link (step 17) -->
@@ -54,7 +54,12 @@ flowchart LR
 
 ## Results per wave
 
-<!-- TODO(evidence): one row per wave: plan summary, k6 requests, ALB 5xx, lost writes, snapshot diff. -->
+| Run | Duration | Writes acknowledged | Lost writes | ALB requests | ELB / target 5xx | Snapshot diff | Evidence |
+|---|---|---|---|---|---|---|---|
+| Baseline (no change) | 10 min | 6,001 | 0 | 8,770 | 0 / 0 | 27/27 identical, data unchanged | [10-verify](docs/evidence/10-verify/README.md) |
+| Rolling app deploy (instance refresh) | 15 min | 8,998 | 0 | 12,604 | 0 / 0 | n/a (instances replaced on purpose) | [10-verify](docs/evidence/10-verify/README.md) |
+
+<!-- TODO(evidence): one row per wave (pilot, network, data, compute) as they run. -->
 
 ## How to reproduce
 

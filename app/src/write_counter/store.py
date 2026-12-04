@@ -19,7 +19,7 @@ class Store(Protocol):
     def insert(self, run_id: str, seq: int, instance_id: str) -> bool: ...
     def count(self, run_id: str) -> int: ...
     def missing(self, run_id: str, seqs: list[int]) -> list[int]: ...
-    def checksum(self) -> tuple[int, str]: ...
+    def checksum(self, exclude_run: str | None = None) -> tuple[int, str]: ...
     def ping(self) -> None: ...
 
 
@@ -69,14 +69,16 @@ class PostgresStore:
             ).fetchall()
             return [r[0] for r in rows]
 
-    def checksum(self) -> tuple[int, str]:
+    def checksum(self, exclude_run: str | None = None) -> tuple[int, str]:
         # Only the identity of each row (run_id, seq) is hashed, so the checksum is deterministic
-        # and independent of which instance served the write or when.
+        # and independent of which instance served the write or when. `exclude_run` leaves out the
+        # run being written during a wave, so before/after snapshots of older rows are comparable.
         with self.pool.connection() as conn:
             row = conn.execute(
                 "SELECT count(*),"
                 " md5(coalesce(string_agg(run_id || ':' || seq, ',' ORDER BY run_id, seq), ''))"
-                " FROM writes"
+                " FROM writes WHERE %s::text IS NULL OR run_id <> %s",
+                (exclude_run, exclude_run),
             ).fetchone()
             return row[0], row[1]
 

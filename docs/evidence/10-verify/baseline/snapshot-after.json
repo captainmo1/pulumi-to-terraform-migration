@@ -1,0 +1,148 @@
+{
+  "base_url": "http://web-f74b0f6-2098511654.eu-north-1.elb.amazonaws.com",
+  "data": {
+    "all": {
+      "checksum": "dc1517d8ab6ac3334ef7c3a5c86f103c",
+      "rows": 15010
+    },
+    "excluding_run": {
+      "checksum": "80584ba4840b1f8ef4152768887025c3",
+      "rows": 9009,
+      "run_id": "baseline-20261203T220315Z"
+    }
+  },
+  "resources": {
+    "compute/asg/web-4771def": {
+      "created": "2026-12-03T17:52:07.734000+00:00",
+      "desired": 2,
+      "launch_template": "lt-0b6d74502060a5a29:1"
+    },
+    "compute/iam-role/app-4298d58": {
+      "created": "2026-12-03T17:51:40+00:00",
+      "id": "AROAUD6BAG6QVPUUPTAJD"
+    },
+    "compute/instance-profile/app-d13de98": {
+      "created": "2026-12-03T17:51:44+00:00",
+      "id": "AIPAUD6BAG6Q5SJG6PQI7"
+    },
+    "compute/instance/i-0285b6cff1783e1ec": {
+      "az": "eu-north-1b",
+      "launched": "2026-12-03T21:47:43+00:00"
+    },
+    "compute/instance/i-0661a347a2cb7c355": {
+      "az": "eu-north-1a",
+      "launched": "2026-12-03T21:47:43+00:00"
+    },
+    "compute/launch-template/lt-0b6d74502060a5a29": {
+      "created": "2026-12-03T17:51:57+00:00",
+      "default_version": 1,
+      "latest_version": 1
+    },
+    "compute/listener/80": {
+      "arn": "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:listener/app/web-f74b0f6/51f8559e2fdce3e6/e2b2ec3248ba7fb5"
+    },
+    "compute/load-balancer/web-f74b0f6": {
+      "arn": "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6",
+      "created": "2026-12-03T17:51:51.057000+00:00"
+    },
+    "compute/target-group/web-b78a423": {
+      "arn": "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:targetgroup/web-b78a423/49c51b168f85d698"
+    },
+    "data/bucket/artifacts-c44cadd": {
+      "created": "2026-12-03T15:34:03+00:00"
+    },
+    "data/rds/dbafe69c3": {
+      "created": "2026-12-03T15:38:00.268000+00:00",
+      "engine_version": "17.12",
+      "parameter_groups": [
+        "db-173e4b7"
+      ],
+      "resource_id": "db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M",
+      "subnet_group": "db-e0efc32"
+    },
+    "data/secret/db-connection-5b0962e": {
+      "arn": "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP",
+      "created": "2026-12-03T15:33:51.816000+00:00"
+    },
+    "network/internet-gateway/igw-0a6f2345926a019ff": {},
+    "network/nat-gateway/nat-05bfa37913f3a3238": {
+      "created": "2026-12-03T15:14:34+00:00",
+      "eip": [
+        "eipalloc-04b8b310938847b98"
+      ]
+    },
+    "network/route-table/rtb-0116bfe5b65b5e06d": {
+      "associations": [
+        "subnet-09e933e16070d2833"
+      ],
+      "routes": [
+        "0.0.0.0/0->igw-0a6f2345926a019ff",
+        "10.0.0.0/16->local"
+      ]
+    },
+    "network/route-table/rtb-07f8c195de1613a6f": {
+      "associations": [
+        "subnet-0819b0b19eb5400a1"
+      ],
+      "routes": [
+        "0.0.0.0/0->igw-0a6f2345926a019ff",
+        "10.0.0.0/16->local"
+      ]
+    },
+    "network/route-table/rtb-0816e01c1e8d92be8": {
+      "associations": [
+        "subnet-09d05b1559e7c7ef8"
+      ],
+      "routes": [
+        "0.0.0.0/0->nat-05bfa37913f3a3238",
+        "10.0.0.0/16->local"
+      ]
+    },
+    "network/route-table/rtb-09ad18aba843c2095": {
+      "associations": [],
+      "routes": [
+        "10.0.0.0/16->local"
+      ]
+    },
+    "network/route-table/rtb-0bb4e2be06fc816a8": {
+      "associations": [
+        "subnet-0de0aeea5d004df6b"
+      ],
+      "routes": [
+        "0.0.0.0/0->nat-05bfa37913f3a3238",
+        "10.0.0.0/16->local"
+      ]
+    },
+    "network/security-group/sg-026a9138e23f35167": {
+      "name": "db-32a0b66"
+    },
+    "network/security-group/sg-0bfca8c54c1f72209": {
+      "name": "app-b1f8cce"
+    },
+    "network/security-group/sg-0ee774ea9bc97a86f": {
+      "name": "alb-d641fd6"
+    },
+    "network/subnet/subnet-0819b0b19eb5400a1": {
+      "az": "eu-north-1a",
+      "cidr": "10.0.0.0/24"
+    },
+    "network/subnet/subnet-09d05b1559e7c7ef8": {
+      "az": "eu-north-1a",
+      "cidr": "10.0.1.0/24"
+    },
+    "network/subnet/subnet-09e933e16070d2833": {
+      "az": "eu-north-1b",
+      "cidr": "10.0.128.0/24"
+    },
+    "network/subnet/subnet-0de0aeea5d004df6b": {
+      "az": "eu-north-1b",
+      "cidr": "10.0.129.0/24"
+    },
+    "network/vpc": {
+      "cidr": "10.0.0.0/16",
+      "created": "2026-12-03T15:14:06+00:00",
+      "id": "vpc-059ec81c1ea352544"
+    }
+  },
+  "taken_at": "2026-12-03T22:13:23Z"
+}

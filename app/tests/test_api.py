@@ -36,13 +36,30 @@ def test_missing_with_empty_list(client):
 
 def test_checksum_is_order_independent_and_deterministic(client, store):
     empty = client.get("/api/checksum").json()
-    assert empty == {"rows": 0, "checksum": hashlib.md5(b"").hexdigest()}  # noqa: S324
+    assert empty == {
+        "rows": 0,
+        "checksum": hashlib.md5(b"").hexdigest(),  # noqa: S324
+        "excluded_run": None,
+    }
 
     for run_id, seq in [("b", 1), ("a", 2), ("a", 1)]:
         client.post("/api/write", json={"run_id": run_id, "seq": seq})
     body = client.get("/api/checksum").json()
     assert body["rows"] == 3
     assert body["checksum"] == hashlib.md5(b"a:1,a:2,b:1").hexdigest()  # noqa: S324
+
+
+def test_checksum_can_exclude_the_run_being_written(client):
+    """Before/after a wave: older rows must hash the same while k6 keeps writing a new run."""
+    client.post("/api/write", json={"run_id": "old", "seq": 1})
+    before = client.get("/api/checksum").json()
+    for seq in range(5):
+        client.post("/api/write", json={"run_id": "wave", "seq": seq})
+    after = client.get("/api/checksum", params={"exclude_run": "wave"}).json()
+    assert (after["rows"], after["checksum"]) == (before["rows"], before["checksum"])
+    assert after["excluded_run"] == "wave"
+    assert client.get("/api/checksum").json()["rows"] == 6
+    assert client.get("/api/checksum", params={"exclude_run": "bad id"}).status_code == 422
 
 
 def test_validation_rejects_bad_input(client):

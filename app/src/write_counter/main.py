@@ -3,7 +3,7 @@
 POST /api/write                 insert (run_id, seq); idempotent, so client retries are safe
 GET  /api/runs/{run_id}/count   rows stored for a run
 POST /api/runs/{run_id}/missing which of the given seqs are NOT stored (the lost-writes check)
-GET  /api/checksum              deterministic checksum over all rows
+GET  /api/checksum              deterministic checksum over all rows (?exclude_run= skips one run)
 GET  /healthz                   app + DB (what k6 reads)
 GET  /livez                     app only, no DB (for load balancer / ASG health checks)
 """
@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 
 import psycopg
-from fastapi import FastAPI, Path, Request, status
+from fastapi import FastAPI, Path, Query, Request, status
 from fastapi.responses import JSONResponse
 from psycopg_pool import PoolTimeout
 from pydantic import BaseModel, Field
@@ -79,9 +79,14 @@ def create_app(store: Store | None = None, instance_id: str | None = None) -> Fa
         return {"run_id": run_id, "checked": len(unique), "missing": gone}
 
     @app.get("/api/checksum")
-    def checksum(request: Request) -> dict:
-        rows, digest = request.app.state.store.checksum()
-        return {"rows": rows, "checksum": digest}
+    def checksum(
+        request: Request,
+        exclude_run: Annotated[
+            str | None, Query(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_.-]+$")
+        ] = None,
+    ) -> dict:
+        rows, digest = request.app.state.store.checksum(exclude_run)
+        return {"rows": rows, "checksum": digest, "excluded_run": exclude_run}
 
     @app.get("/healthz")
     def healthz(request: Request) -> dict:

@@ -33,11 +33,12 @@ class FakeStore:
         self._check()
         return [s for s in sorted(seqs) if (run_id, s) not in self.rows]
 
-    def checksum(self) -> tuple[int, str]:
+    def checksum(self, exclude_run: str | None = None) -> tuple[int, str]:
         self._check()
         # Mirrors the SQL: md5 of "run_id:seq" joined by "," in (run_id, seq) order.
-        payload = ",".join(f"{r}:{s}" for r, s in sorted(self.rows))
-        return len(self.rows), hashlib.md5(payload.encode()).hexdigest()  # noqa: S324
+        keys = sorted(k for k in self.rows if k[0] != exclude_run)
+        payload = ",".join(f"{r}:{s}" for r, s in keys)
+        return len(keys), hashlib.md5(payload.encode()).hexdigest()  # noqa: S324
 
     def ping(self) -> None:
         self._check()

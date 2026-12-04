@@ -38,3 +38,6 @@ def test_checksum_matches_the_documented_formula(pg):
         pairs = conn.execute("SELECT run_id, seq FROM writes ORDER BY run_id, seq").fetchall()
     expected = hashlib.md5(",".join(f"{r}:{s}" for r, s in pairs).encode()).hexdigest()  # noqa: S324
     assert pg.checksum() == (len(pairs), expected)
+    others = [(r, s) for r, s in pairs if r != pairs[0][0]] if pairs else []
+    expected_excl = hashlib.md5(",".join(f"{r}:{s}" for r, s in others).encode()).hexdigest()  # noqa: S324
+    assert pg.checksum(exclude_run=pairs[0][0] if pairs else "none") == (len(others), expected_excl)
