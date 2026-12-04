@@ -96,7 +96,46 @@ aws.secretsmanager.SecretVersion(
     ),
 )
 
-# --- App artifact bucket: moved to terraform/data in the pilot wave (ADR-0003). ---------------
+# --- App artifact bucket ---------------------------------------------------------------------
+# Rollback rehearsal (pilot): imported back from AWS while Terraform still manages it. The `import`
+# option makes `pulumi up` adopt the existing resources instead of creating them, and fails if the
+# code doesn't match what exists. Hence the explicit name and no force_destroy (state-only, like the
+# Terraform side of the pilot).
+ARTIFACT_BUCKET = "artifacts-c44cadd"
+
+artifacts = aws.s3.Bucket(
+    "artifacts",
+    bucket=ARTIFACT_BUCKET,
+    opts=pulumi.ResourceOptions(import_=ARTIFACT_BUCKET),
+)
+
+aws.s3.BucketPublicAccessBlock(
+    "artifacts",
+    bucket=artifacts.id,
+    block_public_acls=True,
+    block_public_policy=True,
+    ignore_public_acls=True,
+    restrict_public_buckets=True,
+    opts=pulumi.ResourceOptions(import_=ARTIFACT_BUCKET),
+)
+aws.s3.BucketVersioning(
+    "artifacts",
+    bucket=artifacts.id,
+    versioning_configuration=aws.s3.BucketVersioningVersioningConfigurationArgs(status="Enabled"),
+    opts=pulumi.ResourceOptions(import_=ARTIFACT_BUCKET),
+)
+aws.s3.BucketServerSideEncryptionConfiguration(
+    "artifacts",
+    bucket=artifacts.id,
+    rules=[
+        aws.s3.BucketServerSideEncryptionConfigurationRuleArgs(
+            apply_server_side_encryption_by_default=aws.s3.BucketServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefaultArgs(
+                sse_algorithm="AES256"
+            ),
+        )
+    ],
+    opts=pulumi.ResourceOptions(import_=ARTIFACT_BUCKET),
+)
 
 pulumi.export("db_instance_identifier", db.identifier)
 pulumi.export("db_address", db.address)
@@ -104,3 +143,5 @@ pulumi.export("db_port", db.port)
 pulumi.export("db_name", DB_NAME)
 pulumi.export("db_security_group_id", db_sg.id)
 pulumi.export("db_secret_arn", secret.arn)
+pulumi.export("artifact_bucket", artifacts.bucket)
+pulumi.export("artifact_bucket_arn", artifacts.arn)

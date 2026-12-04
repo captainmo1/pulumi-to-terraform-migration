@@ -11,14 +11,7 @@ import pulumi
 
 # (Pulumi type, logical name) of every resource Terraform has adopted.
 RELEASED = {
-    # pilot wave: released 2026-12-04, code removed from __main__.py
-    ("aws:s3/bucket:Bucket", "artifacts"),
-    ("aws:s3/bucketPublicAccessBlock:BucketPublicAccessBlock", "artifacts"),
-    ("aws:s3/bucketVersioning:BucketVersioning", "artifacts"),
-    (
-        "aws:s3/bucketServerSideEncryptionConfiguration:BucketServerSideEncryptionConfiguration",
-        "artifacts",
-    ),
+    # (pilot entries removed for the rollback rehearsal: Pulumi owns the bucket again)
 }
 
 
