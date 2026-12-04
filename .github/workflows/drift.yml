@@ -14,6 +14,11 @@ env:
   TERRAFORM_VERSION: "1.17.3"
   AWS_REGION: eu-north-1
 
+defaults:
+  run:
+    # Explicit bash = "bash -eo pipefail": without it, a failing command piped into tee passes.
+    shell: bash
+
 jobs:
   drift:
     runs-on: ubuntu-24.04
