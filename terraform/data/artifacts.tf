@@ -1,31 +1,39 @@
-# Rollback rehearsal (pilot): Terraform forgets the artifact bucket without destroying it. Pulumi
-# has already imported it back into the data stack. `destroy = false` makes this a pure state
-# removal ("forget"); the plan must show 0 to destroy.
+# App artifact bucket, adopted from the Pulumi data stack in the pilot wave (ADR-0003).
+# IaC owns the bucket, never the objects in it: those are deployments (`make publish-app`).
 
-removed {
-  from = aws_s3_bucket.artifacts
+resource "aws_s3_bucket" "artifacts" {
+  # The name Pulumi auto-generated; a new name (or bucket_prefix) would mean a new bucket.
+  bucket = "artifacts-c44cadd"
+
+  # force_destroy is deliberately absent at adoption: it lives only in state, so an import
+  # can't read it and setting it here would turn the import into an update. It comes back in a
+  # separate, state-only PR after the wave (ADR-0003, "state-only arguments").
+
   lifecycle {
-    destroy = false
+    prevent_destroy = true
   }
 }
 
-removed {
-  from = aws_s3_bucket_public_access_block.artifacts
-  lifecycle {
-    destroy = false
+resource "aws_s3_bucket_public_access_block" "artifacts" {
+  bucket                  = aws_s3_bucket.artifacts.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_versioning" "artifacts" {
+  bucket = aws_s3_bucket.artifacts.id
+  versioning_configuration {
+    status = "Enabled"
   }
 }
 
-removed {
-  from = aws_s3_bucket_versioning.artifacts
-  lifecycle {
-    destroy = false
-  }
-}
-
-removed {
-  from = aws_s3_bucket_server_side_encryption_configuration.artifacts
-  lifecycle {
-    destroy = false
+resource "aws_s3_bucket_server_side_encryption_configuration" "artifacts" {
+  bucket = aws_s3_bucket.artifacts.id
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
   }
 }
