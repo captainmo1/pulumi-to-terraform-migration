@@ -1,0 +1,19 @@
+Previewing destroy (prod):
+
+ -  pulumi:pulumi:Stack data-prod delete
+ -  pulumi:pulumi:Stack data-prod delete
+Resources:
+    - 1 to delete
+
+Destroying (prod):
+
+ -  pulumi:pulumi:Stack data-prod deleting (0s)
+@ destroying.....
+ -  pulumi:pulumi:Stack data-prod deleted (0.82s)
+Resources:
+    - 1 deleted
+
+Duration: 2s
+
+The resources in the stack have been deleted, but the history and configuration associated with the stack are still maintained.
+If you want to remove the stack completely, run `pulumi stack rm prod`.

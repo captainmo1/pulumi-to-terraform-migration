@@ -42,17 +42,6 @@ test: app-test scripts-test ## Run all local tests (no Docker, no AWS)
 scripts-test: ## Tests for scripts/ (gen_imports.py, on sanitized fixtures)
 	cd scripts && $(UV) run --frozen pytest -q
 
-.PHONY: gen-imports
-gen-imports: ## Import blocks + report: make gen-imports STACK=data [WAVE=pilot] OUT=terraform/data
-	@test -n "$(STACK)" -a -n "$(OUT)" || { echo "usage: make gen-imports STACK=<project> [WAVE=<wave>] OUT=<layer dir>"; exit 1; }
-	@mkdir -p build/imports
-	pulumi -C pulumi/$(STACK) stack export --stack prod --file $(CURDIR)/build/imports/$(STACK).stack-export.json
-	$(UV) run --project scripts python scripts/gen_imports.py \
-		--export build/imports/$(STACK).stack-export.json --mapping scripts/import-mapping.yaml \
-		--stack $(STACK) $(if $(WAVE),--wave $(WAVE)) \
-		--account-expr data.aws_caller_identity.current.account_id \
-		--imports-out $(OUT)/imports.tf --report-out build/imports/$(STACK)$(if $(WAVE),-$(WAVE))-report.md
-
 ## ---- app -------------------------------------------------------------------
 
 .PHONY: app-test
@@ -92,7 +81,7 @@ app-dist: ## Build the deployable tarball (aarch64 / CPython 3.12 wheels vendore
 
 .PHONY: publish-app
 publish-app: app-dist ## [AWS] Upload the tarball: make publish-app ARTIFACT_BUCKET=<bucket>
-	@test -n "$(ARTIFACT_BUCKET)" || { echo "set ARTIFACT_BUCKET=\$$(pulumi -C pulumi/data stack output artifact_bucket --stack prod)"; exit 1; }
+	@test -n "$(ARTIFACT_BUCKET)" || { echo "set ARTIFACT_BUCKET=\$$(terraform -chdir=terraform/data output -raw artifact_bucket)"; exit 1; }
 	@test -z "$$(git status --porcelain -- app)" || { echo "commit app/ first: the tarball is stamped with its last commit"; exit 1; }
 	@# Upload once, then point app/write-counter.tar.gz at it with a server-side copy: half the
 	@# upload, and new instances only ever see a release that finished uploading.
@@ -102,11 +91,6 @@ publish-app: app-dist ## [AWS] Upload the tarball: make publish-app ARTIFACT_BUC
 		s3://$(ARTIFACT_BUCKET)/app/releases/write-counter-$$(cat build/app/write-counter/VERSION).tar.gz \
 		s3://$(ARTIFACT_BUCKET)/app/write-counter.tar.gz
 	@echo "published write-counter-$$(cat build/app/write-counter/VERSION) to s3://$(ARTIFACT_BUCKET)/app/"
-
-.PHONY: pulumi-check
-pulumi-check: ## Every legacy Pulumi project carries an identical tagging.py
-	@for f in pulumi/*/tagging.py; do cmp -s "$$f" pulumi/network/tagging.py || { echo "$$f differs from pulumi/network/tagging.py"; exit 1; }; done
-	@echo "tagging.py identical in: $$(ls -d pulumi/*/ | tr '\n' ' ')"
 
 ## ---- verify ----------------------------------------------------------------
 
@@ -119,4 +103,4 @@ metrics-down: ## Stop the local metrics stack (keeps its data volume)
 	docker compose -f verify/metrics/compose.yaml down
 
 .PHONY: check
-check: lint pulumi-check test ## Everything that must pass before a commit
+check: lint test ## Everything that must pass before a commit

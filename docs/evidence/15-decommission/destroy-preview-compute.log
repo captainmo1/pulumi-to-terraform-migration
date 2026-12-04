@@ -1,0 +1,6 @@
+Previewing destroy (prod):
+
+ -  pulumi:pulumi:Stack compute-prod delete
+ -  pulumi:pulumi:Stack compute-prod delete
+Resources:
+    - 1 to delete

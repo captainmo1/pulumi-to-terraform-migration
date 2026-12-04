@@ -24,7 +24,7 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 
-# Pulumi: never commit state exports or local backends
+# Pulumi (removed in step 15): never commit state exports or local backends
 .pulumi/
 *.stack-export.json
 stack-export*.json
@@ -42,6 +42,3 @@ verify/out/
 
 # Local, per-machine settings (backend URL contains the account ID)
 mise.local.toml
-
-# Pulumi project virtualenvs
-pulumi/*/.venv/

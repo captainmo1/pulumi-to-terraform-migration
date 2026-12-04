@@ -67,11 +67,12 @@ Rollback rehearsed in the pilot: Terraform → Pulumi and back, about 2 and 3.5 
 
 ## How to reproduce
 
-Prerequisites: [mise](https://mise.jdx.dev) (`mise install` gives you the pinned terraform, pulumi, k6, tflint and
-uv from `mise.toml`), Docker, and the AWS CLI v2 for the live parts.
+Prerequisites: [mise](https://mise.jdx.dev) (`mise install` gives you the pinned terraform, k6, tflint and uv from
+`mise.toml`), Docker, and the AWS CLI v2 for the live parts.
 
-In a fresh AWS account, the first ASG can fail to launch while AWS creates its service-linked role on the fly. Re-run
-`pulumi up`, or create the role first: `aws iam create-service-linked-role --aws-service-name autoscaling.amazonaws.com`
+The legacy Pulumi system is at tag `v0-legacy` (`pulumi/` was removed after the migration, step 15). In a fresh AWS
+account, its first ASG can fail to launch while AWS creates its service-linked role on the fly. Re-run `pulumi up`, or
+create the role first: `aws iam create-service-linked-role --aws-service-name autoscaling.amazonaws.com`
 (see `docs/evidence/05-compute/`).
 
 Local development needs no AWS account; see [`app/`](app/). The full plan is in [`docs/PLAN.md`](docs/PLAN.md) and
@@ -95,9 +96,8 @@ platform changes. Details in [ADR-0003](docs/adr/0003-migration-plan.md#what-we-
 
 ```
 app/          write-counter service, nginx config, systemd unit, tests, local docker compose
-pulumi/       legacy stacks: network/, data/, compute/ (Python)
 terraform/    bootstrap/, network/, data/, compute/ (one state per layer)
-scripts/      bootstrap-pulumi-backend.sh, gen_imports.py (+ tests)
+scripts/      gen_imports.py (+ tests), check_migration_plan.py, redact.py
 verify/       k6 script, verification scripts, optional local metrics stack
 docs/         adr/, runbook.md, evidence/, retro.md, versions.md, PLAN.md
 ```
