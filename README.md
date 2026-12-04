@@ -58,8 +58,11 @@ flowchart LR
 |---|---|---|---|---|---|---|---|
 | Baseline (no change) | 10 min | 6,001 | 0 | 8,770 | 0 / 0 | 27/27 identical, data unchanged | [10-verify](docs/evidence/10-verify/README.md) |
 | Rolling app deploy (instance refresh) | 15 min | 8,998 | 0 | 12,604 | 0 / 0 | n/a (instances replaced on purpose) | [10-verify](docs/evidence/10-verify/README.md) |
+| **Wave 1: pilot** (artifact bucket, 4 resources) | 55 min | 24,168 | 0 | 34,090 | 0 / 0 | 27/27 identical, data unchanged | [11-pilot](docs/evidence/11-pilot/README.md) |
 
-<!-- TODO(evidence): one row per wave (pilot, network, data, compute) as they run. -->
+Rollback rehearsed in the pilot: Terraform → Pulumi and back, about 2 and 3.5 min of tool time ([details](docs/evidence/11-pilot/README.md#rollback-rehearsal-not-under-load)).
+
+<!-- TODO(evidence): rows for the network, data and compute waves as they run. -->
 
 ## How to reproduce
 

@@ -1,0 +1,1 @@
+manual post-processing: wrapper died at line 53 after k6 finished because run-load.sh was edited while running; finished/k6-exit-code/acked-seqs.txt recreated by hand with the script's own commands

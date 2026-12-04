@@ -1,0 +1,35 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod]
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/data/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/data/prod]
+        name: "organization/data/prod"
+Resources:
+    13 unchanged
+Updating (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::compute::pulumi:pulumi:Stack::compute-prod]
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/data/prod]
+        [urn=urn:pulumi:prod::compute::pulumi:pulumi:StackReference::organization/data/prod]
+        name: "organization/data/prod"
+    --outputs:--
+    alb_arn              : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6"
+    alb_dns_name         : "web-f74b0f6-2098511654.eu-north-1.elb.amazonaws.com"
+    app_security_group_id: "sg-0bfca8c54c1f72209"
+    asg_name             : "web-4771def"
+    launch_template_id   : "lt-0b6d74502060a5a29"
+    target_group_arn     : "arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:targetgroup/web-b78a423/49c51b168f85d698"
+Resources:
+    13 unchanged
+
+Duration: 8s

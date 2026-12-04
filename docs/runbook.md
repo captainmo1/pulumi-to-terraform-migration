@@ -50,18 +50,35 @@ Branch `migrate/<wave>`, one PR, two commits (adopt, release).
 
 ### Before release (Terraform adopted, Pulumi still owns)
 
-Terraform forgets the resources; nothing changes in AWS or in Pulumi.
-
-<!-- TODO(step 11): exact removed-block commit and measured timing. -->
+Terraform forgets the resources; nothing changes in AWS or in Pulumi. One PR on a non-`migrate/*` branch replacing the
+resource blocks with `removed { from = <address>  lifecycle { destroy = false } }` (and removing outputs nobody reads
+yet). CI plan: "will no longer be managed by Terraform, but will not be destroyed", 0 to destroy. Merge, approve.
+Measured in the pilot: about 1.5 min from merge to finished apply.
 
 ### After release (only Terraform owns)
 
-Terraform forgets the resources, then Pulumi imports them back.
+Rehearsed in the pilot ([evidence](evidence/11-pilot/README.md#rollback-rehearsal-not-under-load)): **41 min wall
+clock, about 2 min of tool time**. Order matters: Pulumi takes over before Terraform lets go.
 
-<!-- TODO(evidence, step 11): exact commands and measured timings from the pilot's rollback rehearsal. -->
+1. Pulumi: put the resources back in code with explicit physical names, `opts=ResourceOptions(import_=<id>)`, and no
+   state-only arguments (they make the import fail as a mismatch); take them out of `release.py`. `pulumi preview`:
+   only `= import`. Approve (state-altering), `pulumi up`.
+2. Consumers: switch from `terraform_outputs(...)` back to the StackReference. Preview: no changes. `pulumi up`.
+3. Terraform: the `removed` PR from the section above. Merge, approve.
+4. Check: Terraform state for the layer empty and no changes; every Pulumi stack no changes; IDs and creation dates
+   unchanged.
+
+Going forward again is a normal wave (adopt PR with regenerated import blocks, then the release): measured 40 min
+wall clock, about 3.5 min of tool time.
 
 ## Known traps
 
 See "Known traps" in [ADR-0003](adr/0003-migration-plan.md). Each wave adds what it actually ran into here.
 
-<!-- TODO(evidence): per-wave notes. -->
+**Pilot:**
+- Verify the import in Terraform state yourself after the apply. A green job once applied nothing (fixed: pipefail,
+  named plan files, missing plan fails the job).
+- Refresh `aws login` before each step of a wave; an expired session fails at the first state read.
+- Keep the load generator awake (`run-load.sh` uses `caffeinate -i`) and expect home-network blips: judge by the ALB.
+- Don't edit `verify/run-load.sh` while a run is using it.
+- Pulumi reads Terraform state with `get_s3_reference_output` and the `p2tf-tools` profile (ADR-0005).

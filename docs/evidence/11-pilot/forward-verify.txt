@@ -1,0 +1,7 @@
+pulumi network  Resources: 22 unchanged
+pulumi data     Resources: 7 unchanged
+pulumi compute  Resources: 13 unchanged
+terraform bootstrap No changes. Your infrastructure matches the configuration.
+terraform data      No changes. Your infrastructure matches the configuration.
+S3 resources in Pulumi data: 0
+bucket created: 2026-12-03T15:34:03+00:00; objects: 5

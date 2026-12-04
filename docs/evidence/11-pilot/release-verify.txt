@@ -1,0 +1,9 @@
+pulumi network  Resources: 22 unchanged
+pulumi data     Resources: 7 unchanged
+pulumi compute  Resources: 13 unchanged
+terraform bootstrap No changes. Your infrastructure matches the configuration.
+terraform data      No changes. Your infrastructure matches the configuration.
+S3 resources left in Pulumi data state: 0
+bucket created: 2026-12-03T15:34:03+00:00
+bucket versioning: Enabled, encryption: AES256, PAB: True True True True
+objects: app/releases/write-counter-288ef93.tar.gz app/releases/write-counter-7d4da14.tar.gz app/releases/write-counter-8b19e76.tar.gz app/releases/write-counter-a6c7471.tar.gz app/write-counter.tar.gz

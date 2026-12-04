@@ -1,0 +1,14 @@
+{
+  "window": {
+    "start": "2026-12-04T08:08:26Z",
+    "end": "2026-12-04T09:05:17Z"
+  },
+  "load_balancer": "app/web-f74b0f6",
+  "request_count": 34090,
+  "elb_5xx": 0,
+  "target_5xx": 0,
+  "elb_4xx": 58,
+  "target_connection_errors": 0,
+  "rejected_connections": 0,
+  "checked_at": "2026-12-04T09:10:52Z"
+}

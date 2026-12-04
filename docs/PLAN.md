@@ -51,7 +51,7 @@ stop k6 → lost-writes, ALB metrics, snapshot diff → save evidence (plan summ
 snapshot diff, no-change `pulumi preview` of remaining stacks) → update runbook + README results. Import blocks are
 removed in the release commit.
 
-- [ ] **11. migrate(pilot): S3 bucket [live].** Adopt into the data layer with gen_imports.py output and the real
+- [x] **11. migrate(pilot): S3 bucket [live].** Adopt into the data layer with gen_imports.py output and the real
       auto-generated name. Release: unprotect + retainOnDelete → up → remove code → up. Rollback-rehearsal commit:
       `removed { lifecycle { destroy = false } }` + `pulumi import`, timed, then forward again; documented in runbook.
 - [ ] **12. migrate(network) [live].** awsx VPC broken into VPC, subnets, route tables, routes, associations, IGW, NAT,

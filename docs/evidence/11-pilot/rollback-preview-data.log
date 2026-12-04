@@ -1,0 +1,86 @@
+Previewing update (prod):
+  pulumi:pulumi:Stack: (same)
+    [urn=urn:pulumi:prod::data::pulumi:pulumi:Stack::data-prod]
+    > pulumi:pulumi:StackReference: (read)
+        [id=organization/network/prod]
+        [urn=urn:pulumi:prod::data::pulumi:pulumi:StackReference::organization/network/prod]
+        name: "organization/network/prod"
+    = aws:s3/bucket:Bucket: (import) 🔒
+        [id=artifacts-c44cadd]
+        [urn=urn:pulumi:prod::data::aws:s3/bucket:Bucket::artifacts]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        bucket                           : "artifacts-c44cadd"
+        bucketNamespace                  : "global"
+        grants                           : [
+            [0]: {
+                id         : "963a400f9e650707e29fb475f3d092268c8a711fc09a3cc3462af4e6061d432d"
+                permissions: [
+                    [0]: "FULL_CONTROL"
+                ]
+                type       : "CanonicalUser"
+            }
+        ]
+        region                           : "eu-north-1"
+        requestPayer                     : "BucketOwner"
+        serverSideEncryptionConfiguration: {
+            rule      : {
+                applyServerSideEncryptionByDefault: {
+                    sseAlgorithm: "AES256"
+                }
+            }
+        }
+        tags                             : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        tagsAll                          : {
+            Environment: "prod"
+            Project    : "write-counter"
+            Repository : "pulumi-to-terraform-migration"
+        }
+        versioning                       : {
+            enabled   : true
+        }
+    = aws:s3/bucketPublicAccessBlock:BucketPublicAccessBlock: (import)
+        [id=artifacts-c44cadd]
+        [urn=urn:pulumi:prod::data::aws:s3/bucketPublicAccessBlock:BucketPublicAccessBlock::artifacts]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        blockPublicAcls      : true
+        blockPublicPolicy    : true
+        bucket               : "artifacts-c44cadd"
+        ignorePublicAcls     : true
+        region               : "eu-north-1"
+        restrictPublicBuckets: true
+    = aws:s3/bucketServerSideEncryptionConfiguration:BucketServerSideEncryptionConfiguration: (import)
+        [id=artifacts-c44cadd]
+        [urn=urn:pulumi:prod::data::aws:s3/bucketServerSideEncryptionConfiguration:BucketServerSideEncryptionConfiguration::artifacts]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        bucket    : "artifacts-c44cadd"
+        region    : "eu-north-1"
+        rules     : [
+            [0]: {
+                applyServerSideEncryptionByDefault: {
+                    sseAlgorithm: "AES256"
+                }
+                blockedEncryptionTypes            : [
+                    [0]: "SSE-C"
+                ]
+            }
+        ]
+    = aws:s3/bucketVersioning:BucketVersioning: (import)
+        [id=artifacts-c44cadd]
+        [urn=urn:pulumi:prod::data::aws:s3/bucketVersioning:BucketVersioning::artifacts]
+        [provider=urn:pulumi:prod::data::pulumi:providers:aws::default_7_53_0::ce42cfeb-f3ea-44e6-9fb0-47b182b870a0]
+        bucket                 : "artifacts-c44cadd"
+        region                 : "eu-north-1"
+        versioningConfiguration: {
+            mfaDelete : "Disabled"
+            status    : "Enabled"
+        }
+    --outputs:--
+  + artifact_bucket       : "artifacts-c44cadd"
+  + artifact_bucket_arn   : "arn:aws:s3:::artifacts-c44cadd"
+Resources:
+    = 4 to import
+    7 unchanged

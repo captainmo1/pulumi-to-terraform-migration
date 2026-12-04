@@ -1,0 +1,4 @@
+before: 2026-12-04T08:08:52Z  after: 2026-12-04T09:10:52Z
+resources compared: 27
+pre-existing rows: 15010 -> 15010, checksum unchanged (excluding run pilot-20261204T080926Z)
+RESULT: identical
