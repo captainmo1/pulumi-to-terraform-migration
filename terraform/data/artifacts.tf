@@ -5,9 +5,9 @@ resource "aws_s3_bucket" "artifacts" {
   # The name Pulumi auto-generated; a new name (or bucket_prefix) would mean a new bucket.
   bucket = "artifacts-c44cadd"
 
-  # force_destroy is deliberately absent at adoption: it lives only in state, so an import
-  # can't read it and setting it here would turn the import into an update. It comes back in a
-  # separate, state-only PR after the wave (ADR-0003, "state-only arguments").
+  # State-only (the import couldn't read it). Pulumi had true; false means deleting the bucket
+  # needs a deliberate emptying first: its objects are the app's releases.
+  force_destroy = false
 
   lifecycle {
     prevent_destroy = true

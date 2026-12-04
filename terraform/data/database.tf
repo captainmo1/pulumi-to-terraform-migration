@@ -50,9 +50,12 @@ resource "aws_db_instance" "main" {
 
   db_name  = "writecounter"
   username = "writecounter"
-  # No password here: it is set, and stays in Pulumi's encrypted config and in Secrets Manager.
-  # ignore_changes below keeps the adoption a pure no-op without the value ever entering Terraform.
-  # Step 16 replaces this with a write-only argument fed from an ephemeral read.
+  # Write-only: sent to AWS when password_wo_version changes, never stored in state or plan. The
+  # value is the one already in the connection secret (see local.db_password), so this is not a
+  # rotation: the app reads the secret only at startup. Rotating = new value + bump both versions
+  # + an instance refresh.
+  password_wo         = local.db_password
+  password_wo_version = 1
 
   db_subnet_group_name   = aws_db_subnet_group.main.name
   parameter_group_name   = aws_db_parameter_group.main.name
@@ -67,25 +70,43 @@ resource "aws_db_instance" "main" {
 
   lifecycle {
     prevent_destroy = true
-    # Temporary, removed in step 16 (hardening):
-    #   password          - not in Terraform until it becomes a write-only argument
-    #   apply_immediately - state-only; the import leaves it empty, so the schema default would
-    #                       show as an update and fail the migration gate
-    ignore_changes = [password, apply_immediately]
   }
 }
 
-# The secret's container only. Its value (the secret version) is deliberately not adopted: importing
-# it would copy the password into Terraform state (ADR-0003). Step 16 brings it under Terraform as a
-# write-only argument.
 resource "aws_secretsmanager_secret" "db_connection" {
   name        = "db-connection-5b0962e"
   description = "write-counter database connection details"
 
+  # Pulumi had 0 (delete immediately). A deleted secret can now be restored for 7 days.
+  recovery_window_in_days = 7
+
   lifecycle {
     prevent_destroy = true
-    # Temporary, removed in step 16: state-only arguments the import leaves empty, so their schema
-    # defaults would show as an update. (Pulumi had recovery_window_in_days = 0.)
-    ignore_changes = [recovery_window_in_days, force_overwrite_replica_secret]
   }
+}
+
+# The secret's current value, read during plan and apply and never written to state or plan files.
+# Pulumi's secret version was never imported: an import would have copied the password into state.
+ephemeral "aws_secretsmanager_secret_version" "db_connection" {
+  secret_id = aws_secretsmanager_secret.db_connection.id
+}
+
+locals {
+  db_password = jsondecode(ephemeral.aws_secretsmanager_secret_version.db_connection.secret_string).password
+}
+
+# Terraform now writes the secret's value, write-only. Same shape and password as Pulumi's version;
+# the connection details come from the database resource. Creating it adds a new AWSCURRENT
+# version with the same content (Pulumi's becomes AWSPREVIOUS). Bump the version to rewrite it.
+resource "aws_secretsmanager_secret_version" "db_connection" {
+  secret_id = aws_secretsmanager_secret.db_connection.id
+  secret_string_wo = jsonencode({
+    engine   = "postgres"
+    host     = aws_db_instance.main.address
+    port     = aws_db_instance.main.port
+    username = aws_db_instance.main.username
+    password = local.db_password
+    dbname   = aws_db_instance.main.db_name
+  })
+  secret_string_wo_version = 1
 }
