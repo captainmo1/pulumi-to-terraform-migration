@@ -1,0 +1,84 @@
+# Second, independent observer for a wave (step 12 lesson): requests the app from a GitHub-hosted
+# runner, i.e. from a different network than the laptop running k6. If both observers see a gap,
+# look at AWS; if only the laptop does, it was the laptop's network. No AWS credentials, read-only.
+#
+#   gh workflow run probe.yml -f url=http://<alb-dns-name> -f minutes=90
+name: probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Base URL, e.g. http://<alb-dns-name>"
+        required: true
+      minutes:
+        description: "How long to probe (1-300)"
+        required: true
+        default: "90"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 310
+    steps:
+      - name: validate input
+        env:
+          URL: ${{ inputs.url }}
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          [[ "$URL" =~ ^https?://[A-Za-z0-9.-]+$ ]] || { echo "::error::url must be http(s)://<host>"; exit 1; }
+          if ! [[ "$MINUTES" =~ ^[0-9]+$ ]] || (( MINUTES < 1 || MINUTES > 300 )); then
+            echo "::error::minutes must be 1-300"
+            exit 1
+          fi
+      - name: probe /healthz and / once per second
+        env:
+          URL: ${{ inputs.url }}
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          end=$(( $(date +%s) + MINUTES * 60 ))
+          echo "time,path,status,seconds" > probe.csv
+          while (( $(date +%s) < end )); do
+            for path in /healthz /; do
+              # 000 = no HTTP response (DNS, connect or timeout failure)
+              result=$(curl -s -o /dev/null -m 5 -w '%{http_code},%{time_total}' "$URL$path" || true)
+              echo "$(date -u +%Y-%m-%dT%H:%M:%SZ),$path,$result" >> probe.csv
+            done
+            sleep 1
+          done
+      - name: per-minute summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import csv, collections
+          rows = list(csv.DictReader(open("probe.csv")))
+          per = collections.defaultdict(lambda: [0, 0, collections.Counter()])
+          for r in rows:
+              m = per[r["time"][:16]]
+              m[0] += 1
+              if r["status"] != "200":
+                  m[1] += 1
+                  m[2][r["status"]] += 1
+          bad = sum(m[1] for m in per.values())
+          print(f"### Probe from a GitHub-hosted runner: {len(rows)} requests, {bad} not 200\n")
+          print("| minute (UTC) | requests | not 200 | statuses |")
+          print("|---|---|---|---|")
+          for minute, (n, b, codes) in sorted(per.items()):
+              if b:
+                  print(f"| {minute} | {n} | **{b}** | {dict(codes)} |")
+          if not bad:
+              print("| (every minute) | | 0 | |")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: probe
+          path: probe.csv
+          retention-days: 30

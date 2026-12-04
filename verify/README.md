@@ -9,6 +9,7 @@ load goes through the public ALB like any client, and the rest are describe/list
 | `alb-metrics.sh` | Did the ALB or the targets return any 5xx? | CloudWatch `AWS/ApplicationELB` (server side) |
 | `lost-writes.sh` | Is every acknowledged write in the database? | the database, via `POST /api/runs/<run>/missing` |
 | `snapshot.py take/diff` | Was anything recreated? Did existing data change? | AWS describe calls, CloudTrail (VPC), the app's checksum |
+| `.github/workflows/probe.yml` | Did a second observer on another network see the same? | GitHub-hosted runner, `/healthz` and `/` every second |
 
 ## A wave, in order
 
@@ -17,6 +18,7 @@ export BASE_URL=http://<alb-dns-name>
 make metrics-up                                            # optional: local Grafana at http://localhost:3000
 verify/snapshot.py take verify/out/<wave>-before.json --base-url "$BASE_URL"
 METRICS=1 verify/run-load.sh <wave> 60m                    # leave running for the whole wave
+gh workflow run probe.yml -f url="$BASE_URL" -f minutes=90 # second observer, from GitHub's network
 #   ... adopt PR, merge, apply, release, pulumi up ...      (k6 keeps writing; stop it when done, or let it end)
 verify/lost-writes.sh verify/out/<run_id>                  # exit 0 = no lost writes
 verify/alb-metrics.sh verify/out/<run_id>                  # exit 0 = no ELB/target 5xx (wait ~5 min first)
