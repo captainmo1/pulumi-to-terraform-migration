@@ -1,0 +1,493 @@
+data.aws_caller_identity.current: Reading...
+aws_iam_openid_connect_provider.github: Refreshing state... [id=arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com]
+aws_kms_key.state: Refreshing state... [id=2d4c3698-05b0-41a5-81da-f86767e8a7aa]
+aws_s3_bucket.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+data.aws_caller_identity.current: Read complete after 0s [id=<ACCOUNT_ID>]
+data.aws_iam_policy_document.trust_apply: Reading...
+data.aws_iam_policy_document.trust_plan: Reading...
+data.aws_iam_policy_document.trust_apply: Read complete after 0s [id=3251033076]
+data.aws_iam_policy_document.trust_plan: Read complete after 0s [id=3342510882]
+aws_iam_role.apply: Refreshing state... [id=github-terraform-apply]
+aws_iam_role.plan: Refreshing state... [id=github-terraform-plan]
+aws_kms_alias.state: Refreshing state... [id=alias/terraform-state]
+aws_iam_role_policy_attachment.apply_admin: Refreshing state... [id=github-terraform-apply/arn:aws:iam::aws:policy/AdministratorAccess]
+aws_iam_role_policy_attachment.plan_readonly: Refreshing state... [id=github-terraform-plan/arn:aws:iam::aws:policy/ReadOnlyAccess]
+aws_s3_bucket_public_access_block.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_versioning.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_ownership_controls.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_server_side_encryption_configuration.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+data.aws_iam_policy_document.state_bucket: Reading...
+data.aws_iam_policy_document.plan_state: Reading...
+data.aws_iam_policy_document.state_bucket: Read complete after 0s [id=3330609133]
+data.aws_iam_policy_document.plan_state: Read complete after 0s [id=3041009281]
+aws_iam_role_policy.plan_state: Refreshing state... [id=github-terraform-plan:terraform-state]
+aws_s3_bucket_policy.state: Refreshing state... [id=p2tf-tfstate-1b265f-eun1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_iam_openid_connect_provider.github will be destroyed
+  - resource "aws_iam_openid_connect_provider" "github" {
+      - arn             = "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com" -> null
+      - client_id_list  = [
+          - "sts.amazonaws.com",
+        ] -> null
+      - id              = "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com" -> null
+      - tags            = {} -> null
+      - tags_all        = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+      - thumbprint_list = [
+          - "ab9d0263244dd0326eb67015705a667e79cfe998",
+        ] -> null
+      - url             = "token.actions.githubusercontent.com" -> null
+    }
+
+  # aws_iam_role.apply will be destroyed
+  - resource "aws_iam_role" "apply" {
+      - arn                   = "arn:aws:iam::<ACCOUNT_ID>:role/github-terraform-apply" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRoleWithWebIdentity"
+                      - Condition = {
+                          - StringEquals = {
+                              - "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+                              - "token.actions.githubusercontent.com:sub" = "repo:captainmo1@96528303/pulumi-to-terraform-migration@1481345529:environment:prod"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Federated = "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-03T19:46:27Z" -> null
+      - description           = "Terraform apply from GitHub Actions (prod environment only)" -> null
+      - force_detach_policies = false -> null
+      - id                    = "github-terraform-apply" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AdministratorAccess",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "github-terraform-apply" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+      - unique_id             = "AROAUD6BAG6QZMPMDEHVJ" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.plan will be destroyed
+  - resource "aws_iam_role" "plan" {
+      - arn                   = "arn:aws:iam::<ACCOUNT_ID>:role/github-terraform-plan" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRoleWithWebIdentity"
+                      - Condition = {
+                          - StringEquals = {
+                              - "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+                              - "token.actions.githubusercontent.com:sub" = [
+                                  - "repo:captainmo1@96528303/pulumi-to-terraform-migration@1481345529:pull_request",
+                                  - "repo:captainmo1@96528303/pulumi-to-terraform-migration@1481345529:ref:refs/heads/main",
+                                ]
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Federated = "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-03T19:46:27Z" -> null
+      - description           = "Terraform plan from GitHub Actions (PRs, main): read-only" -> null
+      - force_detach_policies = false -> null
+      - id                    = "github-terraform-plan" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/ReadOnlyAccess",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "github-terraform-plan" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+      - unique_id             = "AROAUD6BAG6QVSLUN4X43" -> null
+        # (2 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "terraform-state" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "s3:ListBucket"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::p2tf-tfstate-1b265f-eun1"
+                          - Sid      = "ListStateBucket"
+                        },
+                      - {
+                          - Action   = "s3:GetObject"
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/network/terraform.tfstate",
+                              - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/data/terraform.tfstate",
+                              - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/compute/terraform.tfstate",
+                              - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/bootstrap/terraform.tfstate",
+                            ]
+                          - Sid      = "ReadState"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:PutObject",
+                              - "s3:GetObject",
+                              - "s3:DeleteObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/network/terraform.tfstate.tflock",
+                              - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/data/terraform.tfstate.tflock",
+                              - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/compute/terraform.tfstate.tflock",
+                              - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/bootstrap/terraform.tfstate.tflock",
+                            ]
+                          - Sid      = "LockFiles"
+                        },
+                      - {
+                          - Action   = [
+                              - "kms:GenerateDataKey",
+                              - "kms:Decrypt",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:key/2d4c3698-05b0-41a5-81da-f86767e8a7aa"
+                          - Sid      = "StateKey"
+                        },
+                      - {
+                          - Action   = "secretsmanager:GetSecretValue"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-*"
+                          - Sid      = "ReadDbConnectionSecret"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.plan_state will be destroyed
+  - resource "aws_iam_role_policy" "plan_state" {
+      - id          = "github-terraform-plan:terraform-state" -> null
+      - name        = "terraform-state" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:ListBucket"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::p2tf-tfstate-1b265f-eun1"
+                      - Sid      = "ListStateBucket"
+                    },
+                  - {
+                      - Action   = "s3:GetObject"
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/network/terraform.tfstate",
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/data/terraform.tfstate",
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/compute/terraform.tfstate",
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/bootstrap/terraform.tfstate",
+                        ]
+                      - Sid      = "ReadState"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:PutObject",
+                          - "s3:GetObject",
+                          - "s3:DeleteObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/network/terraform.tfstate.tflock",
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/data/terraform.tfstate.tflock",
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/compute/terraform.tfstate.tflock",
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/bootstrap/terraform.tfstate.tflock",
+                        ]
+                      - Sid      = "LockFiles"
+                    },
+                  - {
+                      - Action   = [
+                          - "kms:GenerateDataKey",
+                          - "kms:Decrypt",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:key/2d4c3698-05b0-41a5-81da-f86767e8a7aa"
+                      - Sid      = "StateKey"
+                    },
+                  - {
+                      - Action   = "secretsmanager:GetSecretValue"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-*"
+                      - Sid      = "ReadDbConnectionSecret"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "github-terraform-plan" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.apply_admin will be destroyed
+  - resource "aws_iam_role_policy_attachment" "apply_admin" {
+      - id         = "github-terraform-apply/arn:aws:iam::aws:policy/AdministratorAccess" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess" -> null
+      - role       = "github-terraform-apply" -> null
+    }
+
+  # aws_iam_role_policy_attachment.plan_readonly will be destroyed
+  - resource "aws_iam_role_policy_attachment" "plan_readonly" {
+      - id         = "github-terraform-plan/arn:aws:iam::aws:policy/ReadOnlyAccess" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess" -> null
+      - role       = "github-terraform-plan" -> null
+    }
+
+  # aws_kms_alias.state will be destroyed
+  - resource "aws_kms_alias" "state" {
+      - arn            = "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:alias/terraform-state" -> null
+      - id             = "alias/terraform-state" -> null
+      - name           = "alias/terraform-state" -> null
+      - region         = "eu-north-1" -> null
+      - target_key_arn = "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:key/2d4c3698-05b0-41a5-81da-f86767e8a7aa" -> null
+      - target_key_id  = "2d4c3698-05b0-41a5-81da-f86767e8a7aa" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_kms_key.state will be destroyed
+  - resource "aws_kms_key" "state" {
+      - arn                                = "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:key/2d4c3698-05b0-41a5-81da-f86767e8a7aa" -> null
+      - bypass_policy_lockout_safety_check = false -> null
+      - customer_master_key_spec           = "SYMMETRIC_DEFAULT" -> null
+      - deletion_window_in_days            = 7 -> null
+      - description                        = "Terraform state" -> null
+      - enable_key_rotation                = true -> null
+      - id                                 = "2d4c3698-05b0-41a5-81da-f86767e8a7aa" -> null
+      - is_enabled                         = true -> null
+      - key_id                             = "2d4c3698-05b0-41a5-81da-f86767e8a7aa" -> null
+      - key_usage                          = "ENCRYPT_DECRYPT" -> null
+      - multi_region                       = false -> null
+      - policy                             = jsonencode(
+            {
+              - Id        = "key-default-1"
+              - Statement = [
+                  - {
+                      - Action    = "kms:*"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::<ACCOUNT_ID>:root"
+                        }
+                      - Resource  = "*"
+                      - Sid       = "Enable IAM User Permissions"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region                             = "eu-north-1" -> null
+      - rotation_period_in_days            = 365 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_s3_bucket.state will be destroyed
+  - resource "aws_s3_bucket" "state" {
+      - arn                         = "arn:aws:s3:::p2tf-tfstate-1b265f-eun1" -> null
+      - bucket                      = "p2tf-tfstate-1b265f-eun1" -> null
+      - bucket_domain_name          = "p2tf-tfstate-1b265f-eun1.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "eu-north-1" -> null
+      - bucket_regional_domain_name = "p2tf-tfstate-1b265f-eun1.s3.eu-north-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3BAZG2TWCNX0D" -> null
+      - id                          = "p2tf-tfstate-1b265f-eun1" -> null
+      - object_lock_enabled         = false -> null
+      - policy                      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/*",
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1",
+                        ]
+                      - Sid       = "DenyInsecureTransport"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region                      = "eu-north-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - grant {
+          - id          = "963a400f9e650707e29fb475f3d092268c8a711fc09a3cc3462af4e6061d432d" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = true -> null
+
+              - apply_server_side_encryption_by_default {
+                  - kms_master_key_id = "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:key/2d4c3698-05b0-41a5-81da-f86767e8a7aa" -> null
+                  - sse_algorithm     = "aws:kms" -> null
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = true -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_ownership_controls.state will be destroyed
+  - resource "aws_s3_bucket_ownership_controls" "state" {
+      - bucket = "p2tf-tfstate-1b265f-eun1" -> null
+      - id     = "p2tf-tfstate-1b265f-eun1" -> null
+      - region = "eu-north-1" -> null
+
+      - rule {
+          - object_ownership = "BucketOwnerEnforced" -> null
+        }
+    }
+
+  # aws_s3_bucket_policy.state will be destroyed
+  - resource "aws_s3_bucket_policy" "state" {
+      - bucket = "p2tf-tfstate-1b265f-eun1" -> null
+      - id     = "p2tf-tfstate-1b265f-eun1" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1/*",
+                          - "arn:aws:s3:::p2tf-tfstate-1b265f-eun1",
+                        ]
+                      - Sid       = "DenyInsecureTransport"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region = "eu-north-1" -> null
+    }
+
+  # aws_s3_bucket_public_access_block.state will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "state" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "p2tf-tfstate-1b265f-eun1" -> null
+      - id                      = "p2tf-tfstate-1b265f-eun1" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "eu-north-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.state will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "state" {
+      - bucket                = "p2tf-tfstate-1b265f-eun1" -> null
+      - id                    = "p2tf-tfstate-1b265f-eun1" -> null
+      - region                = "eu-north-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - blocked_encryption_types = [
+              - "SSE-C",
+            ] -> null
+          - bucket_key_enabled       = true -> null
+
+          - apply_server_side_encryption_by_default {
+              - kms_master_key_id = "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:key/2d4c3698-05b0-41a5-81da-f86767e8a7aa" -> null
+              - sse_algorithm     = "aws:kms" -> null
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.state will be destroyed
+  - resource "aws_s3_bucket_versioning" "state" {
+      - bucket                = "p2tf-tfstate-1b265f-eun1" -> null
+      - id                    = "p2tf-tfstate-1b265f-eun1" -> null
+      - region                = "eu-north-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - mfa_delete = "Disabled" -> null
+          - status     = "Enabled" -> null
+        }
+    }
+
+Plan: 0 to add, 0 to change, 14 to destroy.
+
+Changes to Outputs:
+  - apply_role_arn    = "arn:aws:iam::<ACCOUNT_ID>:role/github-terraform-apply" -> null
+  - plan_role_arn     = "arn:aws:iam::<ACCOUNT_ID>:role/github-terraform-plan" -> null
+  - state_bucket      = "p2tf-tfstate-1b265f-eun1" -> null
+  - state_kms_key_arn = "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:key/2d4c3698-05b0-41a5-81da-f86767e8a7aa" -> null
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: destroy.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "destroy.tfplan"

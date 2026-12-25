@@ -1,0 +1,311 @@
+data.terraform_remote_state.network: Reading...
+aws_db_parameter_group.main: Refreshing state... [id=db-173e4b7]
+aws_secretsmanager_secret.db_connection: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP]
+aws_s3_bucket.artifacts: Refreshing state... [id=artifacts-c44cadd]
+ephemeral.aws_secretsmanager_secret_version.db_connection: Opening...
+ephemeral.aws_secretsmanager_secret_version.db_connection: Opening complete after 0s
+data.terraform_remote_state.network: Read complete after 3s
+aws_db_subnet_group.main: Refreshing state... [id=db-e0efc32]
+aws_security_group.db: Refreshing state... [id=sg-026a9138e23f35167]
+aws_db_instance.main: Refreshing state... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M]
+aws_secretsmanager_secret_version.db_connection: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP|terraform-KiaYaN9WO2ZTV5JsLWf6jpPJa5]
+ephemeral.aws_secretsmanager_secret_version.db_connection: Closing...
+ephemeral.aws_secretsmanager_secret_version.db_connection: Closing complete after 0s
+aws_s3_bucket_versioning.artifacts: Refreshing state... [id=artifacts-c44cadd]
+aws_s3_bucket_server_side_encryption_configuration.artifacts: Refreshing state... [id=artifacts-c44cadd]
+aws_s3_bucket_public_access_block.artifacts: Refreshing state... [id=artifacts-c44cadd]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_db_instance.main will be destroyed
+  - resource "aws_db_instance" "main" {
+      - address                               = "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com" -> null
+      - allocated_storage                     = 20 -> null
+      - apply_immediately                     = false -> null
+      - arn                                   = "arn:aws:rds:eu-north-1:<ACCOUNT_ID>:db:dbafe69c3" -> null
+      - auto_minor_version_upgrade            = false -> null
+      - availability_zone                     = "eu-north-1b" -> null
+      - backup_retention_period               = 1 -> null
+      - backup_target                         = "region" -> null
+      - backup_window                         = "00:28-00:58" -> null
+      - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
+      - copy_tags_to_snapshot                 = false -> null
+      - customer_owned_ip_enabled             = false -> null
+      - database_insights_mode                = "standard" -> null
+      - db_name                               = "writecounter" -> null
+      - db_subnet_group_name                  = "db-e0efc32" -> null
+      - dedicated_log_volume                  = false -> null
+      - delete_automated_backups              = true -> null
+      - deletion_protection                   = false -> null
+      - domain_dns_ips                        = [] -> null
+      - enabled_cloudwatch_logs_exports       = [] -> null
+      - endpoint                              = "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com:5432" -> null
+      - engine                                = "postgres" -> null
+      - engine_lifecycle_support              = "open-source-rds-extended-support" -> null
+      - engine_version                        = "17.12" -> null
+      - engine_version_actual                 = "17.12" -> null
+      - hosted_zone_id                        = "Z3MPDEQW7KHUGY" -> null
+      - iam_database_authentication_enabled   = false -> null
+      - id                                    = "db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M" -> null
+      - identifier                            = "dbafe69c3" -> null
+      - instance_class                        = "db.t4g.micro" -> null
+      - iops                                  = 3000 -> null
+      - kms_key_id                            = "arn:aws:kms:eu-north-1:<ACCOUNT_ID>:key/16d6702e-850f-461c-8e88-d9b7b587a071" -> null
+      - latest_restorable_time                = "2026-12-25T21:58:53Z" -> null
+      - license_model                         = "postgresql-license" -> null
+      - listener_endpoint                     = [] -> null
+      - maintenance_window                    = "mon:23:07-mon:23:37" -> null
+      - master_user_secret                    = [] -> null
+      - max_allocated_storage                 = 0 -> null
+      - monitoring_interval                   = 0 -> null
+      - multi_az                              = false -> null
+      - multi_tenant                          = false -> null
+      - network_type                          = "IPV4" -> null
+      - option_group_name                     = "default:postgres-17" -> null
+      - parameter_group_name                  = "db-173e4b7" -> null
+      - password_wo                           = (write-only attribute) -> null
+      - password_wo_version                   = 1 -> null
+      - performance_insights_enabled          = false -> null
+      - performance_insights_retention_period = 0 -> null
+      - port                                  = 5432 -> null
+      - publicly_accessible                   = false -> null
+      - region                                = "eu-north-1" -> null
+      - replicas                              = [] -> null
+      - resource_id                           = "db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M" -> null
+      - skip_final_snapshot                   = true -> null
+      - status                                = "available" -> null
+      - storage_encrypted                     = true -> null
+      - storage_throughput                    = 125 -> null
+      - storage_type                          = "gp3" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+      - upgrade_rollout_order                 = "second" -> null
+      - username                              = "writecounter" -> null
+      - vpc_security_group_ids                = [
+          - "sg-026a9138e23f35167",
+        ] -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_db_parameter_group.main will be destroyed
+  - resource "aws_db_parameter_group" "main" {
+      - arn          = "arn:aws:rds:eu-north-1:<ACCOUNT_ID>:pg:db-173e4b7" -> null
+      - description  = "Managed by Pulumi" -> null
+      - family       = "postgres17" -> null
+      - id           = "db-173e4b7" -> null
+      - name         = "db-173e4b7" -> null
+      - region       = "eu-north-1" -> null
+      - skip_destroy = false -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+        # (1 unchanged attribute hidden)
+
+      - parameter {
+          - apply_method = "immediate" -> null
+          - name         = "log_min_duration_statement" -> null
+          - value        = "1000" -> null
+        }
+    }
+
+  # aws_db_subnet_group.main will be destroyed
+  - resource "aws_db_subnet_group" "main" {
+      - arn                     = "arn:aws:rds:eu-north-1:<ACCOUNT_ID>:subgrp:db-e0efc32" -> null
+      - description             = "Managed by Pulumi" -> null
+      - id                      = "db-e0efc32" -> null
+      - name                    = "db-e0efc32" -> null
+      - region                  = "eu-north-1" -> null
+      - subnet_ids              = [
+          - "subnet-09d05b1559e7c7ef8",
+          - "subnet-0de0aeea5d004df6b",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {} -> null
+      - tags_all                = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+      - vpc_id                  = "vpc-059ec81c1ea352544" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.artifacts will be destroyed
+  - resource "aws_s3_bucket" "artifacts" {
+      - arn                         = "arn:aws:s3:::artifacts-c44cadd" -> null
+      - bucket                      = "artifacts-c44cadd" -> null
+      - bucket_domain_name          = "artifacts-c44cadd.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "eu-north-1" -> null
+      - bucket_regional_domain_name = "artifacts-c44cadd.s3.eu-north-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3BAZG2TWCNX0D" -> null
+      - id                          = "artifacts-c44cadd" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "eu-north-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "963a400f9e650707e29fb475f3d092268c8a711fc09a3cc3462af4e6061d432d" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = true -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.artifacts will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "artifacts" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "artifacts-c44cadd" -> null
+      - id                      = "artifacts-c44cadd" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "eu-north-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.artifacts will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "artifacts" {
+      - bucket                = "artifacts-c44cadd" -> null
+      - id                    = "artifacts-c44cadd" -> null
+      - region                = "eu-north-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - blocked_encryption_types = [
+              - "SSE-C",
+            ] -> null
+          - bucket_key_enabled       = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.artifacts will be destroyed
+  - resource "aws_s3_bucket_versioning" "artifacts" {
+      - bucket                = "artifacts-c44cadd" -> null
+      - id                    = "artifacts-c44cadd" -> null
+      - region                = "eu-north-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - mfa_delete = "Disabled" -> null
+          - status     = "Enabled" -> null
+        }
+    }
+
+  # aws_secretsmanager_secret.db_connection will be destroyed
+  - resource "aws_secretsmanager_secret" "db_connection" {
+      - arn                            = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP" -> null
+      - description                    = "write-counter database connection details" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP" -> null
+      - name                           = "db-connection-5b0962e" -> null
+      - recovery_window_in_days        = 7 -> null
+      - region                         = "eu-north-1" -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_secretsmanager_secret_version.db_connection will be destroyed
+  - resource "aws_secretsmanager_secret_version" "db_connection" {
+      - arn                      = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP" -> null
+      - has_secret_string_wo     = true -> null
+      - id                       = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP|terraform-KiaYaN9WO2ZTV5JsLWf6jpPJa5" -> null
+      - region                   = "eu-north-1" -> null
+      - secret_arn               = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP" -> null
+      - secret_id                = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP" -> null
+      - secret_string_wo         = (write-only attribute) -> null
+      - secret_string_wo_version = 1 -> null
+      - version_id               = "terraform-KiaYaN9WO2ZTV5JsLWf6jpPJa5" -> null
+      - version_stages           = [
+          - "AWSCURRENT",
+        ] -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_security_group.db will be destroyed
+  - resource "aws_security_group" "db" {
+      - arn         = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:security-group/sg-026a9138e23f35167" -> null
+      - description = "PostgreSQL; ingress is added by the compute stack" -> null
+      - egress      = [] -> null
+      - id          = "sg-026a9138e23f35167" -> null
+      - ingress     = [] -> null
+      - name        = "db-32a0b66" -> null
+      - owner_id    = "<ACCOUNT_ID>" -> null
+      - region      = "eu-north-1" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Environment" = "prod"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+      - vpc_id      = "vpc-059ec81c1ea352544" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+Plan: 0 to add, 0 to change, 10 to destroy.
+
+Changes to Outputs:
+  - artifact_bucket        = "artifacts-c44cadd" -> null
+  - artifact_bucket_arn    = "arn:aws:s3:::artifacts-c44cadd" -> null
+  - db_address             = "dbafe69c3.<RDS_ENDPOINT_ID>.eu-north-1.rds.amazonaws.com" -> null
+  - db_instance_identifier = "dbafe69c3" -> null
+  - db_name                = "writecounter" -> null
+  - db_port                = 5432 -> null
+  - db_secret_arn          = "arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP" -> null
+  - db_security_group_id   = "sg-026a9138e23f35167" -> null
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: destroy.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "destroy.tfplan"
+Releasing state lock. This may take a few moments...

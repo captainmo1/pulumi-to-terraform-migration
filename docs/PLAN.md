@@ -74,5 +74,5 @@ removed in the release commit.
       template, larger-scale differences, cost actually spent). User tags `v1-terraform`.
 
 ## Phase 5: teardown (added after the project, ADR-0007)
-- [ ] **18. chore: teardown [live].** Guards lifted in a PR through CI; then `terraform destroy` per layer, locally,
+- [x] **18. chore: teardown [live].** Guards lifted in a PR through CI; then `terraform destroy` per layer, locally,
       compute → data → network → bootstrap, each approved; Pulumi backend deleted per the runbook; Budget kept.

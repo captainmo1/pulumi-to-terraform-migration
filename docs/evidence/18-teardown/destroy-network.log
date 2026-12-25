@@ -1,0 +1,53 @@
+aws_route_table_association.public["2"]: Destroying... [id=rtbassoc-0f72b63c15f8f3bf5]
+aws_route.public_default["2"]: Destroying... [id=r-rtb-0116bfe5b65b5e06d1080289494]
+aws_route_table_association.public["1"]: Destroying... [id=rtbassoc-0d516a47800d474e0]
+aws_route_table_association.private["1"]: Destroying... [id=rtbassoc-0b31d44fb0aa58315]
+aws_route.private_default["2"]: Destroying... [id=r-rtb-0bb4e2be06fc816a81080289494]
+aws_route_table_association.private["2"]: Destroying... [id=rtbassoc-0682146dbab5e34d0]
+aws_route.public_default["1"]: Destroying... [id=r-rtb-07f8c195de1613a6f1080289494]
+aws_route.private_default["1"]: Destroying... [id=r-rtb-0816e01c1e8d92be81080289494]
+aws_route_table_association.public["2"]: Destruction complete after 1s
+aws_route_table_association.public["1"]: Destruction complete after 1s
+aws_route_table_association.private["2"]: Destruction complete after 1s
+aws_route_table_association.private["1"]: Destruction complete after 1s
+aws_subnet.private["1"]: Destroying... [id=subnet-09d05b1559e7c7ef8]
+aws_subnet.private["2"]: Destroying... [id=subnet-0de0aeea5d004df6b]
+aws_route.public_default["2"]: Destruction complete after 1s
+aws_route.private_default["1"]: Destruction complete after 1s
+aws_route.private_default["2"]: Destruction complete after 1s
+aws_nat_gateway.main: Destroying... [id=nat-05bfa37913f3a3238]
+aws_route_table.private["2"]: Destroying... [id=rtb-0bb4e2be06fc816a8]
+aws_route_table.private["1"]: Destroying... [id=rtb-0816e01c1e8d92be8]
+aws_route.public_default["1"]: Destruction complete after 1s
+aws_internet_gateway.main: Destroying... [id=igw-0a6f2345926a019ff]
+aws_route_table.public["1"]: Destroying... [id=rtb-07f8c195de1613a6f]
+aws_route_table.public["2"]: Destroying... [id=rtb-0116bfe5b65b5e06d]
+aws_subnet.private["2"]: Destruction complete after 1s
+aws_subnet.private["1"]: Destruction complete after 1s
+aws_route_table.private["1"]: Destruction complete after 2s
+aws_route_table.public["2"]: Destruction complete after 2s
+aws_route_table.public["1"]: Destruction complete after 2s
+aws_route_table.private["2"]: Destruction complete after 4s
+aws_nat_gateway.main: Still destroying... [id=nat-05bfa37913f3a3238, 00m10s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0a6f2345926a019ff, 00m10s elapsed]
+aws_nat_gateway.main: Still destroying... [id=nat-05bfa37913f3a3238, 00m20s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0a6f2345926a019ff, 00m20s elapsed]
+aws_nat_gateway.main: Still destroying... [id=nat-05bfa37913f3a3238, 00m30s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0a6f2345926a019ff, 00m30s elapsed]
+aws_nat_gateway.main: Still destroying... [id=nat-05bfa37913f3a3238, 00m40s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0a6f2345926a019ff, 00m40s elapsed]
+aws_nat_gateway.main: Still destroying... [id=nat-05bfa37913f3a3238, 00m50s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0a6f2345926a019ff, 00m50s elapsed]
+aws_internet_gateway.main: Destruction complete after 54s
+aws_nat_gateway.main: Destruction complete after 55s
+aws_eip.nat: Destroying... [id=eipalloc-04b8b310938847b98]
+aws_subnet.public["2"]: Destroying... [id=subnet-09e933e16070d2833]
+aws_subnet.public["1"]: Destroying... [id=subnet-0819b0b19eb5400a1]
+aws_subnet.public["2"]: Destruction complete after 1s
+aws_subnet.public["1"]: Destruction complete after 1s
+aws_vpc.main: Destroying... [id=vpc-059ec81c1ea352544]
+aws_eip.nat: Destruction complete after 1s
+aws_vpc.main: Destruction complete after 1s
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 0 added, 0 changed, 20 destroyed.

@@ -1,0 +1,7 @@
+round 1: 946 to delete
+  errors: 0
+round 2: 0 to delete
+delete-bucket exit 
+
+aws: [ERROR]: An error occurred (404) when calling the HeadBucket operation: Not Found
+PendingDeletion	2027-01-01T22:13:17.851000+00:00

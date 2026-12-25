@@ -1,0 +1,483 @@
+aws_eip.nat: Refreshing state... [id=eipalloc-04b8b310938847b98]
+aws_vpc.main: Refreshing state... [id=vpc-059ec81c1ea352544]
+aws_route_table.public["2"]: Refreshing state... [id=rtb-0116bfe5b65b5e06d]
+aws_internet_gateway.main: Refreshing state... [id=igw-0a6f2345926a019ff]
+aws_route_table.public["1"]: Refreshing state... [id=rtb-07f8c195de1613a6f]
+aws_route_table.private["1"]: Refreshing state... [id=rtb-0816e01c1e8d92be8]
+aws_subnet.private["2"]: Refreshing state... [id=subnet-0de0aeea5d004df6b]
+aws_subnet.public["1"]: Refreshing state... [id=subnet-0819b0b19eb5400a1]
+aws_subnet.private["1"]: Refreshing state... [id=subnet-09d05b1559e7c7ef8]
+aws_subnet.public["2"]: Refreshing state... [id=subnet-09e933e16070d2833]
+aws_route_table.private["2"]: Refreshing state... [id=rtb-0bb4e2be06fc816a8]
+aws_route.public_default["2"]: Refreshing state... [id=r-rtb-0116bfe5b65b5e06d1080289494]
+aws_route.public_default["1"]: Refreshing state... [id=r-rtb-07f8c195de1613a6f1080289494]
+aws_route_table_association.private["2"]: Refreshing state... [id=rtbassoc-0682146dbab5e34d0]
+aws_route_table_association.private["1"]: Refreshing state... [id=rtbassoc-0b31d44fb0aa58315]
+aws_route_table_association.public["1"]: Refreshing state... [id=rtbassoc-0d516a47800d474e0]
+aws_route_table_association.public["2"]: Refreshing state... [id=rtbassoc-0f72b63c15f8f3bf5]
+aws_nat_gateway.main: Refreshing state... [id=nat-05bfa37913f3a3238]
+aws_route.private_default["2"]: Refreshing state... [id=r-rtb-0bb4e2be06fc816a81080289494]
+aws_route.private_default["1"]: Refreshing state... [id=r-rtb-0816e01c1e8d92be81080289494]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_eip.nat will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-04b8b310938847b98" -> null
+      - arn                      = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:elastic-ip/eipalloc-04b8b310938847b98" -> null
+      - association_id           = "eipassoc-00a06a2d0fc5453fa" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-04b8b310938847b98" -> null
+      - network_border_group     = "eu-north-1" -> null
+      - network_interface        = "eni-0ec68bc35cf5168ae" -> null
+      - private_dns              = "ip-10-0-0-241.eu-north-1.compute.internal" -> null
+      - private_ip               = "10.0.0.241" -> null
+      - public_dns               = "<PUBLIC_DNS>" -> null
+      - public_ip                = "<PUBLIC_IP>" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "eu-north-1" -> null
+      - tags                     = {
+          - "Name" = "main-1"
+        } -> null
+      - tags_all                 = {
+          - "Environment" = "prod"
+          - "Name"        = "main-1"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_internet_gateway.main will be destroyed
+  - resource "aws_internet_gateway" "main" {
+      - arn      = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:internet-gateway/igw-0a6f2345926a019ff" -> null
+      - id       = "igw-0a6f2345926a019ff" -> null
+      - owner_id = "<ACCOUNT_ID>" -> null
+      - region   = "eu-north-1" -> null
+      - tags     = {
+          - "Name" = "main"
+        } -> null
+      - tags_all = {
+          - "Environment" = "prod"
+          - "Name"        = "main"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+      - vpc_id   = "vpc-059ec81c1ea352544" -> null
+    }
+
+  # aws_nat_gateway.main will be destroyed
+  - resource "aws_nat_gateway" "main" {
+      - allocation_id                      = "eipalloc-04b8b310938847b98" -> null
+      - association_id                     = "eipassoc-00a06a2d0fc5453fa" -> null
+      - availability_mode                  = "zonal" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-05bfa37913f3a3238" -> null
+      - network_interface_id               = "eni-0ec68bc35cf5168ae" -> null
+      - private_ip                         = "10.0.0.241" -> null
+      - public_ip                          = "<PUBLIC_IP>" -> null
+      - region                             = "eu-north-1" -> null
+      - regional_nat_gateway_address       = [] -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-0819b0b19eb5400a1" -> null
+      - tags                               = {
+          - "Name" = "main-1"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "prod"
+          - "Name"        = "main-1"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+      - vpc_id                             = "vpc-059ec81c1ea352544" -> null
+    }
+
+  # aws_route.private_default["1"] will be destroyed
+  - resource "aws_route" "private_default" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-0816e01c1e8d92be81080289494" -> null
+      - nat_gateway_id              = "nat-05bfa37913f3a3238" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-north-1" -> null
+      - route_table_id              = "rtb-0816e01c1e8d92be8" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.private_default["2"] will be destroyed
+  - resource "aws_route" "private_default" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-0bb4e2be06fc816a81080289494" -> null
+      - nat_gateway_id              = "nat-05bfa37913f3a3238" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-north-1" -> null
+      - route_table_id              = "rtb-0bb4e2be06fc816a8" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.public_default["1"] will be destroyed
+  - resource "aws_route" "public_default" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-0a6f2345926a019ff" -> null
+      - id                          = "r-rtb-07f8c195de1613a6f1080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-north-1" -> null
+      - route_table_id              = "rtb-07f8c195de1613a6f" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.public_default["2"] will be destroyed
+  - resource "aws_route" "public_default" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-0a6f2345926a019ff" -> null
+      - id                          = "r-rtb-0116bfe5b65b5e06d1080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-north-1" -> null
+      - route_table_id              = "rtb-0116bfe5b65b5e06d" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route_table.private["1"] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:route-table/rtb-0816e01c1e8d92be8" -> null
+      - id               = "rtb-0816e01c1e8d92be8" -> null
+      - owner_id         = "<ACCOUNT_ID>" -> null
+      - propagating_vgws = [] -> null
+      - region           = "eu-north-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-05bfa37913f3a3238"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name"       = "main-private-1"
+          - "SubnetType" = "Private"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "prod"
+          - "Name"        = "main-private-1"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+          - "SubnetType"  = "Private"
+        } -> null
+      - vpc_id           = "vpc-059ec81c1ea352544" -> null
+    }
+
+  # aws_route_table.private["2"] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:route-table/rtb-0bb4e2be06fc816a8" -> null
+      - id               = "rtb-0bb4e2be06fc816a8" -> null
+      - owner_id         = "<ACCOUNT_ID>" -> null
+      - propagating_vgws = [] -> null
+      - region           = "eu-north-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-05bfa37913f3a3238"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name"       = "main-private-2"
+          - "SubnetType" = "Private"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "prod"
+          - "Name"        = "main-private-2"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+          - "SubnetType"  = "Private"
+        } -> null
+      - vpc_id           = "vpc-059ec81c1ea352544" -> null
+    }
+
+  # aws_route_table.public["1"] will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:route-table/rtb-07f8c195de1613a6f" -> null
+      - id               = "rtb-07f8c195de1613a6f" -> null
+      - owner_id         = "<ACCOUNT_ID>" -> null
+      - propagating_vgws = [] -> null
+      - region           = "eu-north-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0a6f2345926a019ff"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name"       = "main-public-1"
+          - "SubnetType" = "Public"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "prod"
+          - "Name"        = "main-public-1"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+          - "SubnetType"  = "Public"
+        } -> null
+      - vpc_id           = "vpc-059ec81c1ea352544" -> null
+    }
+
+  # aws_route_table.public["2"] will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:route-table/rtb-0116bfe5b65b5e06d" -> null
+      - id               = "rtb-0116bfe5b65b5e06d" -> null
+      - owner_id         = "<ACCOUNT_ID>" -> null
+      - propagating_vgws = [] -> null
+      - region           = "eu-north-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0a6f2345926a019ff"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name"       = "main-public-2"
+          - "SubnetType" = "Public"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "prod"
+          - "Name"        = "main-public-2"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+          - "SubnetType"  = "Public"
+        } -> null
+      - vpc_id           = "vpc-059ec81c1ea352544" -> null
+    }
+
+  # aws_route_table_association.private["1"] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-0b31d44fb0aa58315" -> null
+      - region         = "eu-north-1" -> null
+      - route_table_id = "rtb-0816e01c1e8d92be8" -> null
+      - subnet_id      = "subnet-09d05b1559e7c7ef8" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.private["2"] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-0682146dbab5e34d0" -> null
+      - region         = "eu-north-1" -> null
+      - route_table_id = "rtb-0bb4e2be06fc816a8" -> null
+      - subnet_id      = "subnet-0de0aeea5d004df6b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public["1"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0d516a47800d474e0" -> null
+      - region         = "eu-north-1" -> null
+      - route_table_id = "rtb-07f8c195de1613a6f" -> null
+      - subnet_id      = "subnet-0819b0b19eb5400a1" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public["2"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0f72b63c15f8f3bf5" -> null
+      - region         = "eu-north-1" -> null
+      - route_table_id = "rtb-0116bfe5b65b5e06d" -> null
+      - subnet_id      = "subnet-09e933e16070d2833" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.private["1"] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:subnet/subnet-09d05b1559e7c7ef8" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "eu-north-1a" -> null
+      - availability_zone_id                           = "eun1-az1" -> null
+      - cidr_block                                     = "10.0.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-09d05b1559e7c7ef8" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "eu-north-1" -> null
+      - tags                                           = {
+          - "Name"       = "main-private-1"
+          - "SubnetType" = "Private"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "prod"
+          - "Name"        = "main-private-1"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+          - "SubnetType"  = "Private"
+        } -> null
+      - vpc_id                                         = "vpc-059ec81c1ea352544" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.private["2"] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:subnet/subnet-0de0aeea5d004df6b" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "eu-north-1b" -> null
+      - availability_zone_id                           = "eun1-az2" -> null
+      - cidr_block                                     = "10.0.129.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0de0aeea5d004df6b" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "eu-north-1" -> null
+      - tags                                           = {
+          - "Name"       = "main-private-2"
+          - "SubnetType" = "Private"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "prod"
+          - "Name"        = "main-private-2"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+          - "SubnetType"  = "Private"
+        } -> null
+      - vpc_id                                         = "vpc-059ec81c1ea352544" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public["1"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:subnet/subnet-0819b0b19eb5400a1" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "eu-north-1a" -> null
+      - availability_zone_id                           = "eun1-az1" -> null
+      - cidr_block                                     = "10.0.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0819b0b19eb5400a1" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "eu-north-1" -> null
+      - tags                                           = {
+          - "Name"       = "main-public-1"
+          - "SubnetType" = "Public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "prod"
+          - "Name"        = "main-public-1"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+          - "SubnetType"  = "Public"
+        } -> null
+      - vpc_id                                         = "vpc-059ec81c1ea352544" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public["2"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:subnet/subnet-09e933e16070d2833" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "eu-north-1b" -> null
+      - availability_zone_id                           = "eun1-az2" -> null
+      - cidr_block                                     = "10.0.128.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-09e933e16070d2833" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "eu-north-1" -> null
+      - tags                                           = {
+          - "Name"       = "main-public-2"
+          - "SubnetType" = "Public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "prod"
+          - "Name"        = "main-public-2"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+          - "SubnetType"  = "Public"
+        } -> null
+      - vpc_id                                         = "vpc-059ec81c1ea352544" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc.main will be destroyed
+  - resource "aws_vpc" "main" {
+      - arn                                  = "arn:aws:ec2:eu-north-1:<ACCOUNT_ID>:vpc/vpc-059ec81c1ea352544" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.0.0.0/16" -> null
+      - default_network_acl_id               = "acl-083149718cfed6cf9" -> null
+      - default_route_table_id               = "rtb-09ad18aba843c2095" -> null
+      - default_security_group_id            = "sg-0a60afcd0c32957d3" -> null
+      - dhcp_options_id                      = "dopt-0e5ec13d4dcb5e45c" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-059ec81c1ea352544" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-09ad18aba843c2095" -> null
+      - owner_id                             = "<ACCOUNT_ID>" -> null
+      - region                               = "eu-north-1" -> null
+      - tags                                 = {
+          - "Name" = "main"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "prod"
+          - "Name"        = "main"
+          - "Project"     = "write-counter"
+          - "Repository"  = "pulumi-to-terraform-migration"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 20 to destroy.
+
+Changes to Outputs:
+  - availability_zones = [
+      - "eu-north-1a",
+      - "eu-north-1b",
+    ] -> null
+  - private_subnet_ids = [
+      - "subnet-09d05b1559e7c7ef8",
+      - "subnet-0de0aeea5d004df6b",
+    ] -> null
+  - public_subnet_ids  = [
+      - "subnet-0819b0b19eb5400a1",
+      - "subnet-09e933e16070d2833",
+    ] -> null
+  - vpc_cidr           = "10.0.0.0/16" -> null
+  - vpc_id             = "vpc-059ec81c1ea352544" -> null
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: destroy.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "destroy.tfplan"
+Releasing state lock. This may take a few moments...
