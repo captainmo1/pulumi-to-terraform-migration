@@ -1,0 +1,37 @@
+aws_iam_role_policy.app: Destroying... [id=app-4298d58:app-044440d]
+aws_vpc_security_group_ingress_rule.app_to_db: Destroying... [id=sgr-03d75f375fa327c30]
+aws_iam_role_policy_attachment.ssm: Destroying... [id=app-4298d58/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_autoscaling_group.web: Destroying... [id=web-4771def]
+aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:listener/app/web-f74b0f6/51f8559e2fdce3e6/e2b2ec3248ba7fb5]
+aws_lb_listener.http: Destruction complete after 1s
+aws_lb.web: Destroying... [id=arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:loadbalancer/app/web-f74b0f6/51f8559e2fdce3e6]
+aws_iam_role_policy.app: Destruction complete after 1s
+aws_iam_role_policy_attachment.ssm: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.app_to_db: Destruction complete after 1s
+aws_autoscaling_group.web: Still destroying... [id=web-4771def, 00m10s elapsed]
+aws_lb.web: Still destroying... [id=arn:aws:elasticloadbalancing:eu-north-1...ancer/app/web-f74b0f6/51f8559e2fdce3e6, 00m10s elapsed]
+aws_lb.web: Destruction complete after 18s
+aws_autoscaling_group.web: Still destroying... [id=web-4771def, 00m20s elapsed]
+aws_autoscaling_group.web: Still destroying... [id=web-4771def, 00m30s elapsed]
+aws_autoscaling_group.web: Still destroying... [id=web-4771def, 00m40s elapsed]
+aws_autoscaling_group.web: Still destroying... [id=web-4771def, 00m50s elapsed]
+aws_autoscaling_group.web: Still destroying... [id=web-4771def, 01m00s elapsed]
+aws_autoscaling_group.web: Still destroying... [id=web-4771def, 01m10s elapsed]
+aws_autoscaling_group.web: Still destroying... [id=web-4771def, 01m20s elapsed]
+aws_autoscaling_group.web: Still destroying... [id=web-4771def, 01m30s elapsed]
+aws_autoscaling_group.web: Destruction complete after 1m34s
+aws_lb_target_group.web: Destroying... [id=arn:aws:elasticloadbalancing:eu-north-1:<ACCOUNT_ID>:targetgroup/web-b78a423/49c51b168f85d698]
+aws_launch_template.app: Destroying... [id=lt-0b6d74502060a5a29]
+aws_lb_target_group.web: Destruction complete after 1s
+aws_launch_template.app: Destruction complete after 1s
+aws_iam_instance_profile.app: Destroying... [id=app-d13de98]
+aws_security_group.app: Destroying... [id=sg-0bfca8c54c1f72209]
+aws_security_group.app: Destruction complete after 2s
+aws_security_group.alb: Destroying... [id=sg-0ee774ea9bc97a86f]
+aws_iam_instance_profile.app: Destruction complete after 2s
+aws_iam_role.app: Destroying... [id=app-4298d58]
+aws_iam_role.app: Destruction complete after 1s
+aws_security_group.alb: Destruction complete after 1s
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 0 added, 0 changed, 12 destroyed.

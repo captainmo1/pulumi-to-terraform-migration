@@ -1,0 +1,64 @@
+Acquiring state lock. This may take a few moments...
+aws_s3_bucket_public_access_block.artifacts: Destroying... [id=artifacts-c44cadd]
+aws_s3_bucket_versioning.artifacts: Destroying... [id=artifacts-c44cadd]
+aws_s3_bucket_server_side_encryption_configuration.artifacts: Destroying... [id=artifacts-c44cadd]
+aws_secretsmanager_secret_version.db_connection: Destroying... [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP|terraform-KiaYaN9WO2ZTV5JsLWf6jpPJa5]
+aws_secretsmanager_secret_version.db_connection: Destruction complete after 0s
+aws_db_instance.main: Destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M]
+aws_s3_bucket_public_access_block.artifacts: Destruction complete after 1s
+aws_s3_bucket_versioning.artifacts: Destruction complete after 1s
+aws_s3_bucket_server_side_encryption_configuration.artifacts: Destruction complete after 2s
+aws_s3_bucket.artifacts: Destroying... [id=artifacts-c44cadd]
+aws_s3_bucket.artifacts: Destruction complete after 2s
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 00m10s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 00m20s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 00m30s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 00m40s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 00m50s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 01m00s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 01m10s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 01m20s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 01m30s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 01m40s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 01m50s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 02m00s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 02m10s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 02m20s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 02m30s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 02m40s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 02m50s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 03m00s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 03m10s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 03m20s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 03m30s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 03m40s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 03m50s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 04m00s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 04m11s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 04m21s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 04m31s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 04m41s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 04m51s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 05m01s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 05m11s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 05m21s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 05m31s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 05m41s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 05m51s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 06m01s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 06m11s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 06m21s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 06m31s elapsed]
+aws_db_instance.main: Still destroying... [id=db-IVQ23M3Z3V5A4C5SUZXZZSHQ3M, 06m41s elapsed]
+aws_db_instance.main: Destruction complete after 6m50s
+aws_secretsmanager_secret.db_connection: Destroying... [id=arn:aws:secretsmanager:eu-north-1:<ACCOUNT_ID>:secret:db-connection-5b0962e-VVw6HP]
+aws_security_group.db: Destroying... [id=sg-026a9138e23f35167]
+aws_db_subnet_group.main: Destroying... [id=db-e0efc32]
+aws_db_parameter_group.main: Destroying... [id=db-173e4b7]
+aws_db_parameter_group.main: Destruction complete after 1s
+aws_db_subnet_group.main: Destruction complete after 1s
+aws_security_group.db: Destruction complete after 2s
+aws_secretsmanager_secret.db_connection: Destruction complete after 3s
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 0 added, 0 changed, 10 destroyed.

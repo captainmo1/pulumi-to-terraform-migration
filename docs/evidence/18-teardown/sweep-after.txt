@@ -1,0 +1,26 @@
+instances (not terminated): 0
+NAT gateways (not deleted): 0
+Elastic IPs: 0
+VPCs: vpc-05828e7601c1c6496 True;
+EBS volumes: 0
+load balancers: 0
+target groups: 0
+ASGs: 0
+launch templates: 0
+RDS instances: 0
+RDS snapshots (manual+automated): 0
+RDS retained automated backups: 0
+secrets: db-connection-5b0962e 2026-12-25T22:09:24.229000+00:00;
+customer KMS keys: CUSTOMER PendingDeletion 2027-01-01T22:11:50.417000+00:00;CUSTOMER PendingDeletion 2027-01-01T22:13:17.851000+00:00;
+S3 buckets: 0
+OIDC providers: 0
+IAM roles github-*/app-*: 
+instance profiles: 0
+security groups: default
+tagged resources left (project tag):        9
+budgets: pulumi-to-terraform-migration 50.0
+nat-05bfa37913f3a3238	deleted
+i-0661a347a2cb7c355	terminated
+i-0285b6cff1783e1ec	terminated
+
+

@@ -3,6 +3,10 @@
 A small but real AWS system (ALB → 2 Graviton instances in an ASG → RDS PostgreSQL) built with idiomatic Pulumi, then
 migrated to Terraform one wave at a time **while serving traffic**, with nothing recreated.
 
+**Status: torn down on 2026-12-25** after the project ([ADR-0007](docs/adr/0007-teardown.md),
+[evidence](docs/evidence/18-teardown/README.md)). The evidence below is the record of the live system; the code at tag
+`v1-terraform` is what ran.
+
 ## Result
 
 | Metric | Value |
@@ -101,7 +105,8 @@ make help
 ## Cost
 
 **$1.38** of AWS usage from 2026-12-02 to 2026-12-04 per Cost Explorer (estimated, offset by credits): mostly the NAT
-gateway, the ALB and RDS. Breakdown in the [retro](docs/retro.md#cost-actually-spent).
+gateway, the ALB and RDS. Breakdown in the [retro](docs/retro.md#cost-actually-spent). The system ran until the
+teardown on 2026-12-25; only the (free) AWS Budget remains.
 
 ## What I deliberately didn't do
 

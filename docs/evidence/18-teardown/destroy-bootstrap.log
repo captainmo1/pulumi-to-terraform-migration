@@ -1,0 +1,30 @@
+aws_iam_role_policy_attachment.apply_admin: Destroying... [id=github-terraform-apply/arn:aws:iam::aws:policy/AdministratorAccess]
+aws_iam_role_policy.plan_state: Destroying... [id=github-terraform-plan:terraform-state]
+aws_s3_bucket_policy.state: Destroying... [id=p2tf-tfstate-1b265f-eun1]
+aws_kms_alias.state: Destroying... [id=alias/terraform-state]
+aws_s3_bucket_server_side_encryption_configuration.state: Destroying... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_versioning.state: Destroying... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_ownership_controls.state: Destroying... [id=p2tf-tfstate-1b265f-eun1]
+aws_iam_role_policy_attachment.plan_readonly: Destroying... [id=github-terraform-plan/arn:aws:iam::aws:policy/ReadOnlyAccess]
+aws_kms_alias.state: Destruction complete after 1s
+aws_iam_role_policy_attachment.apply_admin: Destruction complete after 2s
+aws_iam_role_policy.plan_state: Destruction complete after 2s
+aws_iam_role.apply: Destroying... [id=github-terraform-apply]
+aws_iam_role_policy_attachment.plan_readonly: Destruction complete after 2s
+aws_iam_role.plan: Destroying... [id=github-terraform-plan]
+aws_iam_role.apply: Destruction complete after 2s
+aws_iam_role.plan: Destruction complete after 2s
+aws_iam_openid_connect_provider.github: Destroying... [id=arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com]
+aws_iam_openid_connect_provider.github: Destruction complete after 0s
+aws_s3_bucket_server_side_encryption_configuration.state: Destruction complete after 6s
+aws_kms_key.state: Destroying... [id=2d4c3698-05b0-41a5-81da-f86767e8a7aa]
+aws_s3_bucket_versioning.state: Destruction complete after 6s
+aws_s3_bucket_policy.state: Destruction complete after 7s
+aws_s3_bucket_public_access_block.state: Destroying... [id=p2tf-tfstate-1b265f-eun1]
+aws_s3_bucket_ownership_controls.state: Destruction complete after 7s
+aws_s3_bucket_public_access_block.state: Destruction complete after 0s
+aws_s3_bucket.state: Destroying... [id=p2tf-tfstate-1b265f-eun1]
+aws_kms_key.state: Destruction complete after 2s
+aws_s3_bucket.state: Destruction complete after 8s
+
+Apply complete! Resources: 0 added, 0 changed, 14 destroyed.
