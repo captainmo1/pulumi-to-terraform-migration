@@ -2,9 +2,10 @@
 # files (use_lockfile), so no DynamoDB table.
 
 resource "aws_kms_key" "state" {
-  description             = "Terraform state"
-  enable_key_rotation     = true
-  deletion_window_in_days = 30
+  description         = "Terraform state"
+  enable_key_rotation = true
+  # 7 days, the minimum, since the teardown (ADR-0007); it was 30.
+  deletion_window_in_days = 7
 }
 
 resource "aws_kms_alias" "state" {
@@ -15,9 +16,8 @@ resource "aws_kms_alias" "state" {
 resource "aws_s3_bucket" "state" {
   bucket = var.state_bucket_name
 
-  lifecycle {
-    prevent_destroy = true
-  }
+  # Since the teardown (ADR-0007): destroying bootstrap deletes every state file version with it.
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_ownership_controls" "state" {
