@@ -62,15 +62,11 @@ resource "aws_db_instance" "main" {
   vpc_security_group_ids = [aws_security_group.db.id]
 
   backup_retention_period = 1
-  deletion_protection     = true
+  # Off for the teardown (ADR-0007); it was on from step 6 until then.
+  deletion_protection = false
 
-  # As in Pulumi. With deletion protection and prevent_destroy, it only matters for a deliberate
-  # teardown.
+  # As in Pulumi: the teardown keeps no final snapshot (demo data only).
   skip_final_snapshot = true
-
-  lifecycle {
-    prevent_destroy = true
-  }
 }
 
 resource "aws_secretsmanager_secret" "db_connection" {
@@ -79,10 +75,6 @@ resource "aws_secretsmanager_secret" "db_connection" {
 
   # Pulumi had 0 (delete immediately). A deleted secret can now be restored for 7 days.
   recovery_window_in_days = 7
-
-  lifecycle {
-    prevent_destroy = true
-  }
 }
 
 # The secret's current value, read during plan and apply and never written to state or plan files.

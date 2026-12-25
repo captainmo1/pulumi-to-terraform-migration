@@ -5,13 +5,9 @@ resource "aws_s3_bucket" "artifacts" {
   # The name Pulumi auto-generated; a new name (or bucket_prefix) would mean a new bucket.
   bucket = "artifacts-c44cadd"
 
-  # State-only (the import couldn't read it). Pulumi had true; false means deleting the bucket
-  # needs a deliberate emptying first: its objects are the app's releases.
-  force_destroy = false
-
-  lifecycle {
-    prevent_destroy = true
-  }
+  # State-only (the import couldn't read it). True since the teardown (ADR-0007): destroying the
+  # layer deletes the app releases and every object version with it.
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_public_access_block" "artifacts" {
